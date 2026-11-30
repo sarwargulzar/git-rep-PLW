@@ -13,11 +13,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://peaklinekmr.com/" />
   <meta property="og:site_name" content="PeakLine Web" />
+  <meta property="og:image" content="https://peaklinekmr.com/og-banner.png" />
 
   <!-- Twitter Card Meta Tags -->
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="PeakLine Web | Custom Website Design &amp; Development" />
   <meta name="twitter:description" content="PeakLine Web builds custom website design, fast development, booking flows, 24/7 AI chat, and zero-bloat monthly maintenance. Claim your free preview." />
+  <meta name="twitter:image" content="https://peaklinekmr.com/og-banner.png" />
   
   <!-- Security Headers & Meta Tags -->
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
@@ -25,9 +27,25 @@
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://fonts.googleapis.com https://fonts.gstatic.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https:;" />
 
-  <!-- Favicon SVG (prevents 404 for favicon.ico) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306B6D4' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M3 17l6-6 4 4 8-8'/><path d='M17 7h4v4'/></svg>" />
-  <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2306B6D4' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M3 17l6-6 4 4 8-8'/><path d='M17 7h4v4'/></svg>" />
+  <!-- Favicon & App Icons -->
+  <link rel="icon" type="image/png" sizes="512x512" href="https://peaklinekmr.com/logo.png" />
+  <link rel="apple-touch-icon" href="https://peaklinekmr.com/logo.png" />
+
+  <!-- Structured Data (Organization Schema) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "PeakLine Web",
+      "url": "https://peaklinekmr.com/",
+      "logo": "https://peaklinekmr.com/logo.png",
+      "email": "peaklinekmr@gmail.com",
+      "parentOrganization": {
+        "@type": "Organization",
+        "name": "PeakLine"
+      }
+    }
+  </script>
 
   <!-- Fonts: Inter & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
