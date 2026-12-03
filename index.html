@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>PeakLine Web | Custom Website Design &amp; Development</title>
   <meta name="description" content="PeakLine Web builds custom website design, fast development, booking flows, 24/7 AI chat, and zero-bloat monthly maintenance. Claim your free preview." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://peaklinekmr.com/" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://peaklinekmr.com/llms.txt" />
 
   <!-- Open Graph / Social Sharing Meta Tags -->
   <meta property="og:title" content="PeakLine Web | Custom Website Design &amp; Development" />
@@ -31,19 +33,189 @@
   <link rel="icon" type="image/png" sizes="512x512" href="https://peaklinekmr.com/logo.png" />
   <link rel="apple-touch-icon" href="https://peaklinekmr.com/logo.png" />
 
-  <!-- Structured Data (Organization Schema) -->
+  <!-- Structured Data (SEO, GEO & AEO: Organization, WebSite, Service, FAQPage) -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "PeakLine Web",
-      "url": "https://peaklinekmr.com/",
-      "logo": "https://peaklinekmr.com/logo.png",
-      "email": "peaklinekmr@gmail.com",
-      "parentOrganization": {
-        "@type": "Organization",
-        "name": "PeakLine"
-      }
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://peaklinekmr.com/#organization",
+          "name": "PeakLine Web",
+          "url": "https://peaklinekmr.com/",
+          "logo": "https://peaklinekmr.com/logo.png",
+          "email": "peaklinekmr@gmail.com",
+          "parentOrganization": {
+            "@type": "Organization",
+            "name": "PeakLine"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "peaklinekmr@gmail.com",
+            "contactType": "sales",
+            "availableLanguage": ["English", "Hindi", "Urdu"]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://peaklinekmr.com/#website",
+          "url": "https://peaklinekmr.com/",
+          "name": "PeakLine Web",
+          "publisher": {
+            "@id": "https://peaklinekmr.com/#organization"
+          }
+        },
+        {
+          "@type": ["LocalBusiness", "ProfessionalService"],
+          "@id": "https://peaklinekmr.com/#service",
+          "name": "PeakLine Web",
+          "url": "https://peaklinekmr.com/",
+          "logo": "https://peaklinekmr.com/logo.png",
+          "image": "https://peaklinekmr.com/og-banner.png",
+          "email": "peaklinekmr@gmail.com",
+          "telephone": "+91-9541038061",
+          "priceRange": "₹4,999 - ₹55,000 / $250 - $1,200+",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Srinagar",
+            "addressRegion": "Jammu & Kashmir",
+            "addressCountry": "IN"
+          },
+          "description": "High-converting custom websites, interactive booking and triage flows, and 24/7 AI chat assistants for service businesses with 3-5 day turnaround and zero monthly server bloat.",
+          "areaServed": [
+            { "@type": "City", "name": "Srinagar" },
+            { "@type": "AdministrativeArea", "name": "Kashmir" },
+            { "@type": "Country", "name": "India" },
+            { "@type": "Country", "name": "United States" }
+          ],
+          "serviceType": [
+            "Custom Website Design",
+            "Web Development",
+            "Interactive Booking & Triage Flows",
+            "24/7 AI Concierge Integration",
+            "Static Cloud-Edge Hosting"
+          ],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "PeakLine Web Packages",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "name": "USD Starter",
+                "description": "High-converting mobile-first landing page with direct call, SMS, and WhatsApp capture.",
+                "priceSpecification": {
+                  "@type": "PriceSpecification",
+                  "minPrice": "250",
+                  "maxPrice": "400",
+                  "priceCurrency": "USD"
+                }
+              },
+              {
+                "@type": "Offer",
+                "name": "USD Growth & Booking",
+                "description": "Multi-section site with custom interactive booking or estimate triage flow and local SEO.",
+                "priceSpecification": {
+                  "@type": "PriceSpecification",
+                  "minPrice": "600",
+                  "maxPrice": "900",
+                  "priceCurrency": "USD"
+                }
+              },
+              {
+                "@type": "Offer",
+                "name": "USD AI & Authority",
+                "description": "Full custom UI flagship with 24/7 AI Concierge trained on business services and FAQs.",
+                "priceSpecification": {
+                  "@type": "PriceSpecification",
+                  "minPrice": "1200",
+                  "priceCurrency": "USD"
+                }
+              },
+              {
+                "@type": "Offer",
+                "name": "INR Starter",
+                "description": "Single-page mobile site with services menu, gallery, Google Maps, Reviews, and WhatsApp CTA.",
+                "price": "4999",
+                "priceCurrency": "INR"
+              },
+              {
+                "@type": "Offer",
+                "name": "INR Business Growth",
+                "description": "Up to 4 structured pages, 1 walkthrough video, and 1 smart tool (Estimator or Live Slot).",
+                "price": "9999",
+                "priceCurrency": "INR"
+              },
+              {
+                "@type": "Offer",
+                "name": "INR Conversion Pro",
+                "description": "Both smart tools unlocked, multi-step booking flow, custom UI, and local SEO schema.",
+                "price": "16999",
+                "priceCurrency": "INR"
+              },
+              {
+                "@type": "Offer",
+                "name": "INR Brand Authority",
+                "description": "3D interactive elements, up to 3 walkthrough videos, bespoke animations, and bilingual toggle.",
+                "price": "27999",
+                "priceCurrency": "INR"
+              },
+              {
+                "@type": "Offer",
+                "name": "INR Enterprise Flagship",
+                "description": "Full 24/7 AI Concierge, Owner Admin Dashboard, Automated Booking Engine, and WAF/DDoS security.",
+                "price": "55000",
+                "priceCurrency": "INR"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://peaklinekmr.com/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Why is a custom-coded website faster and safer than WordPress?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Custom-coded static websites eliminate bloated WordPress plugins, database queries, and vulnerable PHP servers. Deployed on global cloud-edge CDNs like Cloudflare, PeakLine Web sites load in under one second worldwide, score 95+ on Core Web Vitals, and carry zero forced monthly server maintenance fees or plugin security headaches."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What are your website pricing packages for Srinagar and global clients?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "PeakLine Web offers transparent flat-rate packages for both local and global clients. Local INR tiers start at ₹4,999 for Starter sites, ₹9,999 for Business Growth, and ₹16,999 for Conversion Pro in Srinagar and India. Global USD tiers range from $250–$400 for Starter to $1,200+ for AI Flagships."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How fast is your turnaround time from preview to launch?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Standard high-converting websites and booking flows are engineered and ready in 3 to 5 business days once your business details and photos are shared. Custom AI Concierge, bilingual, or 3D Brand Authority builds take 5 to 8 days, starting with a free interactive preview within 24–48 hours."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do your 24/7 AI chat and booking integrations work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We integrate custom 24/7 AI Concierges trained on your exact services, pricing, and FAQs alongside instant booking and emergency triage flows. Visitors can check availability, calculate rates, or reserve slots in seconds, while qualified leads route straight to your WhatsApp, SMS, or inbox without phone tag."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I get 100% ownership of my website code and how do payments work?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Upon final delivery payment, you receive 100% ownership of your custom source code, assets, and domain setup with zero vendor lock-in. We work on a low-risk 50/50 milestone split: 50% upfront when locking scope, and 50% only after you approve the completed build before launch."
+              }
+            }
+          ]
+        }
+      ]
     }
   </script>
 
@@ -1104,30 +1276,37 @@
         <div class="space-y-4">
           
           <div class="rounded-2xl border border-slate-800 bg-[#0D1322] p-5">
-            <h3 class="text-base font-bold text-white">How does the "Free Custom Preview" work?</h3>
+            <h3 class="text-base font-bold text-white">Why is a custom-coded website faster and safer than WordPress?</h3>
             <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-              We believe in "Show-Don't-Tell". Instead of asking you to trust vague promises, you send us your business name and services, and we build an interactive preview of your new website and booking flow first. If you love it, we proceed with the build. If not, you owe nothing.
+              Custom-coded static websites eliminate bloated WordPress plugins, database queries, and vulnerable PHP servers. Deployed on global cloud-edge CDNs like Cloudflare, PeakLine Web sites load in under one second worldwide, score 95+ on Core Web Vitals, and carry zero forced monthly server maintenance fees or plugin security headaches.
             </p>
           </div>
 
           <div class="rounded-2xl border border-slate-800 bg-[#0D1322] p-5">
-            <h3 class="text-base font-bold text-white">Why are there zero heavy monthly server bills?</h3>
+            <h3 class="text-base font-bold text-white">What are your website pricing packages for Srinagar and global clients?</h3>
             <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-              Traditional agencies deploy on clunky PHP/WordPress servers that require constant plugin updates, security patches, and $50–$150/month hosting fees. We engineer modern static architectures deployed across global cloud-edge CDNs (Cloudflare / GitHub Pages). Your site loads in under 1 second worldwide with $0 monthly hosting overhead.
+              PeakLine Web offers transparent flat-rate packages for both local and global clients. Local INR tiers start at ₹4,999 for Starter sites, ₹9,999 for Business Growth, and ₹16,999 for Conversion Pro in Srinagar and India. Global USD tiers range from $250–$400 for Starter to $1,200+ for AI Flagships.
             </p>
           </div>
 
           <div class="rounded-2xl border border-slate-800 bg-[#0D1322] p-5">
-            <h3 class="text-base font-bold text-white">How does the 24/7 AI Concierge work on my site?</h3>
+            <h3 class="text-base font-bold text-white">How fast is your turnaround time from preview to launch?</h3>
             <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-              We train a customized AI assistant on your business services, exact pricing tiers, emergency policies, and FAQs. When visitors arrive at 11:00 PM with urgent questions or service inquiries, the AI answers immediately, captures their phone and service details, and routes the lead straight to your WhatsApp or inbox.
+              Standard high-converting websites and booking flows are engineered and ready in 3 to 5 business days once your business details and photos are shared. Custom AI Concierge, bilingual, or 3D Brand Authority builds take 5 to 8 days, starting with a free interactive preview within 24–48 hours.
             </p>
           </div>
 
           <div class="rounded-2xl border border-slate-800 bg-[#0D1322] p-5">
-            <h3 class="text-base font-bold text-white">What is your payment milestone structure?</h3>
+            <h3 class="text-base font-bold text-white">How do your 24/7 AI chat and booking integrations work?</h3>
             <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-              We operate strictly on a 50/50 milestone split: 50% upfront to lock scope and begin custom development, and the remaining 50% only upon final approval and delivery prior to connecting your live custom domain.
+              We integrate custom 24/7 AI Concierges trained on your exact services, pricing, and FAQs alongside instant booking and emergency triage flows. Visitors can check availability, calculate rates, or reserve slots in seconds, while qualified leads route straight to your WhatsApp, SMS, or inbox without phone tag.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-800 bg-[#0D1322] p-5">
+            <h3 class="text-base font-bold text-white">Do I get 100% ownership of my website code and how do payments work?</h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              Yes. Upon final delivery payment, you receive 100% ownership of your custom source code, assets, and domain setup with zero vendor lock-in. We work on a low-risk 50/50 milestone split: 50% upfront when locking scope, and 50% only after you approve the completed build before launch.
             </p>
           </div>
 
@@ -1152,6 +1331,11 @@
             <p class="mt-2.5 text-sm sm:text-base text-slate-300 leading-relaxed">
               Tell us about your business below. We will build a customized homepage &amp; interactive booking flow mockup within 24–48 hours so you can experience the upgrade before paying.
             </p>
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold text-slate-200">
+              <div class="rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2.5">✓ Custom Homepage Concept</div>
+              <div class="rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2.5">✓ Working Booking / Triage Flow</div>
+              <div class="rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2.5">✓ Live Demo Link in 24–48 Hrs</div>
+            </div>
           </div>
 
           <!-- Lead Request Form -->
@@ -1222,11 +1406,64 @@
               <button type="button" id="clear-plan-btn" aria-label="Clear selected tier" class="text-slate-400 hover:text-white text-sm font-bold min-h-[28px] min-w-[28px] flex items-center justify-center">✕</button>
             </div>
 
+            <!-- Explicit Required Email Consent & Terms Checkboxes (Confirmation Step 1) -->
+            <div class="space-y-3">
+              <div class="flex items-start gap-3 rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
+                <input id="biz-consent" type="checkbox" required class="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-600 bg-slate-900 text-cyan-500 focus:ring-cyan-500 cursor-pointer" />
+                <label for="biz-consent" class="text-xs sm:text-sm text-slate-300 leading-relaxed cursor-pointer">
+                  <strong>Email &amp; Contact Consent:</strong> I agree to the <a href="/privacy-policy" class="text-cyan-400 underline hover:text-cyan-300">Privacy Policy</a> and <a href="/consent" class="text-cyan-400 underline hover:text-cyan-300">consent</a> to PeakLine Web contacting me via email/phone regarding my inquiry.
+                </label>
+              </div>
+
+              <div class="flex items-start gap-3 rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
+                <input id="biz-terms" type="checkbox" required class="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-600 bg-slate-900 text-emerald-500 focus:ring-emerald-500 cursor-pointer" />
+                <label for="biz-terms" class="text-xs sm:text-sm text-slate-300 leading-relaxed cursor-pointer">
+                  <strong>Terms &amp; Conditions:</strong> I have read and agree to PeakLine Web's <a href="/terms" class="text-emerald-400 underline hover:text-emerald-300">Terms &amp; Conditions</a> (including the Free Preview policy and 50/50 milestone structure).
+                </label>
+              </div>
+            </div>
+
             <button type="submit" id="preview-submit-btn" class="w-full min-h-[48px] rounded-2xl bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 py-4 text-base font-extrabold text-slate-950 shadow-xl shadow-cyan-500/25 hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
-              <span id="preview-btn-text">Request My Free Custom Preview →</span>
+              <span id="preview-btn-text">Review &amp; Request Free Preview →</span>
               <span id="preview-btn-spinner" class="hidden animate-spin h-5 w-5 border-2 border-slate-950 border-t-transparent rounded-full" aria-hidden="true"></span>
             </button>
           </form>
+
+          <!-- Step 2: Interactive Review & Confirm Modal (Prevents Accidental Submissions) -->
+          <div id="preview-confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
+            <div class="w-full max-w-lg rounded-3xl border border-slate-700 bg-[#0D1322] p-6 sm:p-8 shadow-2xl space-y-5">
+              <div>
+                <span class="inline-block rounded-full bg-cyan-500/15 border border-cyan-500/30 px-3 py-1 text-[11px] font-bold text-cyan-300 uppercase tracking-wider">
+                  Step 2 of 2 • Final Confirmation
+                </span>
+                <h3 id="modal-confirm-title" class="font-display mt-2.5 text-xl font-extrabold text-white">
+                  Confirm Your Free Preview Request
+                </h3>
+                <p class="mt-1 text-xs sm:text-sm text-slate-300">
+                  Please verify your details below before sending so we know this request is intentional:
+                </p>
+              </div>
+
+              <div id="modal-review-summary" class="rounded-xl border border-slate-800 bg-slate-950/90 p-4 text-xs sm:text-sm text-slate-300 space-y-2"></div>
+
+              <div class="flex items-start gap-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-3.5">
+                <input id="modal-final-confirm-check" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-600 bg-slate-900 text-emerald-500 focus:ring-emerald-500 cursor-pointer" />
+                <label for="modal-final-confirm-check" class="text-xs text-slate-200 leading-relaxed cursor-pointer">
+                  Yes, my contact details are accurate and I confirm sending this request to <strong>peaklinekmr@gmail.com</strong>.
+                </label>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                <button type="button" id="modal-confirm-send-btn" class="flex-1 min-h-[48px] rounded-xl bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 px-5 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-cyan-500/20 hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+                  <span id="modal-send-text">Confirm &amp; Send Request →</span>
+                  <span id="modal-send-spinner" class="hidden animate-spin h-4 w-4 border-2 border-slate-950 border-t-transparent rounded-full" aria-hidden="true"></span>
+                </button>
+                <button type="button" id="modal-cancel-btn" class="min-h-[48px] rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-xs font-bold text-slate-300 hover:text-white hover:border-slate-500 transition-colors">
+                  Go Back &amp; Edit
+                </button>
+              </div>
+            </div>
+          </div>
 
           <!-- Instant High-Trust Confirmation Screen -->
           <div id="preview-confirmation" class="hidden mt-8 rounded-2xl border border-emerald-500/40 bg-slate-950 p-6 sm:p-7 space-y-4">
@@ -1235,9 +1472,9 @@
                 ✓
               </div>
               <div>
-                <h3 class="text-lg font-extrabold text-white">Custom Preview Brief Ready!</h3>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                  Your project brief has been compiled securely. Dispatch it directly via Email or WhatsApp below, or copy the brief with 1-click so our engineering team can build your preview:
+                <h3 id="preview-confirm-title" class="text-lg font-extrabold text-white">Free Preview Request Sent!</h3>
+                <p id="preview-confirm-subtitle" class="text-sm text-slate-300 leading-relaxed">
+                  We have received your project brief directly at <strong class="text-cyan-400">peaklinekmr@gmail.com</strong>. Our team will build your custom preview within 24–48 hours and reach out to you.
                 </p>
               </div>
             </div>
@@ -1288,7 +1525,7 @@
         </div>
 
         <!-- Contact & Handles -->
-        <div class="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-slate-400">
+        <div class="flex flex-wrap items-center justify-center gap-5 text-xs sm:text-sm text-slate-400">
           <a href="mailto:peaklinekmr@gmail.com" class="hover:text-cyan-400 transition-colors flex items-center gap-1.5 min-h-[32px]">
             <svg class="h-4 w-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
@@ -1301,9 +1538,11 @@
             <span class="text-cyan-400">@peaklinekmr</span>
           </span>
           <span>•</span>
-          <a href="#packages" class="hover:text-cyan-400 transition-colors min-h-[32px] flex items-center">Pricing</a>
+          <a href="/privacy-policy" class="hover:text-cyan-400 transition-colors min-h-[32px] flex items-center">Privacy Policy</a>
           <span>•</span>
-          <a href="#claim-demo" class="hover:text-emerald-400 transition-colors min-h-[32px] flex items-center">Free Preview</a>
+          <a href="/terms" class="hover:text-cyan-400 transition-colors min-h-[32px] flex items-center">Terms &amp; Conditions</a>
+          <span>•</span>
+          <a href="/consent" class="hover:text-cyan-400 transition-colors min-h-[32px] flex items-center">Data Consent</a>
         </div>
 
         <!-- Copyright -->
@@ -1403,9 +1642,8 @@
     const CONFIG = {
       AGENCY_EMAIL: 'peaklinekmr@gmail.com',
       AGENCY_HANDLE: '@peaklinekmr',
-      // Optional: Set your Cloudflare Worker / Formspree / Webhook URL here if desired.
-      // Leave empty for seamless client-side sanitized mailto + clipboard fallback.
-      BACKEND_WEBHOOK_URL: '',
+      // Direct AJAX email delivery endpoint (no backend server required)
+      BACKEND_WEBHOOK_URL: 'https://formsubmit.co/ajax/peaklinekmr@gmail.com',
       CHAT_RATE_LIMIT_MS: 1200,
       SUBMISSION_COOLDOWN_MS: 3000
     };
@@ -1454,10 +1692,13 @@
       link.addEventListener('click', () => toggleMobileMenu(true));
     });
 
-    // Close menu or chat on Escape key press
+    // Close menu, modal, or chat on Escape key press
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         toggleMobileMenu(true);
+        if (confirmModal && !confirmModal.classList.contains('hidden')) {
+          confirmModal.classList.add('hidden');
+        }
         if (!chatWindow.classList.contains('hidden')) {
           chatWindow.classList.add('hidden');
           openChatBtn.setAttribute('aria-expanded', 'false');
@@ -1665,31 +1906,43 @@
       siteInput.focus();
     });
 
-    // 5. Secure Lead Form Submission (Honeypot + Rate Limit + Sanitization + Backend Ready)
+    // 5. Secure Lead Form Submission (Multi-Step Confirmation + Retry-Safe Gmail Delivery)
     const previewForm = document.getElementById('preview-request-form');
     const previewConfirmation = document.getElementById('preview-confirmation');
-    const submitBtn = document.getElementById('preview-submit-btn');
-    const btnText = document.getElementById('preview-btn-text');
-    const btnSpinner = document.getElementById('preview-btn-spinner');
+    const confirmModal = document.getElementById('preview-confirm-modal');
+    const modalReviewSummary = document.getElementById('modal-review-summary');
+    const modalFinalCheck = document.getElementById('modal-final-confirm-check');
+    const modalConfirmSendBtn = document.getElementById('modal-confirm-send-btn');
+    const modalCancelBtn = document.getElementById('modal-cancel-btn');
+    const modalSendText = document.getElementById('modal-send-text');
+    const modalSendSpinner = document.getElementById('modal-send-spinner');
     let generatedBriefText = '';
+    let pendingLeadData = null;
     let lastSubmitTime = 0;
 
-    previewForm.addEventListener('submit', async (e) => {
+    // Step 1: Validate inputs + Consent & Terms checkboxes, then open Step 2 Review Modal
+    previewForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
       // Bot Honeypot Check: if bot fills this hidden field, silently abort
       const honeypot = document.getElementById('form-honeypot').value;
       if (honeypot && honeypot.trim().length > 0) {
-        console.warn('Bot submission dropped.');
         return;
       }
 
-      // Submission cooldown / rate limit
-      const now = Date.now();
-      if (now - lastSubmitTime < CONFIG.SUBMISSION_COOLDOWN_MS) {
+      // Confirmation 1: Email Consent & Terms & Conditions Checkboxes
+      const consentCheckbox = document.getElementById('biz-consent');
+      const termsCheckbox = document.getElementById('biz-terms');
+      if (!consentCheckbox || !consentCheckbox.checked) {
+        alert('Please check the Email & Contact Consent box to continue.');
+        if (consentCheckbox) consentCheckbox.focus();
         return;
       }
-      lastSubmitTime = now;
+      if (!termsCheckbox || !termsCheckbox.checked) {
+        alert('Please check the Terms & Conditions agreement box to continue.');
+        if (termsCheckbox) termsCheckbox.focus();
+        return;
+      }
 
       // Extract and sanitize input data
       const bizName = sanitizeHeader(document.getElementById('biz-name').value);
@@ -1703,46 +1956,115 @@
         return;
       }
 
-      // UI Loading state
-      submitBtn.disabled = true;
-      btnText.classList.add('hidden');
-      btnSpinner.classList.remove('hidden');
-
-      const payload = {
-        businessName: bizName,
-        industry: bizIndustry,
-        website: bizWebsite,
-        contact: bizContact,
-        targetTier: chosenPlan || 'Free Preview Mockup',
-        bottleneckNotes: bizNotes,
-        submittedAt: new Date().toISOString()
+      pendingLeadData = {
+        bizName,
+        bizIndustry,
+        bizWebsite,
+        bizContact,
+        bizNotes,
+        targetTier: chosenPlan || 'Free Preview Mockup'
       };
 
-      // Optional Backend Webhook Dispatch (e.g. Cloudflare Worker or Formspree)
-      if (CONFIG.BACKEND_WEBHOOK_URL) {
+      // Populate Step 2 Review Modal safely
+      modalReviewSummary.innerHTML = `
+        <div class="flex justify-between gap-4"><strong class="text-slate-400">Business:</strong> <span class="text-white font-semibold text-right">${escapeHtml(bizName)}</span></div>
+        <div class="flex justify-between gap-4"><strong class="text-slate-400">Industry:</strong> <span class="text-cyan-300 text-right">${escapeHtml(bizIndustry)}</span></div>
+        <div class="flex justify-between gap-4"><strong class="text-slate-400">Website:</strong> <span class="text-slate-200 text-right">${escapeHtml(bizWebsite)}</span></div>
+        <div class="flex justify-between gap-4"><strong class="text-slate-400">Contact:</strong> <span class="text-emerald-300 font-semibold text-right">${escapeHtml(bizContact)}</span></div>
+        <div class="flex justify-between gap-4"><strong class="text-slate-400">Target Tier:</strong> <span class="text-white text-right">${escapeHtml(pendingLeadData.targetTier)}</span></div>
+      `;
+
+      modalFinalCheck.checked = false;
+      confirmModal.classList.remove('hidden');
+      modalFinalCheck.focus();
+    });
+
+    modalCancelBtn.addEventListener('click', () => {
+      confirmModal.classList.add('hidden');
+    });
+
+    // Helper: Retry-safe POST to Gmail via FormSubmit
+    async function dispatchToGmail(payload) {
+      if (!CONFIG.BACKEND_WEBHOOK_URL) return false;
+      for (let attempt = 0; attempt < 2; attempt++) {
         try {
-          await fetch(CONFIG.BACKEND_WEBHOOK_URL, {
+          const res = await fetch(CONFIG.BACKEND_WEBHOOK_URL, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
-              'X-Requested-With': 'XMLHttpRequest'
+              'Accept': 'application/json'
             },
             body: JSON.stringify(payload)
           });
-        } catch (err) {
-          console.warn('Webhook dispatch skipped, using client fallback:', err.message);
+          if (res.ok) return true;
+        } catch {
+          // Retry once on transient network blip
         }
+      }
+      return false;
+    }
+
+    // Step 2 -> Step 3: Final Confirmed Dispatch to Gmail
+    modalConfirmSendBtn.addEventListener('click', async () => {
+      if (!pendingLeadData) return;
+
+      if (!modalFinalCheck.checked) {
+        alert('Please check the final confirmation box to verify your request is intentional.');
+        modalFinalCheck.focus();
+        return;
+      }
+
+      const now = Date.now();
+      if (now - lastSubmitTime < CONFIG.SUBMISSION_COOLDOWN_MS) {
+        return;
+      }
+      lastSubmitTime = now;
+
+      modalConfirmSendBtn.disabled = true;
+      modalSendText.classList.add('hidden');
+      modalSendSpinner.classList.remove('hidden');
+
+      const refId = 'PL-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+      const { bizName, bizIndustry, bizWebsite, bizContact, bizNotes, targetTier } = pendingLeadData;
+
+      const payload = {
+        _subject: `[${refId}] Confirmed Free Custom Preview Request — ${bizName}`,
+        _template: 'table',
+        _captcha: 'false',
+        'Reference ID': refId,
+        'Business Name': bizName,
+        'Industry': bizIndustry,
+        'Current Website': bizWebsite,
+        'Contact Info': bizContact,
+        'Target Package': targetTier,
+        'Goals / Notes': bizNotes,
+        'Email Consent': 'Yes (Explicitly Confirmed)',
+        'Terms & Conditions': 'Agreed (Explicitly Confirmed)',
+        'Intentional Double-Confirmed': 'Yes (2-Step Modal Verified)',
+        'Submitted At': new Date().toISOString()
+      };
+
+      const deliverySuccess = await dispatchToGmail(payload);
+
+      const confirmTitle = document.getElementById('preview-confirm-title');
+      const confirmSubtitle = document.getElementById('preview-confirm-subtitle');
+      if (deliverySuccess) {
+        confirmTitle.textContent = `Request #${refId} Confirmed & Sent!`;
+        confirmSubtitle.innerHTML = `We have received your confirmed brief directly at <strong class="text-cyan-400">${CONFIG.AGENCY_EMAIL}</strong>. Our team will build your custom preview within 24–48 hours and reach out to you.`;
+      } else {
+        confirmTitle.textContent = `Request #${refId} Ready — Click Email Below!`;
+        confirmSubtitle.innerHTML = `Direct auto-send could not reach the network (you may be offline). Click <strong>Send via Email</strong> below to dispatch your brief directly to <strong class="text-cyan-400">${CONFIG.AGENCY_EMAIL}</strong>:`;
       }
 
       generatedBriefText = [
-        `=== PEAKLINE WEB - FREE CUSTOM PREVIEW REQUEST ===`,
+        `=== PEAKLINE WEB - CONFIRMED PREVIEW REQUEST (${refId}) ===`,
         `Business Name: ${bizName}`,
         `Industry: ${bizIndustry}`,
         `Current Website: ${bizWebsite}`,
         `Contact Info: ${bizContact}`,
-        `Target Package: ${payload.targetTier}`,
+        `Target Package: ${targetTier}`,
         `Goals / Notes: ${bizNotes}`,
-        `Delivery Terms: 50% Upfront / 50% Upon Delivery`,
+        `Consent & Terms: Confirmed (Email Consent + Terms & Conditions)`,
         `Dispatched: ${new Date().toLocaleDateString()}`
       ].join('\n');
 
@@ -1752,18 +2074,18 @@
         .map(line => `<div>${escapeHtml(line)}</div>`)
         .join('');
 
-      // Build safe mailto link
-      const emailSubject = encodeURIComponent(`Free Custom Preview Request — ${bizName}`);
+      // Build safe mailto link fallback
+      const emailSubject = encodeURIComponent(`[${refId}] Free Custom Preview Request — ${bizName}`);
       const emailBody = encodeURIComponent(
-        `Hi PeakLine Web Team,\n\nI would like to request a free custom visual preview for my business:\n\n${generatedBriefText}\n\nLooking forward to seeing the live preview concept!\n\nBest regards,\n${bizName}`
+        `Hi PeakLine Web Team,\n\nI have confirmed my request for a free custom visual preview:\n\n${generatedBriefText}\n\nBest regards,\n${bizName}`
       );
       document.getElementById('mailto-launch-btn').href = `mailto:${CONFIG.AGENCY_EMAIL}?subject=${emailSubject}&body=${emailBody}`;
 
-      // Reset button state
-      submitBtn.disabled = false;
-      btnText.classList.remove('hidden');
-      btnSpinner.classList.add('hidden');
+      modalConfirmSendBtn.disabled = false;
+      modalSendText.classList.remove('hidden');
+      modalSendSpinner.classList.add('hidden');
 
+      confirmModal.classList.add('hidden');
       previewForm.classList.add('hidden');
       previewConfirmation.classList.remove('hidden');
     });

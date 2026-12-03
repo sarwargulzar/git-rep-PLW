@@ -1,0 +1,38 @@
+# PeakLine Web
+
+> PeakLine Web (a PeakLine company) builds high-converting websites, frictionless booking and triage flows, and 24/7 AI chat assistants for service businesses—delivered in 3–5 days with zero monthly server bloat.
+
+- Website: https://peaklinekmr.com/
+- Email: peaklinekmr@gmail.com
+- Social: @peaklinekmr
+
+## Core Offer
+- **Custom Websites:** Mobile-first, sub-second static cloud-edge sites (GitHub Pages / Cloudflare) with $0 heavy monthly server bills.
+- **Interactive Booking & Triage Flows:** Industry-specific instant dispatch, appointment reservation, and rate/tariff estimators that replace clunky contact forms.
+- **24/7 AI Concierge:** Custom AI chat assistants trained on a business's exact services, pricing, insurance/FAQs, and lead routing rules.
+- **Show-Don't-Tell Process:** We build a free live interactive preview for prospective clients first before any payment.
+
+## Payment & Delivery Terms
+- **Turnaround:** 3–5 business days for standard tiers (5–8 days for custom AI/3D flagships).
+- **Payment Split:** 50% upfront to lock scope, 50% upon final delivery before custom domain launch.
+- **Domains:** Custom `.com` / `.in` domains configured at registrar cost.
+
+## Target Industries
+- Home Services (Plumbing, HVAC, Electricians, Contractors, Roofing)
+- Dental & Medical Clinics
+- Hospitality & Boutique Stays
+- Pet Grooming, Auto Detailing & Local Service Businesses
+
+## Pricing Tiers
+
+### Global USD
+- **Starter ($250–$400 one-time):** Mobile-first landing page, 1-tap call/SMS/WhatsApp inquiry flow, Google Maps & reviews, static cloud-edge hosting.
+- **Growth & Booking ($600–$900 one-time):** Up to 5 custom sections, interactive booking or estimate triage flow, local SEO optimization, direct lead notifications.
+- **AI & Authority ($1,200+ custom scope):** Everything in Growth plus a custom 24/7 AI Concierge, multi-channel routing, calendar sync, and bespoke micro-interactions.
+
+### Local INR
+- **1. Starter (₹4,999):** Single-page mobile site, services menu, 10-photo gallery, Google Maps/Reviews, WhatsApp CTA.
+- **2. Business Growth (₹9,999):** Up to 4 structured pages, 1 walkthrough video, 1 smart tool (Estimator OR Live Slot).
+- **3. Conversion Pro (₹16,999):** Both smart tools unlocked, multi-step booking/inquiry flow, custom UI, local SEO schema.
+- **4. Brand Authority (₹27,999):** 3D interactive elements, up to 3 walkthrough videos, bespoke animations, bilingual toggle (English & Urdu/Hindi).
+- **5. Enterprise Flagship (₹55,000 setup + ₹5,500/mo):** Full 24/7 AI Concierge, Owner Admin Dashboard, Automated Booking Engine, WAF/DDoS security, daily cloud backups.
