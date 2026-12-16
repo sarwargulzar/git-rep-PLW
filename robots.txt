@@ -2,7 +2,20 @@ User-agent: *
 Allow: /
 Disallow: /preview/
 
+# Primary Search Engines
+User-agent: Googlebot
+Allow: /
+Disallow: /preview/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /preview/
+
 # AI Search & Answer Engines (GEO / AEO)
+User-agent: GPTBot
+Allow: /
+Disallow: /preview/
+
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /preview/
