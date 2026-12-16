@@ -1,1714 +1,934 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark scroll-smooth">
 <head>
-  <!-- avoid-ai-design-ignore-file: SD2 SD5 SD8 SD9 T1 K2 K3 L6 C5 L2 SD6 -- Intentional brand choices per DESIGN.md: dark obsidian #060911 ground, cyan #06B6D4 & emerald #10B981 accents matching logo.png/og-banner.png; glassmorphism only on sticky header for functional layering; Plus Jakarta Sans as primary display face; "Booked Jobs" accent in headline is deliberate brand messaging; K2: intentional elevation hierarchy (card-elev-sm/md/lg) with distinct radius/shadow per DESIGN.md spec; L6: section widths intentionally varied per content (hero max-w-6xl, packages max-w-7xl, process max-w-6xl, why/claim max-w-4xl, footer max-w-7xl) per DESIGN.md "72rem prose, 80rem full-bleed"; C5: cyan glow shadows on ALL primary brand gradient buttons (cyan→teal→emerald) are deliberate brand expression per DESIGN.md "Gradients only in logo mark and primary CTA buttons" - the glow is part of the unified primary CTA visual system across hero, nav, demos, pricing, claim form, and chat widget; L2: Why PeakLine cards are NOT identical - Card 1 has progress bar, Card 2 has metrics grid, Card 3 has milestone timeline (3 distinct asymmetric layouts); SD6: 01/02/03 markers are meaningful step indicators for the 50/50 payment flow, not decorative -->
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>PeakLine Web | Custom Website Design &amp; Development</title>
-  <meta name="description" content="PeakLine Web builds custom website design, fast development, booking flows, 24/7 AI chat, and zero-bloat monthly maintenance. Claim your free preview." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEAKLINE WEB — Spatial Web, 3D Engineering, SEO, AEO &amp; GEO</title>
+  <meta name="description" content="PeakLine Web builds fast mobile-first websites, 3D interactive experiences, AI lead tools, and SEO, AEO, and GEO search visibility in Srinagar, Kashmir and globally." />
+  <meta name="keywords" content="PeakLine Web, website design Srinagar, Kashmir web development, SEO, AEO, Answer Engine Optimization, GEO, Generative Engine Optimization, 3D websites, Three.js" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="geo.region" content="IN-JK" />
+  <meta name="geo.placename" content="Srinagar, Jammu and Kashmir" />
+  <meta name="geo.position" content="34.0837;74.7973" />
+  <meta name="ICBM" content="34.0837, 74.7973" />
   <link rel="canonical" href="https://peaklinekmr.com/" />
   <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://peaklinekmr.com/llms.txt" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
 
-  <!-- Open Graph / Social Sharing Meta Tags -->
-  <meta property="og:title" content="PeakLine Web | Custom Website Design &amp; Development" />
-  <meta property="og:description" content="PeakLine Web builds custom website design, fast development, booking flows, 24/7 AI chat, and zero-bloat monthly maintenance. Claim your free preview." />
+  <!-- Open Graph & Social -->
   <meta property="og:type" content="website" />
+  <meta property="og:title" content="PEAKLINE WEB — Spatial Web, 3D Engineering, SEO, AEO &amp; GEO" />
+  <meta property="og:description" content="Custom websites, interactive booking &amp; 3D tools, and SEO, AEO &amp; GEO visibility for clinics, hospitality, retail, and global brands. 50% lock / 50% delivery." />
   <meta property="og:url" content="https://peaklinekmr.com/" />
   <meta property="og:site_name" content="PeakLine Web" />
-  <meta property="og:image" content="https://peaklinekmr.com/og-banner.png" />
-
-  <!-- Twitter Card Meta Tags -->
+  <meta property="og:image" content="https://peaklinekmr.com/assets/og-banner.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="PeakLine Web | Custom Website Design &amp; Development" />
-  <meta name="twitter:description" content="PeakLine Web builds custom website design, fast development, booking flows, 24/7 AI chat, and zero-bloat monthly maintenance. Claim your free preview." />
-  <meta name="twitter:image" content="https://peaklinekmr.com/og-banner.png" />
+  <meta name="twitter:title" content="PEAKLINE WEB — Spatial Web, 3D Engineering, SEO, AEO &amp; GEO" />
+  <meta name="twitter:description" content="High-converting websites, 3D showcases, and SEO + AEO + GEO readiness." />
+  <meta name="twitter:image" content="https://peaklinekmr.com/assets/og-banner.png" />
 
-  <!-- Favicon & App Icons -->
-  <link rel="icon" type="image/png" sizes="512x512" href="https://peaklinekmr.com/logo.png" />
-  <link rel="apple-touch-icon" href="https://peaklinekmr.com/logo.png" />
-
-  <!-- Structured Data (SEO, GEO & AEO: Organization, WebSite, Service, FAQPage) -->
+  <!-- Structured Data: SEO, AEO & GEO Schema -->
   <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://peaklinekmr.com/#organization",
+        "name": "PeakLine Web",
+        "url": "https://peaklinekmr.com/",
+        "logo": "https://peaklinekmr.com/assets/logo.png",
+        "email": "hello@peaklinekmr.com",
+        "parentOrganization": {
           "@type": "Organization",
-          "@id": "https://peaklinekmr.com/#organization",
-          "name": "PeakLine Web",
-          "url": "https://peaklinekmr.com/",
-          "logo": "https://peaklinekmr.com/logo.png",
-          "email": "peaklinekmr@gmail.com",
-          "parentOrganization": {
-            "@type": "Organization",
-            "name": "PeakLine"
-          },
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "email": "peaklinekmr@gmail.com",
-            "contactType": "sales",
-            "availableLanguage": ["English", "Hindi", "Urdu"]
-          }
+          "name": "PeakLine"
         },
-        {
-          "@type": "WebSite",
-          "@id": "https://peaklinekmr.com/#website",
-          "url": "https://peaklinekmr.com/",
-          "name": "PeakLine Web",
-          "publisher": {
-            "@id": "https://peaklinekmr.com/#organization"
-          }
-        },
-        {
-          "@type": ["LocalBusiness", "ProfessionalService"],
-          "@id": "https://peaklinekmr.com/#service",
-          "name": "PeakLine Web",
-          "url": "https://peaklinekmr.com/",
-          "logo": "https://peaklinekmr.com/logo.png",
-          "image": "https://peaklinekmr.com/og-banner.png",
-          "email": "peaklinekmr@gmail.com",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "hello@peaklinekmr.com",
           "telephone": "+91-9541038061",
-          "priceRange": "₹4,999 - ₹55,000 / $250 - $1,200+",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Srinagar",
-            "addressRegion": "Jammu & Kashmir",
-            "addressCountry": "IN"
-          },
-          "description": "High-converting custom websites, interactive booking and triage flows, and 24/7 AI chat assistants for service businesses with 3-5 day turnaround and zero monthly server bloat.",
-          "areaServed": [
-            { "@type": "City", "name": "Srinagar" },
-            { "@type": "AdministrativeArea", "name": "Kashmir" },
-            { "@type": "Country", "name": "India" },
-            { "@type": "Country", "name": "United States" }
-          ],
-          "serviceType": [
-            "Custom Website Design",
-            "Web Development",
-            "Interactive Booking & Triage Flows",
-            "24/7 AI Concierge Integration",
-            "Static Cloud-Edge Hosting"
-          ],
-          "hasOfferCatalog": {
-            "@type": "OfferCatalog",
-            "name": "PeakLine Web Packages",
-            "itemListElement": [
-              {
-                "@type": "Offer",
-                "name": "USD Starter",
-                "description": "High-converting mobile-first landing page with direct call, SMS, and WhatsApp capture.",
-                "priceSpecification": {
-                  "@type": "PriceSpecification",
-                  "minPrice": "250",
-                  "maxPrice": "400",
-                  "priceCurrency": "USD"
-                }
-              },
-              {
-                "@type": "Offer",
-                "name": "USD Growth & Booking",
-                "description": "Multi-section site with custom interactive booking or estimate triage flow and local SEO.",
-                "priceSpecification": {
-                  "@type": "PriceSpecification",
-                  "minPrice": "600",
-                  "maxPrice": "900",
-                  "priceCurrency": "USD"
-                }
-              },
-              {
-                "@type": "Offer",
-                "name": "USD AI & Authority",
-                "description": "Full custom UI flagship with 24/7 AI Concierge trained on business services and FAQs.",
-                "priceSpecification": {
-                  "@type": "PriceSpecification",
-                  "minPrice": "1200",
-                  "priceCurrency": "USD"
-                }
-              },
-              {
-                "@type": "Offer",
-                "name": "INR Starter",
-                "description": "Single-page mobile site with services menu, gallery, Google Maps, Reviews, and WhatsApp CTA.",
-                "price": "4999",
-                "priceCurrency": "INR"
-              },
-              {
-                "@type": "Offer",
-                "name": "INR Business Growth",
-                "description": "Up to 4 structured pages, 1 walkthrough video, and 1 smart tool (Estimator or Live Slot).",
-                "price": "9999",
-                "priceCurrency": "INR"
-              },
-              {
-                "@type": "Offer",
-                "name": "INR Conversion Pro",
-                "description": "Both smart tools unlocked, multi-step booking flow, custom UI, and local SEO schema.",
-                "price": "16999",
-                "priceCurrency": "INR"
-              },
-              {
-                "@type": "Offer",
-                "name": "INR Brand Authority",
-                "description": "3D interactive elements, up to 3 walkthrough videos, bespoke animations, and bilingual toggle.",
-                "price": "27999",
-                "priceCurrency": "INR"
-              },
-              {
-                "@type": "Offer",
-                "name": "INR Enterprise Flagship",
-                "description": "Full 24/7 AI Concierge, Owner Admin Dashboard, Automated Booking Engine, and WAF/DDoS security.",
-                "price": "55000",
-                "priceCurrency": "INR"
-              }
-            ]
-          }
+          "contactType": "sales",
+          "availableLanguage": ["English", "Hindi", "Urdu"]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://peaklinekmr.com/#website",
+        "url": "https://peaklinekmr.com/",
+        "name": "PeakLine Web",
+        "publisher": {
+          "@id": "https://peaklinekmr.com/#organization"
+        }
+      },
+      {
+        "@type": ["LocalBusiness", "ProfessionalService"],
+        "@id": "https://peaklinekmr.com/#service",
+        "name": "PeakLine Web",
+        "url": "https://peaklinekmr.com/",
+        "logo": "https://peaklinekmr.com/assets/logo.png",
+        "image": "https://peaklinekmr.com/assets/og-banner.png",
+        "email": "hello@peaklinekmr.com",
+        "telephone": "+91-9541038061",
+        "priceRange": "₹4,999 - ₹55,000 / $250 - $1,500+",
+        "founder": {
+          "@type": "Person",
+          "name": "Sarwar Bhat"
         },
-        {
-          "@type": "FAQPage",
-          "@id": "https://peaklinekmr.com/#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Why is a custom-coded website faster and safer than WordPress?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Custom-coded static websites eliminate bloated WordPress plugins, database queries, and vulnerable PHP servers. Deployed on global cloud-edge CDNs like Cloudflare, PeakLine Web sites load in under one second worldwide, score 95+ on Core Web Vitals, and carry zero forced monthly server maintenance fees or plugin security headaches."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What are your website pricing packages for Srinagar and global clients?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "PeakLine Web offers transparent flat-rate packages for both local and global clients. Local INR tiers start at ₹4,999 for Starter sites, ₹9,999 for Business Growth, and ₹16,999 for Conversion Pro in Srinagar and India. Global USD tiers range from $250–$400 for Starter to $1,200+ for AI Flagships."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How fast is your turnaround time from preview to launch?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Standard high-converting websites and booking flows are engineered and ready in 3 to 5 business days once your business details and photos are shared. Custom AI Concierge, bilingual, or 3D Brand Authority builds take 5 to 8 days, starting with a free interactive preview within 24–48 hours."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "How do your 24/7 AI chat and booking integrations work?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "We integrate custom 24/7 AI Concierges trained on your exact services, pricing, and FAQs alongside instant booking and emergency triage flows. Visitors can check availability, calculate rates, or reserve slots in seconds, while qualified leads route straight to your WhatsApp, SMS, or inbox without phone tag."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Do I get 100% ownership of my website code and how do payments work?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes. Upon final delivery payment, you receive 100% ownership of your custom source code, assets, and domain setup with zero vendor lock-in. We work on a low-risk 50/50 milestone split: 50% upfront when locking scope, and 50% only after you approve the completed build before launch."
-              }
-            }
+        "sameAs": [
+          "https://www.instagram.com/peaklinekmr/",
+          "https://wa.me/919541038061",
+          "mailto:hello@peaklinekmr.com"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Srinagar",
+          "addressRegion": "Jammu and Kashmir",
+          "addressCountry": "IN"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Srinagar" },
+          { "@type": "AdministrativeArea", "name": "Jammu and Kashmir" },
+          { "@type": "Country", "name": "India" },
+          { "@type": "Place", "name": "Global" }
+        ],
+        "serviceType": [
+          "Custom Website Design",
+          "3D & Interactive Web Engineering",
+          "Booking & Lead Capture Flows",
+          "SEO, AEO & GEO Optimization"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "PeakLine Web Packages",
+          "itemListElement": [
+            { "@type": "Offer", "name": "Starter (INR)", "price": "4999", "priceCurrency": "INR" },
+            { "@type": "Offer", "name": "Business Growth (INR)", "price": "9999", "priceCurrency": "INR" },
+            { "@type": "Offer", "name": "Conversion Pro (INR)", "price": "16999", "priceCurrency": "INR" },
+            { "@type": "Offer", "name": "Brand Authority (INR)", "price": "27999", "priceCurrency": "INR" },
+            { "@type": "Offer", "name": "Enterprise Flagship Setup (INR)", "price": "55000", "priceCurrency": "INR" },
+            { "@type": "Offer", "name": "Tier 1 Starter Launch (USD)", "price": "250", "priceCurrency": "USD" },
+            { "@type": "Offer", "name": "Tier 2 Business Growth (USD)", "price": "600", "priceCurrency": "USD" },
+            { "@type": "Offer", "name": "Tier 3 Business Pro + AI (USD)", "price": "1000", "priceCurrency": "USD" },
+            { "@type": "Offer", "name": "Tier 4 Flagship Authority (USD)", "price": "1500", "priceCurrency": "USD" }
           ]
         }
-      ]
-    }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://peaklinekmr.com/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the 50% lock / 50% delivery workflow work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We build a free custom live preview first so you see the exact direction before committing. Once approved, 50% locks the build sprint and the remaining 50% is collected only upon final delivery."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is a custom-coded website faster and safer than WordPress?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Custom-coded static sites eliminate bloated plugins, database bottlenecks, and vulnerable PHP servers. Deployed on global edge CDNs, PeakLine Web builds load in under a second with zero forced monthly server fees."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are your website pricing tiers in INR and USD?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Local INR packages start at ₹4,999 for Starter, ₹9,999 for Business Growth, and ₹16,999 to ₹55,000 for Conversion Pro and Flagship builds. Global USD packages start at $250–$400 setup for Tier 1 Starter up to $1,500+ for Flagship Authority."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do SEO, AEO, and GEO do for a business website?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "SEO improves traditional search rankings, AEO (Answer Engine Optimization) structures clear answers and FAQPage schema for featured snippets and voice search, and GEO (Generative Engine Optimization) strengthens entity clarity so AI assistants cite your business."
+            }
+          }
+        ]
+      }
+    ]
+  }
   </script>
 
-  <!-- Fonts: Plus Jakarta Sans (display) & Inter (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <style>
-    /* Custom High-Tech Styling */
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    body {
-      background-color: #060911;
-      color: #F8FAFC;
-      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-      overflow-x: hidden;
-      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .font-display {
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    }
-
-    /* Prevent mobile tap latency */
-    button, a, input, select, textarea {
-      touch-action: manipulation;
-    }
-
-    /* Mobile inputs >= 16px to prevent iOS auto-zoom */
-    input, select, textarea {
-      font-size: 16px !important;
-    }
-    @media (min-width: 640px) {
-      input, select, textarea {
-        font-size: 0.875rem !important; /* 14px on desktop */
-      }
-    }
-
-    /* Glassmorphism ONLY on sticky header for functional layering over scroll -- avoid-ai-design-ignore: K3 */
-    .glass-nav {
-      background: rgba(6, 9, 17, 0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    }
-
-    /* Cards use opaque surfaces with elevation hierarchy -- no glassmorphism */
-    .glass-card {
-      background: linear-gradient(135deg, rgba(13, 19, 34, 0.95) 0%, rgba(9, 13, 24, 1) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: border-color 0.2s cubic-bezier(0.2, 0, 0.38, 1), box-shadow 0.2s cubic-bezier(0.2, 0, 0.38, 1);
-    }
-
-    .glass-card:hover {
-      border-color: rgba(6, 182, 212, 0.35);
-      box-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.4);
-    }
-
-    /* Elevation hierarchy (per DESIGN.md) */
-    .card-elev-sm { border-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.3); }
-    .card-elev-md { border-radius: 10px; box-shadow: 0 4px 12px -2px rgba(0,0,0,0.35); }
-    .card-elev-lg { border-radius: 16px; box-shadow: 0 12px 28px -8px rgba(0,0,0,0.4); }
-
-    /* Page-to-page 3D transitions (matches legal pages) */
-    .page-3d-shell {
-      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
-      transform-origin: center top;
-    }
-    .page-3d-leaving {
-      opacity: 0 !important;
-      transform: perspective(1200px) translateZ(-28px) scale(0.985) !important;
-    }
-    @keyframes page3dEnter {
-      from { opacity: 0; transform: perspective(1200px) translateY(12px) scale(0.99); }
-      to { opacity: 1; transform: none; }
-    }
-    .page-3d-enter { animation: page3dEnter 0.42s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    @media (prefers-reduced-motion: reduce) {
-      .page-3d-enter { animation: none; }
-      .page-3d-shell { transition: none; }
-    }
-
-    /* Reduced motion guard -- all non-essential animation disabled */
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-
-    /* Scrollbar */
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #060911;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1E293B;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #334155;
-    }
-
-    /* Floating Widget Safe Area */
-    .chat-widget-pos {
-      bottom: max(1.25rem, calc(1rem + env(safe-area-inset-bottom, 0px)));
-      right: max(1.25rem, calc(1rem + env(safe-area-inset-right, 0px)));
-    }
-
-    /* Typing Dots */
-    .typing-dot {
-      animation: typingBounce 1.4s infinite ease-in-out both;
-    }
-    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
-    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
-    @keyframes typingBounce {
-      0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
-      40% { transform: scale(1); opacity: 1; }
-    }
-  </style>
+  <script src="tailwind-config.js"></script>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+<body class="bg-[#050507] text-slate-100 antialiased selection:bg-[#7C3AED]/40 selection:text-white pl-loading">
 
-  <!-- STICKY HEADER (glassmorphism only here for functional layering) -->
-  <header class="sticky top-0 z-40 glass-nav">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-      
-      <!-- Brand Logo -->
-      <a href="#" class="flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-xl p-1">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-cyan-500 via-teal-400 to-emerald-400 text-slate-950 font-black shadow-lg shadow-cyan-500/25 transition-transform duration-300 group-hover:scale-105">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 17l6-6 4 4 8-8" />
-            <path d="M17 7h4v4" />
-          </svg>
-        </div>
-        <div class="flex flex-col">
-          <div class="flex items-center gap-1.5">
-            <span class="font-display text-lg font-extrabold tracking-tight text-white">PeakLine</span>
-            <span class="font-display text-lg font-extrabold text-cyan-400">Web</span>
-          </div>
-          <span class="text-[9.5px] font-semibold text-slate-400">A PeakLine Company</span>
+  <!-- PeakLine Web Entrance Curtain -->
+  <div id="pl-entrance" aria-hidden="true">
+    <div class="pl-entrance-grid"></div>
+    <div class="pl-entrance-glow"></div>
+    <div class="relative z-10 flex flex-col items-center text-center px-6">
+      <div class="pl-logo-box mb-5">
+        <svg class="h-12 w-12" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="plEntranceBack" x1="24" y1="8" x2="42" y2="38" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38BDF8" />
+              <stop offset="100%" stop-color="#2563EB" />
+            </linearGradient>
+            <linearGradient id="plEntranceFront" x1="8" y1="42" x2="56" y2="6" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2563EB" />
+              <stop offset="55%" stop-color="#38BDF8" />
+              <stop offset="100%" stop-color="#7C3AED" />
+            </linearGradient>
+          </defs>
+          <path class="pl-svg-stroke" d="M25 22L35 11L43 20" stroke="url(#plEntranceBack)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="pl-svg-stroke" d="M9 41L23 23L33 35L53 11" stroke="url(#plEntranceFront)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="pl-svg-stroke" d="M41 11H54V24" stroke="#38BDF8" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="pl-svg-stroke" d="M36 41L46 29L53 38" stroke="#2563EB" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div class="overflow-hidden">
+        <span class="pl-word-rise text-2xl sm:text-4xl font-bold tracking-[0.22em] text-white">PEAKLINE</span>
+      </div>
+      <div class="overflow-hidden mt-1">
+        <span class="pl-word-rise text-xs sm:text-sm font-semibold tracking-[0.42em] text-sky-400" style="animation-delay: 0.45s;">WEB</span>
+      </div>
+      <p class="pl-sub-fade text-[11px] uppercase tracking-[0.26em] text-slate-400 mt-3">
+        Spatial Architecture &amp; Growth Engineering
+      </p>
+
+      <div class="w-44 h-[2px] bg-white/10 rounded-full overflow-hidden mt-6">
+        <div class="pl-bar-fill w-full h-full bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#7C3AED]"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Spatial Scroll Progress Line -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] z-[60] bg-transparent pointer-events-none">
+    <div id="scroll-progress-line" class="h-full w-0 bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#7C3AED] transition-[width] duration-75"></div>
+  </div>
+
+  <!-- 1. Floating Pill Navbar -->
+  <header class="fixed top-4 inset-x-0 z-50 px-4">
+    <nav class="max-w-5xl mx-auto rounded-full obsidian-card px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-2xl shadow-black/70">
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <svg class="h-8 w-8 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="PeakLine Web Logo">
+          <defs>
+            <linearGradient id="plPeakBack" x1="24" y1="8" x2="42" y2="38" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38BDF8" />
+              <stop offset="100%" stop-color="#2563EB" />
+            </linearGradient>
+            <linearGradient id="plPeakFront" x1="8" y1="42" x2="56" y2="6" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2563EB" />
+              <stop offset="55%" stop-color="#38BDF8" />
+              <stop offset="100%" stop-color="#7C3AED" />
+            </linearGradient>
+          </defs>
+          <path d="M25 22L35 11L43 20" stroke="url(#plPeakBack)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M9 41L23 23L33 35L53 11" stroke="url(#plPeakFront)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M41 11H54V24" stroke="#38BDF8" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M36 41L46 29L53 38" stroke="#2563EB" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span class="text-sm sm:text-base font-bold tracking-[0.18em] text-white">PEAKLINE</span>
+          <span class="text-[10px] font-semibold tracking-[0.34em] text-sky-400 mt-0.5">WEB</span>
         </div>
       </a>
 
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-300" aria-label="Main Navigation">
-        <a href="#demos" class="hover:text-cyan-400 focus-visible:text-cyan-400 focus-visible:outline-none transition-colors">Interactive Demos</a>
-        <a href="#why-peakline" class="hover:text-cyan-400 focus-visible:text-cyan-400 focus-visible:outline-none transition-colors">Why PeakLine</a>
-        <a href="#packages" class="hover:text-cyan-400 focus-visible:text-cyan-400 focus-visible:outline-none transition-colors">Pricing &amp; Tiers</a>
-        <a href="#process" class="hover:text-cyan-400 focus-visible:text-cyan-400 focus-visible:outline-none transition-colors">3-Step Process</a>
-        <a href="#faq" class="hover:text-cyan-400 focus-visible:text-cyan-400 focus-visible:outline-none transition-colors">FAQ</a>
-      </nav>
+      <div class="hidden md:flex items-center gap-6 text-xs sm:text-sm text-slate-300">
+        <a href="#brand-simulator" class="hover:text-white transition-colors">Brand Simulator</a>
+        <a href="#sandboxes" class="hover:text-white transition-colors">3D Sandboxes</a>
+        <a href="#search-visibility" class="hover:text-white transition-colors">SEO · AEO · GEO</a>
+        <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      </div>
 
-      <!-- Nav CTA & Mobile Menu Toggle -->
-      <div class="flex items-center gap-3">
-        <a href="#claim-demo" class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-slate-950 shadow-md shadow-cyan-500/20 hover:shadow-cyan-500/40 hover:brightness-110 active:scale-95 transition-all">
-          <span>Claim Free Preview</span>
-          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-          </svg>
+      <div class="flex items-center gap-2">
+        <a href="https://wa.me/919541038061?text=Hi%20PeakLine%20Web%2C%20I%20would%20like%20a%20free%20website%20preview." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center min-h-[44px] px-4 py-2 rounded-full text-xs font-medium text-slate-200 border border-white/15 hover:border-[#7C3AED] hover:bg-white/5 active:scale-95 transition">
+          WhatsApp
         </a>
-
-        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle Navigation Menu" class="md:hidden flex h-11 w-11 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/90 text-slate-300 hover:text-white hover:border-slate-700 active:scale-95 transition-all">
-          <svg id="hamburger-icon" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        <a href="#contact" class="hidden sm:inline-flex items-center min-h-[44px] px-4 py-2 rounded-full text-xs font-medium text-white gradient-accent hover:opacity-95 active:scale-95 transition">
+          Start Build
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu" class="md:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full border border-white/15 text-slate-200 hover:border-[#7C3AED] hover:bg-white/5 active:scale-95 transition">
+          <svg id="mobile-menu-open-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
           </svg>
-          <svg id="close-icon" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg id="mobile-menu-close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
-    </div>
+    </nav>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden border-b border-slate-800/80 bg-[#060911]/98 px-5 py-5 md:hidden space-y-3" role="dialog" aria-label="Mobile Navigation">
-      <a href="#demos" class="mobile-nav-link block rounded-xl px-4 py-3 text-base font-semibold text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 transition-all">Interactive Demos</a>
-      <a href="#why-peakline" class="mobile-nav-link block rounded-xl px-4 py-3 text-base font-semibold text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 transition-all">Why PeakLine</a>
-      <a href="#packages" class="mobile-nav-link block rounded-xl px-4 py-3 text-base font-semibold text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 transition-all">Pricing &amp; Tiers</a>
-      <a href="#process" class="mobile-nav-link block rounded-xl px-4 py-3 text-base font-semibold text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 transition-all">3-Step Process</a>
-      <a href="#faq" class="mobile-nav-link block rounded-xl px-4 py-3 text-base font-semibold text-slate-200 hover:bg-slate-800/70 hover:text-cyan-400 transition-all">FAQ</a>
-      <div class="pt-2">
-        <a href="#claim-demo" class="mobile-nav-link flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-400 py-3.5 text-center text-sm font-extrabold text-slate-950 shadow-md">
-          <span>Claim Free Preview</span>
-          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-          </svg>
+    <!-- Mobile Navigation Drawer (<768px) -->
+    <div id="mobile-nav-drawer" class="hidden md:hidden max-w-5xl mx-auto mt-2 rounded-2xl obsidian-card p-3 shadow-2xl shadow-black/80">
+      <div class="flex flex-col space-y-1 text-sm text-slate-200">
+        <a href="#brand-simulator" class="mobile-nav-link min-h-[44px] px-4 flex items-center rounded-xl hover:bg-white/10 transition">Brand Simulator</a>
+        <a href="#sandboxes" class="mobile-nav-link min-h-[44px] px-4 flex items-center rounded-xl hover:bg-white/10 transition">3D Sandboxes</a>
+        <a href="#search-visibility" class="mobile-nav-link min-h-[44px] px-4 flex items-center rounded-xl hover:bg-white/10 transition">SEO · AEO · GEO</a>
+        <a href="#pricing" class="mobile-nav-link min-h-[44px] px-4 flex items-center rounded-xl hover:bg-white/10 transition">Pricing</a>
+        <a href="#contact" class="mobile-nav-link min-h-[44px] px-4 flex items-center rounded-xl hover:bg-white/10 transition">Contact</a>
+      </div>
+      <div class="pt-3 mt-2 border-t border-white/10 grid grid-cols-2 gap-2">
+        <a href="https://wa.me/919541038061?text=Hi%20PeakLine%20Web%2C%20I%20would%20like%20a%20free%20website%20preview." target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center justify-center rounded-full bg-emerald-600/90 text-white text-xs font-semibold">
+          WhatsApp
+        </a>
+        <a href="#contact" class="mobile-nav-link min-h-[44px] inline-flex items-center justify-center rounded-full gradient-accent text-white text-xs font-semibold">
+          Start Build
         </a>
       </div>
     </div>
   </header>
 
-  <main id="page-3d-main" class="relative z-10 flex-1 page-3d-shell page-3d-enter">
+  <main id="top" class="pt-28 pb-20 space-y-24">
 
-    <!-- HERO SECTION -->
-    <section class="relative overflow-hidden border-b border-slate-800/80 pt-16 pb-20 sm:pt-24 sm:pb-28">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl">
+    <!-- Hero & Spatial Progress Strip -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div id="hero-spatial-card" class="obsidian-card rounded-3xl p-8 md:p-14 relative overflow-hidden transition-transform duration-150 ease-out will-change-transform">
+        <div id="hero-orb-violet" class="pointer-events-none absolute -top-28 -right-24 w-80 h-80 rounded-full bg-[#7C3AED]/20 blur-3xl transition-transform duration-150 ease-out"></div>
+        <div id="hero-orb-blue" class="pointer-events-none absolute -bottom-28 -left-24 w-80 h-80 rounded-full bg-[#2563EB]/20 blur-3xl transition-transform duration-150 ease-out"></div>
 
-          <!-- Live Status Pill -->
-          <div class="mb-7 inline-flex items-center gap-2.5 rounded-full border border-cyan-500/30 bg-cyan-950/40 px-4 py-1.5 text-xs font-bold text-cyan-300 shadow-inner">
-            <span class="relative flex h-2 w-2" aria-hidden="true">
-              <svg class="h-2 w-2 text-emerald-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-medium bg-[#050507] border border-white/15 text-sky-300">
+              <span class="w-2 h-2 rounded-full bg-[#7C3AED] animate-pulse"></span>
+              Srinagar, Kashmir &amp; Global · SEO · AEO · GEO Ready
             </span>
-            <span>"Show-Don't-Tell" Digital Systems • 3–5 Day Turnaround</span>
-          </div>
+            <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-tight">
+              Fast Custom Websites &amp; <span class="gradient-text">3D Booking</span> Experiences
+            </h1>
+            <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+              Built for clinics, hospitality, retail, and growth brands—combining interactive 3D showcases, structured SEO/AEO/GEO search visibility, INR &amp; USD tiers, and a 50% lock / 50% delivery workflow after a free custom preview.
+            </p>
 
-          <!-- Main Headline -->
-          <h1 class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.12]">
-            Websites, Booking Flows &amp; 24/7 AI Chat Built to Turn Traffic Into
-            <span class="text-cyan-400">Booked Jobs.</span>
-          </h1>
-
-          <!-- Subheadline -->
-          <p class="mt-6 max-w-2xl text-base text-slate-300 sm:text-lg sm:leading-relaxed">
-            Service businesses lose up to 40% of leads to slow websites and missed calls. We build high-speed digital storefronts, frictionless booking triage, and instant AI receptionists—ready to deploy in <strong class="text-white font-semibold">3 to 5 days</strong>.
-          </p>
-
-          <!-- CTA Buttons -->
-          <div class="mt-9 flex flex-col sm:flex-row items-start gap-4">
-            <a href="#claim-demo" class="w-full sm:w-auto min-h-[48px] rounded-2xl bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 px-8 py-4 text-base font-extrabold text-slate-950 shadow-xl shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:brightness-110 transition-all transform active:scale-95 flex items-center justify-center gap-2">
-              <span>Get Your Free Custom Preview</span>
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-              </svg>
-            </a>
-            <a href="#demos" class="w-full sm:w-auto min-h-[48px] rounded-2xl border border-slate-700/80 bg-slate-900/80 px-8 py-4 text-base font-semibold text-white hover:border-cyan-500/60 hover:bg-slate-800 transition-all flex items-center justify-center gap-2">
-              <span>Test Live Demos</span>
-              <svg class="h-4 w-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-              </svg>
-            </a>
-          </div>
-
-          <!-- Trust Badges Bar -->
-          <div class="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-4 max-w-4xl">
-            <div class="card-elev-sm flex items-center gap-2 rounded-xl border border-slate-800/80 bg-slate-900/60 px-3.5 py-3 text-xs sm:text-sm font-semibold text-slate-200">
-              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-400" aria-hidden="true">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-              </span>
-              <span>3–5 Day Turnaround</span>
-            </div>
-            <div class="card-elev-sm flex items-center gap-2 rounded-xl border border-slate-800/80 bg-slate-900/60 px-3.5 py-3 text-xs sm:text-sm font-semibold text-slate-200">
-              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400" aria-hidden="true">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.04 4.19a4 4 0 000 5.62l-6.82 6.82a4 4 0 010 5.62 4 4 0 005.62 0l6.82-6.82a4 4 0 010-5.62 4 4 0 00-5.62 0z"/></svg>
-              </span>
-              <span>50/50 Milestone Split</span>
-            </div>
-            <div class="flex items-center gap-2 rounded-xl border border-slate-800/80 bg-slate-900/60 px-3.5 py-3 text-xs sm:text-sm font-semibold text-slate-200">
-              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-400" aria-hidden="true">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
-              </span>
-              <span>Zero Server Bloat</span>
-            </div>
-            <div class="card-elev-sm flex items-center gap-2 rounded-xl border border-slate-800/80 bg-slate-900/60 px-3.5 py-3 text-xs sm:text-sm font-semibold text-slate-200">
-              <span class="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400" aria-hidden="true">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-              </span>
-              <span>24/7 AI Lead Capture</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE "SHOW-DON'T-TELL" DEMO SANDBOX -->
-    <section id="demos" class="py-20 sm:py-24 border-b border-slate-800/80">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        
-        <div class="text-center max-w-3xl mx-auto">
-          <div class="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-950/30 px-3.5 py-1 text-xs font-bold text-cyan-300">
-            Show-Don’t-Tell Sandbox
-          </div>
-          <h2 class="font-display mt-3 text-2xl font-extrabold text-white sm:text-4xl">
-            Test How Your Customers Book in Under 15 Seconds
-          </h2>
-          <p class="mt-3 text-sm sm:text-base text-slate-400 leading-relaxed">
-            Click through real interactive triage and booking flows below. Notice the absence of clunky 10-field contact forms and phone tag delays.
-          </p>
-        </div>
-
-        <!-- Industry Switcher Tabs -->
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-          <button data-demo="plumbing" class="demo-tab active-tab min-h-[44px] rounded-xl border-2 border-cyan-500 bg-cyan-500/10 px-5 py-3 text-sm font-extrabold text-cyan-300 transition-all flex items-center gap-2 shadow-[0_0_0_1px_rgba(6,182,212,0.3)]">
-            <span class="flex items-center gap-2">
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              <span>Home Services / Plumbing</span>
-            </span>
-          </button>
-          <button data-demo="dental" class="demo-tab min-h-[44px] rounded-xl border border-slate-700 bg-[#0D1322] px-5 py-3 text-sm font-semibold text-slate-300 hover:border-emerald-500/50 hover:bg-emerald-500/5 hover:text-emerald-300 transition-all flex items-center gap-2">
-            <span class="flex items-center gap-2">
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              <span>Dental &amp; Clinics</span>
-            </span>
-          </button>
-          <button data-demo="hospitality" class="demo-tab min-h-[44px] rounded-xl border border-slate-700 bg-[#0D1322] px-5 py-3 text-sm font-semibold text-slate-300 hover:border-cyan-500/50 hover:bg-cyan-500/5 hover:text-cyan-300 transition-all flex items-center gap-2">
-            <span class="flex items-center gap-2">
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-              <span>Hospitality &amp; Boutique Stays</span>
-            </span>
-          </button>
-        </div>
-
-        <!-- Interactive Browser Mockup Container -->
-        <div class="card-elev-lg mt-8 rounded-3xl border border-slate-800 bg-[#0D1322] overflow-hidden">
-          
-          <!-- Mock Browser Top Header Bar -->
-          <div class="flex items-center justify-between border-b border-slate-800 bg-slate-950 px-4 py-3">
-            <div class="flex items-center gap-2">
-              <span class="h-3 w-3 rounded-full bg-rose-500/80"></span>
-              <span class="h-3 w-3 rounded-full bg-amber-400/80"></span>
-              <span class="h-3 w-3 rounded-full bg-emerald-500/80"></span>
-            </div>
-            
-            <div class="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900 px-3.5 py-1 text-xs font-mono text-slate-300 max-w-[220px] sm:max-w-md truncate">
-              <svg class="h-3.5 w-3.5 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-                <path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd" />
-              </svg>
-              <span id="demo-url-bar" class="truncate text-slate-400">https://preview.peaklineweb.com/apex-rapid-plumbing</span>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <span class="hidden sm:inline-block rounded-md bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-[10px] font-bold text-emerald-400">
-                Live Interactive
-              </span>
-              <button id="demo-reload-btn" type="button" aria-label="Reset Demo Simulator" class="p-1 text-slate-400 hover:text-white rounded transition-colors min-h-[32px] min-w-[32px] flex items-center justify-center">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
-                </svg>
+            <!-- Quick Brief Form -->
+            <form id="quick-brief-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 bg-[#050507]/90 border border-white/15 rounded-2xl sm:rounded-full p-2 max-w-xl" novalidate>
+              <input type="text" name="_peakline_hp" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+              <label for="brief-email" class="sr-only">Work email address</label>
+              <input id="brief-email" type="email" required placeholder="Enter work email for free preview scope..." class="flex-1 min-h-[44px] bg-transparent px-4 py-2 text-sm text-white placeholder-slate-500 focus:outline-none" />
+              <button type="submit" class="min-h-[44px] px-6 py-2.5 rounded-full text-sm font-medium text-white gradient-accent hover:opacity-95 active:scale-95 transition shrink-0">
+                Request Preview
               </button>
-            </div>
+            </form>
+            <p id="brief-status" class="text-xs text-emerald-400 hidden" aria-live="polite">Scope request logged. You can also email hello@peaklinekmr.com or message +91 95410 38061 on WhatsApp.</p>
           </div>
 
-          <!-- DEMO 1: Home Services / Plumbing -->
-          <div id="panel-plumbing" class="demo-panel card-elev-md p-6 sm:p-10">
-            <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-center">
-              
-              <div class="lg:col-span-6 space-y-4">
-                <div class="inline-flex items-center gap-2 rounded-full bg-amber-500/15 border border-amber-500/30 px-3 py-1 text-xs font-bold text-amber-300">
-                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-                  24/7 Emergency Dispatch • Avg Arrival 42 Mins
+          <!-- Interactive Spatial Canvas Preview -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-2xl bg-[#050507] border border-white/10 p-5 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs uppercase tracking-wider text-slate-400">Interactive Motion Preview</span>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#2563EB]/20 text-blue-300 border border-[#2563EB]/40">60 FPS Target</span>
+              </div>
+              <canvas id="spatial-canvas" width="420" height="190" class="w-full h-44 rounded-xl bg-[#0C0D14] border border-white/10"></canvas>
+
+              <div class="space-y-1.5">
+                <div class="flex justify-between text-xs text-slate-300">
+                  <span>Visual Layer Readiness</span>
+                  <span id="progress-label" class="font-semibold text-white">78%</span>
                 </div>
-                <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
-                  Apex Rapid Plumbing &amp; Drains
-                </h3>
-                <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                  Burst pipe, cold water heater, or flooded basement? Instead of putting customers on hold or sending them to voicemail, let them triage their emergency in 3 taps and get a live technician assigned instantly.
-                </p>
-                <div class="grid grid-cols-2 gap-3 pt-2">
-                  <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
-                    <div class="text-lg font-extrabold text-cyan-400">4.9 ★★★★☆</div>
-                    <div class="text-xs text-slate-400">620+ Verified Local Reviews</div>
-                  </div>
-                  <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-3.5">
-                    <div class="text-lg font-extrabold text-emerald-400">$0 Diagnostic</div>
-                    <div class="text-xs text-slate-400">Waived with any repair completed</div>
-                  </div>
+                <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+                  <div id="pipeline-progress-bar" class="h-full w-[78%] rounded-full gradient-accent transition-all duration-500"></div>
                 </div>
               </div>
 
-              <!-- Interactive Triage Flow Component -->
-              <div class="lg:col-span-6">
-                <div class="rounded-2xl border border-slate-700/80 bg-slate-950 p-5 sm:p-7 shadow-xl">
-                  
-                  <div id="plumbing-form-view">
-                    <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-800">
-                      <div>
-                        <span class="text-sm font-bold text-white block">Instant Dispatch Triage</span>
-                        <span class="text-[11px] text-slate-400">Eliminates phone tag &amp; locks priority slot</span>
-                      </div>
-                      <span class="rounded-full bg-cyan-500/15 px-2.5 py-1 text-[11px] font-bold text-cyan-300">10 sec triage</span>
-                    </div>
+              <div class="pt-1 flex flex-wrap items-center justify-between gap-3 border-t border-white/10">
+                <label class="inline-flex items-center cursor-pointer text-xs text-slate-200 gap-2.5 min-h-[44px]">
+                  <span class="relative w-12 h-6 shrink-0">
+                    <input id="shader-toggle" type="checkbox" class="sr-only peer" checked />
+                    <span class="block w-12 h-6 bg-white/15 rounded-full peer-checked:bg-gradient-to-r peer-checked:from-[#2563EB] peer-checked:to-[#7C3AED] transition-colors duration-200"></span>
+                    <span class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform duration-200 ease-in-out peer-checked:translate-x-6"></span>
+                  </span>
+                  <span>Glow Accent</span>
+                </label>
 
-                    <!-- Step 1: Issue Selection -->
-                    <label class="block text-xs font-semibold text-slate-400 mb-2">Select Emergency or Service</label>
-                    <div class="grid grid-cols-2 gap-2 mb-4" id="plumbing-issues">
-                      <button type="button" data-val="Burst Pipe / Active Leak" class="plumb-issue-btn min-h-[44px] rounded-xl border border-cyan-500 bg-cyan-500/15 px-3 py-2.5 text-left text-xs font-bold text-cyan-300 transition-all flex items-center gap-2">
-                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>
-                        <span>Burst Pipe / Leak</span>
-                      </button>
-                      <button type="button" data-val="Water Heater Failure" class="plumb-issue-btn min-h-[44px] rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-medium text-slate-300 hover:border-slate-700 transition-all flex items-center gap-2">
-                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2.5.5-5 1.5-7A6 6 0 0121 4.934"/></svg>
-                        <span>Water Heater</span>
-                      </button>
-                      <button type="button" data-val="Clogged Drain / Mainline" class="plumb-issue-btn min-h-[44px] rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-medium text-slate-300 hover:border-slate-700 transition-all flex items-center gap-2">
-                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5a1 1 0 001 1h5a1 1 0 001-1v-5l-1-1z"/></svg>
-                        <span>Clogged Sewer Drain</span>
-                      </button>
-                      <button type="button" data-val="Fixture / Gas Leak" class="plumb-issue-btn min-h-[44px] rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-left text-xs font-medium text-slate-300 hover:border-slate-700 transition-all flex items-center gap-2">
-                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/></svg>
-                        <span>Fixture / Gas Line</span>
-                      </button>
-                    </div>
-
-                    <!-- Step 2: Zip & Urgency -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-                      <div>
-                        <label for="plumbing-zip" class="block text-xs font-semibold text-slate-400 mb-1.5">Service Zip Code</label>
-                        <input id="plumbing-zip" type="text" maxlength="10" value="78704" placeholder="e.g. 78704" class="w-full rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2.5 text-white focus:border-cyan-500 focus:outline-none transition-colors" />
-                      </div>
-                      <div>
-                        <label for="plumbing-urgency" class="block text-xs font-semibold text-slate-400 mb-1.5">Urgency Priority</label>
-                        <select id="plumbing-urgency" class="w-full rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2.5 text-white focus:border-cyan-500 focus:outline-none transition-colors">
-                          <option value="Emergency (Within 45-60 mins)">Emergency (Within 45-60m)</option>
-                          <option value="Today (2-Hour Window)">Today (2-Hour Window)</option>
-                          <option value="Tomorrow / Scheduled Quote">Tomorrow / Scheduled Quote</option>
-                        </select>
-                      </div>
-                    </div>
-
-                    <!-- Step 3: Customer Phone -->
-                    <div class="mb-4">
-                      <label for="plumbing-phone" class="block text-xs font-semibold text-slate-400 mb-1.5">Callback / Mobile for Tech Live Tracking</label>
-                      <input id="plumbing-phone" type="text" maxlength="25" value="(512) 843-9102" class="w-full rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2.5 text-white focus:border-cyan-500 focus:outline-none transition-colors" />
-                    </div>
-
-                    <button type="button" id="plumbing-submit-btn" class="w-full min-h-[48px] rounded-xl bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-cyan-500/20 hover:brightness-110 active:scale-[0.99] transition-all">
-                      Dispatch Nearest Tech Now
-                    </button>
-                  </div>
-
-                  <!-- Simulated Confirmation Card -->
-                  <div id="plumbing-confirm-view" class="hidden space-y-4 py-2">
-                    <div class="flex items-start gap-3.5">
-                      <div class="flex h-11 w-11 shrink-0 items-center justify-center text-emerald-400" aria-hidden="true">
-                        <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                      </div>
-                      <div>
-                        <h4 class="text-base font-extrabold text-white">Dispatch Ticket #PL-942 Dispatched!</h4>
-                        <p class="text-xs text-emerald-400 font-medium">Technician assigned &amp; routed directly to owner WhatsApp &amp; SMS</p>
-                      </div>
-                    </div>
-
-                    <div id="plumbing-summary" class="rounded-xl border border-slate-800 bg-slate-900/90 p-4 text-xs text-slate-300 space-y-2"></div>
-
-                    <!-- Live Driver Tracking Simulation -->
-                    <div class="rounded-xl border border-cyan-500/30 bg-cyan-950/30 p-3.5 flex items-center justify-between text-xs text-cyan-200">
-                      <div class="flex items-center gap-2">
-                        <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
-                          <svg class="h-2.5 w-2.5 text-cyan-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                        </span>
-                        <span>Tech Mike in Van #04 is en route (ETA ~32 mins)</span>
-                      </div>
-                      <span class="text-[10px] bg-slate-900 px-2 py-0.5 rounded text-slate-400">GPS Live</span>
-                    </div>
-
-                    <button type="button" id="plumbing-reset-btn" class="text-xs font-bold text-cyan-400 hover:text-cyan-300 underline flex items-center gap-1 min-h-[36px]">
-                      ← Test another plumbing triage scenario
-                    </button>
-                  </div>
-
-                </div>
+                <label class="inline-flex items-center cursor-pointer text-xs text-slate-200 gap-2.5 min-h-[44px]">
+                  <span class="relative w-12 h-6 shrink-0">
+                    <input id="grid-toggle" type="checkbox" class="sr-only peer" />
+                    <span class="block w-12 h-6 bg-white/15 rounded-full peer-checked:bg-gradient-to-r peer-checked:from-[#2563EB] peer-checked:to-[#7C3AED] transition-colors duration-200"></span>
+                    <span class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-transform duration-200 ease-in-out peer-checked:translate-x-6"></span>
+                  </span>
+                  <span>Grid Overlay</span>
+                </label>
               </div>
             </div>
           </div>
-
-          <!-- DEMO 2: Dental & Medical Clinics -->
-          <div id="panel-dental" class="demo-panel card-elev-md hidden p-6 sm:p-10">
-            <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-center">
-              
-              <div class="lg:col-span-6 space-y-4">
-                <div class="inline-flex items-center gap-2 rounded-full bg-cyan-500/15 border border-cyan-500/30 px-3 py-1 text-xs font-bold text-cyan-300">
-                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                  Instant Chair Reservation • Zero Phone Waiting
-                </div>
-                <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
-                  Lumiere Modern Dental Studio
-                </h3>
-                <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                  Patients browse on their phones late at night. Instead of forcing them to call during business hours, let them pick an open dental chair, select insurance or cash promo, and receive an instant digital intake link.
-                </p>
-
-                <!-- Instant Patient FAQ Pills -->
-                <div class="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
-                  <div class="text-xs font-bold text-slate-300 mb-2 flex items-center gap-1.5">
-                    <svg class="h-3.5 w-3.5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                    <span>24/7 AI Patient Helper:</span>
-                  </div>
-                  <div class="flex flex-wrap gap-2">
-                    <button type="button" data-faq="We accept Delta Dental, Cigna, MetLife, Guardian, and offer 0% APR monthly payment plans via Cherry." class="dental-faq-btn min-h-[38px] rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-cyan-300 hover:border-cyan-500 transition-colors">
-                      Do you take my insurance?
-                    </button>
-                    <button type="button" data-faq="New Patient Special: Comprehensive Exam + Panoramic Digital X-Rays + Gentle Cleaning is only $99 (or $0 out-of-pocket with most PPOs)." class="dental-faq-btn min-h-[38px] rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-cyan-300 hover:border-cyan-500 transition-colors">
-                      New patient $99 special?
-                    </button>
-                  </div>
-                  <p id="dental-faq-answer" class="mt-3 text-xs text-emerald-300 bg-slate-900/90 p-2.5 rounded-lg border border-emerald-500/30 hidden leading-relaxed"></p>
-                </div>
-              </div>
-
-              <!-- Interactive Dental Booking Component -->
-              <div class="lg:col-span-6">
-                <div class="rounded-2xl border border-slate-700/80 bg-slate-950 p-5 sm:p-7 shadow-xl">
-                  
-                  <div id="dental-form-view">
-                    <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-800">
-                      <div>
-                        <span class="text-sm font-bold text-white block">1-Tap Chair Reservation</span>
-                        <span class="text-[11px] text-slate-400">Dr. Aris Thorne, DDS • Main Clinic</span>
-                      </div>
-                      <span class="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 text-[11px] font-bold text-emerald-400">4 Slots Open</span>
-                    </div>
-
-                    <label for="dental-service" class="block text-xs font-semibold text-slate-400 mb-2">Treatment / Reason for Visit</label>
-                    <select id="dental-service" class="w-full rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2.5 text-white mb-4 focus:border-cyan-500 focus:outline-none transition-colors">
-                      <option value="New Patient Exam & Cleaning ($99 Special)">New Patient Exam &amp; Cleaning ($99 Special)</option>
-                      <option value="Clear Aligners / Invisalign Free Consult">Clear Aligners / Invisalign Free Consult</option>
-                      <option value="Emergency Toothache / Crown Repair">Emergency Toothache / Crown Repair</option>
-                      <option value="In-Office Laser Teeth Whitening">In-Office Laser Teeth Whitening</option>
-                    </select>
-
-                    <label class="block text-xs font-semibold text-slate-400 mb-2">Pick Preferred Appointment Slot</label>
-                    <div class="grid grid-cols-2 gap-2 mb-4">
-                      <button type="button" data-slot="Tomorrow • 9:30 AM" class="dental-slot-btn min-h-[44px] rounded-xl border border-cyan-500 bg-cyan-500/15 px-3 py-2.5 text-xs font-bold text-cyan-300 transition-all">
-                        Tomorrow • 9:30 AM
-                      </button>
-                      <button type="button" data-slot="Tomorrow • 1:15 PM" class="dental-slot-btn min-h-[44px] rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-xs font-medium text-slate-300 hover:border-slate-700 transition-all">
-                        Tomorrow • 1:15 PM
-                      </button>
-                      <button type="button" data-slot="Thu • 4:00 PM" class="dental-slot-btn min-h-[44px] rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-xs font-medium text-slate-300 hover:border-slate-700 transition-all">
-                        Thu • 4:00 PM
-                      </button>
-                      <button type="button" data-slot="Sat • 10:30 AM" class="dental-slot-btn min-h-[44px] rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-xs font-medium text-slate-300 hover:border-slate-700 transition-all">
-                        Sat • 10:30 AM
-                      </button>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-                      <div>
-                        <label for="dental-name" class="block text-xs font-semibold text-slate-400 mb-1.5">Patient Name</label>
-                        <input id="dental-name" type="text" maxlength="60" value="Sarah Jenkins" class="w-full rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2.5 text-white focus:border-cyan-500 focus:outline-none transition-colors" />
-                      </div>
-                      <div>
-                        <label for="dental-insurance" class="block text-xs font-semibold text-slate-400 mb-1.5">Payment Option</label>
-                        <select id="dental-insurance" class="w-full rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2.5 text-white focus:border-cyan-500 focus:outline-none transition-colors">
-                          <option value="Delta Dental / PPO">Delta Dental / PPO</option>
-                          <option value="Cigna / Aetna / MetLife">Cigna / Aetna / MetLife</option>
-                          <option value="Self-Pay $99 Special">Self-Pay $99 Promo</option>
-                          <option value="0% Financing Plan">0% Financing Plan</option>
-                        </select>
-                      </div>
-                    </div>
-
-                    <button type="button" id="dental-submit-btn" class="w-full min-h-[48px] rounded-xl bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-cyan-500/20 hover:brightness-110 active:scale-[0.99] transition-all">
-                      Confirm Dental Reservation
-                    </button>
-                  </div>
-
-                  <!-- Simulated Confirmation Card -->
-                  <div id="dental-confirm-view" class="hidden space-y-4 py-2">
-                    <div class="flex items-start gap-3.5">
-                      <div class="flex h-11 w-11 shrink-0 items-center justify-center text-emerald-400">
-                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                      </div>
-                      <div>
-                        <h4 class="text-base font-extrabold text-white">Dental Chair Held for 15 Mins!</h4>
-                        <p class="text-xs text-emerald-400 font-medium">Digital intake link sent via SMS • Zero receptionist phone tag</p>
-                      </div>
-                    </div>
-
-                    <div id="dental-summary" class="rounded-xl border border-slate-800 bg-slate-900/90 p-4 text-xs text-slate-300 space-y-2"></div>
-
-                    <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3 flex items-center justify-between text-xs text-slate-300">
-                      <span>Digital Check-in QR Code Generated</span>
-                      <span class="text-cyan-400 bg-slate-950 px-2 py-0.5 rounded">#DT-4829</span>
-                    </div>
-
-                    <button type="button" id="dental-reset-btn" class="text-xs font-bold text-cyan-400 hover:text-cyan-300 underline flex items-center gap-1 min-h-[36px]">
-                      ← Test another clinic appointment
-                    </button>
-                  </div>
-
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- DEMO 3: Hospitality & Boutique Stays -->
-          <div id="panel-hospitality" class="demo-panel card-elev-md hidden p-6 sm:p-10">
-            <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-center">
-              
-              <div class="lg:col-span-6 space-y-4">
-                <div class="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-bold text-emerald-300">
-                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
-                  0% OTA Commission • Direct Guest Conversion
-                </div>
-                <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
-                  Zabarwan Ridge Boutique Retreat
-                </h3>
-                <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                  Stop losing 18% to 22% of revenue to Airbnb and booking portals. Give travelers a gorgeous direct rate calculator, live room preview, and 1-tap WhatsApp booking confirmation.
-                </p>
-                <div class="grid grid-cols-2 gap-2.5 pt-1">
-                  <div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5 text-xs text-slate-300 flex items-center gap-2">
-                    <svg class="h-3.5 w-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                    <span>Free Airport Shuttle</span>
-                  </div>
-                  <div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5 text-xs text-slate-300 flex items-center gap-2">
-                    <svg class="h-3.5 w-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                    <span>Mountain Panoramic Suites</span>
-                  </div>
-                  <div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5 text-xs text-slate-300 flex items-center gap-2">
-                    <svg class="h-3.5 w-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                    <span>Instant Tariff Estimator</span>
-                  </div>
-                  <div class="rounded-lg border border-slate-800 bg-slate-950 p-2.5 text-xs text-slate-300 flex items-center gap-2">
-                    <svg class="h-3.5 w-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-                    <span>Direct WhatsApp Check-in</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Interactive Stay Estimator Component -->
-              <div class="lg:col-span-6">
-                <div class="rounded-2xl border border-slate-700/80 bg-slate-950 p-5 sm:p-7 shadow-xl">
-                  
-                  <div id="hosp-form-view">
-                    <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-800">
-                      <div>
-                        <span class="text-sm font-bold text-white block">Live Room &amp; Tariff Estimator</span>
-                        <span class="text-[11px] text-slate-400">Best rate guarantee vs external portals</span>
-                      </div>
-                      <span class="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 text-[11px] font-bold text-emerald-400">3 Suites Open</span>
-                    </div>
-
-                    <label for="hosp-room" class="block text-xs font-semibold text-slate-400 mb-2">1. Suite Category</label>
-                    <select id="hosp-room" class="w-full rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2.5 text-white mb-4 focus:border-cyan-500 focus:outline-none transition-colors">
-                      <option value="140" data-name="Deluxe Valley View Room">Deluxe Valley View Room ($140 / night)</option>
-                      <option value="210" data-name="Panoramic Cedar Suite" selected>Panoramic Cedar Suite ($210 / night)</option>
-                      <option value="320" data-name="Private Family Pine Villa">Private Family Pine Villa ($320 / night)</option>
-                    </select>
-
-                    <div class="grid grid-cols-2 gap-3 mb-4">
-                      <div>
-                        <label for="hosp-nights" class="block text-xs font-semibold text-slate-400 mb-1.5">2. Nights</label>
-                        <input id="hosp-nights" type="number" min="1" max="30" value="3" class="w-full rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2.5 text-white focus:border-cyan-500 focus:outline-none transition-colors" />
-                      </div>
-                      <div>
-                        <label for="hosp-guests" class="block text-xs font-semibold text-slate-400 mb-1.5">3. Guests</label>
-                        <select id="hosp-guests" class="w-full rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2.5 text-white focus:border-cyan-500 focus:outline-none transition-colors">
-                          <option value="2 Adults">2 Adults</option>
-                          <option value="2 Adults, 1 Child">2 Adults, 1 Child</option>
-                          <option value="4 Adults">4 Adults</option>
-                        </select>
-                      </div>
-                    </div>
-
-                    <!-- Direct Price Breakdown Callout -->
-                    <div class="mb-4 rounded-xl border border-cyan-500/30 bg-cyan-950/20 p-4">
-                      <div class="flex items-center justify-between text-xs text-slate-300">
-                        <span>Direct Booking Total:</span>
-                        <span id="hosp-total" class="text-xl font-extrabold text-cyan-400">$630 Total</span>
-                      </div>
-                      <div class="mt-1 flex items-center justify-between text-[11px] text-emerald-400">
-                        <span>Portal commission saved:</span>
-                        <span id="hosp-saved" class="font-bold">~$95 saved vs OTA</span>
-                      </div>
-                    </div>
-
-                    <button type="button" id="hosp-submit-btn" class="w-full min-h-[48px] rounded-xl bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-cyan-500/20 hover:brightness-110 active:scale-[0.99] transition-all">
-                      Lock Direct Room Rate
-                    </button>
-                  </div>
-
-                  <!-- Simulated Confirmation Card -->
-                  <div id="hosp-confirm-view" class="hidden space-y-4 py-2">
-                    <div class="flex items-start gap-3.5">
-                      <div class="flex h-11 w-11 shrink-0 items-center justify-center text-emerald-400">
-                        <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                      </div>
-                      <div>
-                        <h4 class="text-base font-extrabold text-white">Direct Stay Inquiry Dispatched!</h4>
-                        <p class="text-xs text-emerald-400 font-medium">Routed directly to property manager's phone &amp; booking desk</p>
-                      </div>
-                    </div>
-
-                    <div id="hosp-summary" class="rounded-xl border border-slate-800 bg-slate-900/90 p-4 text-xs text-slate-300 space-y-2"></div>
-
-                    <button type="button" id="hosp-reset-btn" class="text-xs font-bold text-cyan-400 hover:text-cyan-300 underline flex items-center gap-1 min-h-[36px]">
-                      ← Recalculate another stay tariff
-                    </button>
-                  </div>
-
-                </div>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
 
-    <!-- WHY PEAKLINE COMPARISON SECTION -->
-    <!-- avoid-ai-design-ignore: L2 -- Three distinct asymmetric cards (progress bar, metrics grid, milestone timeline), no icon-in-tinted-square -->
-    <section id="why-peakline" class="py-20 border-b border-slate-800/80">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-
-        <div class="max-w-3xl">
-          <span class="text-xs font-bold text-emerald-400">The Modern Agency Standard</span>
-          <h2 class="font-display mt-2 text-2xl font-extrabold text-white sm:text-4xl">
-            Why PeakLine Web Beats Traditional Agencies
-          </h2>
-          <p class="mt-3 text-sm sm:text-base text-slate-400">
-            Most agencies charge $4,000+ for slow WordPress templates, take 6 weeks, and leave you with heavy monthly maintenance bills. Here is how we do it differently:
-          </p>
+    <!-- Live Brand & Spatial Identity Simulator -->
+    <section id="brand-simulator" class="max-w-6xl mx-auto px-4 sm:px-6 spatial-reveal">
+      <div class="obsidian-card rounded-3xl p-7 sm:p-10 space-y-8 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Interactive Identity Sandbox</span>
+            <h2 class="text-2xl sm:text-4xl font-semibold text-white">Test Your Brand Name in Spatial UI</h2>
+            <p class="text-xs sm:text-sm text-slate-400 max-w-2xl">
+              Type your business or studio name below to preview your live domain bar, monogram mark, spatial hero layout, and search snippet in real time.
+            </p>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 self-start md:self-auto">
+            Live Instant Preview
+          </span>
         </div>
 
-        <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Controls Column -->
+          <div class="lg:col-span-5 space-y-4 bg-[#050507]/85 border border-white/10 rounded-2xl p-5 sm:p-6">
+            <div>
+              <label for="sim-brand-input" class="block text-xs font-medium text-slate-300 mb-1.5">Your Brand or Business Name</label>
+              <input id="sim-brand-input" type="text" maxlength="32" value="Dal Lake Retreat" placeholder="e.g., Zabarwan Dental, Koshur Craft..." class="w-full px-4 py-2.5 rounded-xl bg-[#0C0D14] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#7C3AED]" />
+            </div>
 
-          <!-- Card 1: 3-5 Day Turnaround - Progress bar comparison -->
-          <div class="card-elev-md rounded-2xl p-6 sm:p-7">
-            <h3 class="font-display text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-              <span class="text-cyan-400 font-mono text-base">01</span>
-              3–5 Day Turnaround
-            </h3>
-            <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-              Traditional agencies take 4 to 8 weeks of endless meetings. We use battle-tested, high-performance static architectures to design and launch your custom website in 3–5 working days.
-            </p>
-            <div class="mt-5 h-2 bg-slate-800 rounded-full overflow-hidden">
-              <div class="h-full bg-cyan-500 rounded-full" style="width: 85%"></div>
+            <div>
+              <label for="sim-industry-select" class="block text-xs font-medium text-slate-300 mb-1.5">Business Sector</label>
+              <select id="sim-industry-select" class="w-full px-4 py-2.5 rounded-xl bg-[#0C0D14] border border-white/15 text-sm text-white focus:outline-none focus:border-[#7C3AED]">
+                <option value="Hospitality &amp; Stays">Hospitality &amp; Stays</option>
+                <option value="Clinic &amp; Healthcare">Clinic &amp; Healthcare</option>
+                <option value="Architecture &amp; Interiors">Architecture &amp; Interiors</option>
+                <option value="E-Commerce &amp; Retail">E-Commerce &amp; Retail</option>
+                <option value="SaaS &amp; Tech Startup">SaaS &amp; Tech Startup</option>
+              </select>
             </div>
-            <div class="mt-3 text-xs font-semibold text-cyan-400 flex justify-between">
-              <span>PeakLine: 3–5 days</span>
-              <span>Agency avg: 6+ weeks</span>
+
+            <div>
+              <label for="sim-city-input" class="block text-xs font-medium text-slate-300 mb-1.5">Primary City / Region (GEO Target)</label>
+              <input id="sim-city-input" type="text" maxlength="30" value="Srinagar, Kashmir" placeholder="e.g., Srinagar, Dubai, London..." class="w-full px-4 py-2.5 rounded-xl bg-[#0C0D14] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#7C3AED]" />
             </div>
+
+            <div>
+              <span class="block text-xs font-medium text-slate-300 mb-2">Accent Aura Theme</span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-theme="electric" class="sim-theme-btn min-h-[44px] px-4 py-2 rounded-full text-xs font-medium gradient-accent text-white active:scale-95 transition">
+                  Electric Violet
+                </button>
+                <button type="button" data-theme="emerald" class="sim-theme-btn min-h-[44px] px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-white/15 text-slate-300 hover:text-white active:scale-95 transition">
+                  Alpine Emerald
+                </button>
+                <button type="button" data-theme="amber" class="sim-theme-btn min-h-[44px] px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-white/15 text-slate-300 hover:text-white active:scale-95 transition">
+                  Saffron Gold
+                </button>
+              </div>
+            </div>
+
+            <a id="sim-claim-btn" href="mailto:hello@peaklinekmr.com?subject=Custom%20Preview%20for%20Dal%20Lake%20Retreat" class="min-h-[44px] flex items-center justify-center w-full text-center py-3 px-4 rounded-full text-xs font-semibold text-white gradient-accent hover:opacity-95 active:scale-95 transition">
+              Build Free Live Preview for "Dal Lake Retreat" →
+            </a>
           </div>
 
-          <!-- Card 2: Zero Server Bloat - Metrics grid -->
-          <div class="card-elev-md rounded-2xl p-6 sm:p-8">
-            <h3 class="font-display text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-              <span class="text-emerald-400 font-mono text-base">02</span>
-              Zero Server Bloat
-            </h3>
-            <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-              We host on global cloud-edge networks (GitHub Pages &amp; Cloudflare). No fragile WordPress plugins, zero MySQL crashes, and $0 forced monthly server maintenance retainers.
-            </p>
-            <div class="mt-5 grid grid-cols-3 gap-3 text-center">
-              <div class="rounded-xl bg-slate-900/50 p-3 border border-slate-800">
-                <div class="font-display text-xl font-extrabold text-white">$0</div>
-                <div class="text-[10px] text-slate-400">Monthly server cost</div>
+          <!-- Live Simulated Browser Viewport -->
+          <div class="lg:col-span-7 rounded-2xl bg-[#050507] border border-white/15 overflow-hidden shadow-2xl">
+            <!-- Browser Chrome Bar -->
+            <div class="px-4 py-3 bg-[#0C0D14] border-b border-white/10 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/70"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400/70"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/70"></span>
               </div>
-              <div class="rounded-xl bg-slate-900/50 p-3 border border-slate-800">
-                <div class="font-display text-xl font-extrabold text-emerald-400">99.9%</div>
-                <div class="text-[10px] text-slate-400">Uptime SLA</div>
+              <div class="flex-1 max-w-sm mx-auto px-3 py-1 rounded-full bg-[#050507] border border-white/10 text-[11px] text-slate-300 text-center truncate">
+                https://<span id="sim-domain-text" class="text-sky-400 font-medium">dallakeretreat</span>.com
               </div>
-              <div class="rounded-xl bg-slate-900/50 p-3 border border-slate-800">
-                <div class="font-display text-xl font-extrabold text-cyan-400">0</div>
-                <div class="text-[10px] text-slate-400">Plugin vulnerabilities</div>
-              </div>
+              <span class="text-[10px] uppercase tracking-wider text-emerald-400 font-semibold">SSL · 99/100</span>
             </div>
-          </div>
 
-          <!-- Card 3: Show-First & 50/50 Split - Milestone timeline -->
-          <div class="card-elev-md rounded-2xl p-6 sm:p-7">
-            <h3 class="font-display text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
-              <span class="text-cyan-400 font-mono text-base">03</span>
-              Show-First &amp; 50/50 Split
-            </h3>
-            <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-              We build a live interactive preview first so you experience the upgrade before paying. When locked in, you pay 50% upfront and the remaining 50% only upon delivery before domain launch.
-            </p>
-            <div class="mt-5 space-y-3">
-              <div class="flex items-center gap-3 rounded-xl bg-slate-900/50 p-3 border border-slate-800">
-                <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-400">
-                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <!-- Simulated Brand Website Canvas -->
+            <div id="sim-viewport-body" class="p-6 sm:p-8 space-y-6 relative overflow-hidden bg-gradient-to-br from-[#070912] via-[#0B0D18] to-[#131026]">
+              <!-- Simulated Navbar -->
+              <div class="flex items-center justify-between gap-2 rounded-full bg-white/[0.04] border border-white/10 px-4 py-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div id="sim-monogram" class="w-7 h-7 shrink-0 rounded-lg gradient-accent flex items-center justify-center text-xs font-bold text-white shadow-md">
+                    DL
+                  </div>
+                  <span id="sim-nav-name" class="text-xs sm:text-sm font-bold tracking-wider text-white uppercase truncate">DAL LAKE RETREAT</span>
                 </div>
-                <div>
-                  <div class="text-sm font-semibold text-white">Free interactive preview delivered</div>
-                  <div class="text-[11px] text-slate-400">Before any commitment</div>
+                <div class="hidden sm:flex items-center gap-4 text-[11px] text-slate-400 shrink-0">
+                  <span>Experience</span>
+                  <span>Spaces</span>
+                  <span>Book Direct</span>
                 </div>
-              </div>
-              <div class="flex items-center gap-3 rounded-xl bg-slate-900/50 p-3 border border-slate-800">
-                <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
-                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                </div>
-                <div>
-                  <div class="text-sm font-semibold text-white">50% upfront to lock scope</div>
-                  <div class="text-[11px] text-slate-400">Scope frozen, timeline set</div>
-                </div>
-              </div>
-              <div class="flex items-center gap-3 rounded-xl bg-slate-900/50 p-3 border border-slate-800">
-                <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-400">
-                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                </div>
-                <div>
-                  <div class="text-sm font-semibold text-white">50% on delivery</div>
-                  <div class="text-[11px] text-slate-400">Before domain goes live</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- PRICING & PACKAGES (USD & INR DUAL CURRENCY TOGGLE) -->
-    <section id="packages" class="py-20 sm:py-24 border-b border-slate-800/80">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        
-        <div class="text-center max-w-3xl mx-auto">
-          <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-950/30 px-3.5 py-1 text-xs font-bold text-emerald-300">
-            Transparent Investment
-          </div>
-          <h2 class="font-display mt-3 text-2xl font-extrabold text-white sm:text-4xl">
-            Packages Built for Every Stage of Growth
-          </h2>
-          <p class="mt-3 text-sm sm:text-base text-slate-400">
-            Every build runs on global cloud-edge infrastructure with <strong class="text-slate-200">zero heavy monthly server bills</strong>. Pay <strong class="text-cyan-400">50% upfront</strong> to lock scope and <strong class="text-emerald-400">50% upon delivery</strong>.
-          </p>
-
-          <!-- Currency Toggle Switcher -->
-          <div class="mt-8 inline-flex items-center rounded-2xl border border-slate-800 bg-[#0D1322] p-1.5 shadow-lg">
-            <button type="button" id="btn-usd" class="rounded-xl bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 px-5 py-2.5 text-xs sm:text-sm font-extrabold text-slate-950 transition-all shadow-sm min-h-[40px]">
-              Global USD ($)
-            </button>
-            <button type="button" id="btn-inr" class="rounded-xl px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition-all min-h-[40px]">
-              Local INR (₹)
-            </button>
-          </div>
-        </div>
-
-        <!-- GLOBAL USD PACKAGES (3 Focused Tiers) -->
-        <div id="grid-usd" class="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-3">
-          
-          <!-- USD Tier 1: Starter -->
-          <div class="glass-card card-elev-md flex flex-col justify-between rounded-3xl p-7 sm:p-8">
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="text-sm font-extrabold text-slate-400">Starter</span>
-                <span class="rounded-full bg-slate-800/80 px-3 py-1 text-xs font-semibold text-slate-300">3–4 Days</span>
-              </div>
-              <div class="mt-5 flex items-baseline gap-2">
-                <span class="font-display text-3xl sm:text-4xl font-extrabold text-white">$250–$400</span>
-                <span class="text-xs font-medium text-slate-400">one-time</span>
-              </div>
-              <p class="mt-3 text-sm text-slate-300 leading-relaxed">
-                High-converting, mobile-first storefront for local businesses seeking instant credibility and direct inquiry capture.
-              </p>
-              <ul class="mt-6 space-y-3.5 text-sm text-slate-300">
-                <li class="flex items-start gap-3"><svg class="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Custom mobile-first landing page</li>
-                <li class="flex items-start gap-3"><svg class="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Direct 1-tap call, SMS &amp; WhatsApp inquiry flow</li>
-                <li class="flex items-start gap-3"><svg class="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Google Maps &amp; 5-star customer review showcase</li>
-                <li class="flex items-start gap-3"><svg class="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Global cloud-edge hosting ($0 monthly server bills)</li>
-                <li class="flex items-start gap-3"><svg class="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Custom domain configured at registrar cost</li>
-              </ul>
-            </div>
-            <a href="#claim-demo" data-plan="USD Starter ($250-$400)" class="select-plan-btn mt-8 block w-full rounded-xl border border-slate-700 bg-slate-900/90 py-3.5 text-center text-sm font-bold text-white hover:border-cyan-500 hover:text-cyan-300 transition-all min-h-[44px] flex items-center justify-center">
-              Start with Free Preview
-            </a>
-          </div>
-
-          <!-- USD Tier 2: Growth & Booking (Featured) -->
-          <div class="relative glass-card card-elev-lg flex flex-col justify-between rounded-3xl p-7 sm:p-8 border-2 border-cyan-500/90 bg-[#0D1322]">
-            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 px-4 py-1 text-xs font-black text-slate-950 shadow-md">
-              Recommended
-            </div>
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="text-sm font-extrabold text-cyan-400">Growth &amp; Booking</span>
-                <span class="rounded-full bg-cyan-500/15 border border-cyan-500/30 px-3 py-1 text-xs font-semibold text-cyan-300">4–5 Days</span>
-              </div>
-              <div class="mt-5 flex items-baseline gap-2">
-                <span class="font-display text-3xl sm:text-4xl font-extrabold text-white">$600–$900</span>
-                <span class="text-xs font-medium text-slate-400">one-time</span>
-              </div>
-              <p class="mt-3 text-sm text-slate-300 leading-relaxed">
-                Complete multi-section conversion site with interactive booking or estimate triage that eliminates phone tag completely.
-              </p>
-              <ul class="mt-6 space-y-3.5 text-sm text-slate-200">
-                <li class="flex items-start gap-3"><svg class="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Everything in Starter + up to 5 custom sections</li>
-                <li class="flex items-start gap-3"><svg class="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Custom Interactive Booking / Estimate Triage Flow</li>
-                <li class="flex items-start gap-3"><svg class="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Speed, asset compression &amp; local SEO optimization</li>
-                <li class="flex items-start gap-3"><svg class="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Lead notification straight to owner WhatsApp &amp; Email</li>
-                <li class="flex items-start gap-3"><svg class="h-4 w-4 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> 50% upfront / 50% upon delivery milestone terms</li>
-              </ul>
-            </div>
-            <a href="#claim-demo" data-plan="USD Growth & Booking ($600-$900)" class="select-plan-btn mt-8 block w-full rounded-xl bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 py-3.5 text-center text-sm font-extrabold text-slate-950 shadow-lg shadow-cyan-500/20 hover:brightness-110 transition-all min-h-[44px] flex items-center justify-center gap-2">
-              <span>Claim Growth Preview</span>
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-              </svg>
-            </a>
-          </div>
-
-          <!-- USD Tier 3: AI & Authority -->
-          <div class="glass-card flex flex-col justify-between rounded-3xl p-7 sm:p-8">
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="text-sm font-extrabold text-emerald-400">AI &amp; Authority</span>
-                <span class="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 text-xs font-semibold text-emerald-300">5–8 Days</span>
-              </div>
-              <div class="mt-5 flex items-baseline gap-2">
-                <span class="font-display text-3xl sm:text-4xl font-extrabold text-white">$1,200+</span>
-                <span class="text-xs font-medium text-slate-400">custom scope</span>
-              </div>
-              <p class="mt-3 text-sm text-slate-300 leading-relaxed">
-                Full custom UI flagship featuring a 24/7 AI Concierge trained specifically on your business services, pricing, and triage.
-              </p>
-              <ul class="mt-6 space-y-3.5 text-sm text-slate-300">
-                <li class="flex items-start gap-3"><svg class="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Everything in Growth &amp; Booking tier</li>
-                <li class="flex items-start gap-3"><svg class="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> 24/7 AI Concierge trained on your exact business FAQs</li>
-                <li class="flex items-start gap-3"><svg class="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Advanced multi-channel routing &amp; calendar sync</li>
-                <li class="flex items-start gap-3"><svg class="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Bespoke micro-interactions &amp; interactive graphics</li>
-                <li class="flex items-start gap-3"><svg class="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> VIP priority support &amp; complete analytics setup</li>
-              </ul>
-            </div>
-            <a href="#claim-demo" data-plan="USD AI & Authority ($1,200+)" class="select-plan-btn mt-8 block w-full rounded-xl border border-slate-700 bg-slate-900/90 py-3.5 text-center text-sm font-bold text-white hover:border-emerald-500 hover:text-emerald-300 transition-all min-h-[44px] flex items-center justify-center">
-              Request Flagship Demo
-            </a>
-          </div>
-
-        </div>
-
-        <!-- LOCAL INR PACKAGES (5 Structured Tiers) -->
-        <div id="grid-inr" class="hidden mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-5">
-          
-          <!-- INR Tier 1: Starter -->
-          <div class="glass-card card-elev-sm flex flex-col justify-between rounded-2xl p-5 sm:p-6">
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-400">1. Starter</span>
-                <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-slate-300">3 Days</span>
-              </div>
-              <div class="mt-3 text-2xl font-extrabold text-white font-display">₹4,999</div>
-              <div class="text-[11px] text-slate-400">One-Time • Essential Presence</div>
-              <ul class="mt-4 space-y-2.5 text-xs text-slate-300">
-                <li class="flex items-start gap-2"><svg class="h-3.5 w-3.5 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Mobile-first single-page site</li>
-                <li class="flex items-start gap-2"><svg class="h-3.5 w-3.5 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Services menu + 10-photo gallery</li>
-                <li class="flex items-start gap-2"><svg class="h-3.5 w-3.5 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> 1-tap Google Maps &amp; Reviews</li>
-                <li class="flex items-start gap-2"><svg class="h-3.5 w-3.5 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Direct WhatsApp inquiry CTA</li>
-              </ul>
-            </div>
-            <a href="#claim-demo" data-plan="INR Starter (₹4,999)" class="select-plan-btn mt-6 block rounded-xl border border-slate-700 bg-slate-900 py-2.5 text-center text-xs font-bold text-white hover:border-cyan-500 transition-colors min-h-[40px] flex items-center justify-center">
-              Select Starter
-            </a>
-          </div>
-
-          <!-- INR Tier 2: Business Growth (Popular) -->
-          <div class="relative glass-card card-elev-md flex flex-col justify-between rounded-2xl p-5 sm:p-6 border-2 border-cyan-500 bg-[#0D1322]">
-            <div class="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-cyan-500 to-emerald-400 px-3 py-0.5 text-[10px] font-extrabold text-slate-950">
-              Recommended
-            </div>
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-cyan-400">2. Business Growth</span>
-                <span class="text-[10px] bg-cyan-950 text-cyan-300 px-2 py-0.5 rounded">4 Days</span>
-              </div>
-              <div class="mt-3 text-2xl font-extrabold text-white font-display">₹9,999</div>
-              <div class="text-[11px] text-cyan-300">One-Time • Local Conversion</div>
-              <ul class="mt-4 space-y-2.5 text-xs text-slate-200">
-                <li class="flex items-start gap-2"><svg class="h-3.5 w-3.5 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Up to 4 structured pages</li>
-                <li class="flex items-start gap-2"><svg class="h-3.5 w-3.5 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> 1 Walkthrough Video (30s CDN)</li>
-                <li class="flex items-start gap-2"><svg class="h-3.5 w-3.5 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> 1 Smart Tool (Estimator OR Live Slot)</li>
-                <li class="flex items-start gap-2"><svg class="h-3.5 w-3.5 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Google My Business optimization</li>
-              </ul>
-            </div>
-            <a href="#claim-demo" data-plan="INR Business Growth (₹9,999)" class="select-plan-btn mt-6 block rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-400 py-2.5 text-center text-xs font-extrabold text-slate-950 hover:brightness-110 transition-all min-h-[40px] flex items-center justify-center">
-              Select Growth
-            </a>
-          </div>
-
-          <!-- INR Tier 3: Conversion Pro -->
-          <div class="glass-card card-elev-sm flex flex-col justify-between rounded-2xl p-5 sm:p-6">
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-300">3. Conversion Pro</span>
-                <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-slate-300">5 Days</span>
-              </div>
-              <div class="mt-3 text-2xl font-extrabold text-white font-display">₹16,999</div>
-              <div class="text-[11px] text-slate-400">One-Time • Full Inquiry Funnel</div>
-              <ul class="mt-4 space-y-2.5 text-xs text-slate-300">
-                <li class="flex items-start gap-2"><svg class="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Both Smart Tools unlocked</li>
-                <li class="flex items-start gap-2"><svg class="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Multi-step booking/inquiry flow</li>
-                <li class="flex items-start gap-2"><svg class="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Custom UI + Local SEO Schema</li>
-                <li class="flex items-start gap-2"><svg class="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Automated inquiry routing</li>
-              </ul>
-            </div>
-            <a href="#claim-demo" data-plan="INR Conversion Pro (₹16,999)" class="select-plan-btn mt-6 block rounded-xl border border-slate-700 bg-slate-900 py-2.5 text-center text-xs font-bold text-white hover:border-cyan-500 transition-colors min-h-[40px] flex items-center justify-center">
-              Select Pro
-            </a>
-          </div>
-
-          <!-- INR Tier 4: Brand Authority -->
-          <div class="glass-card card-elev-sm flex flex-col justify-between rounded-2xl p-5 sm:p-6">
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-emerald-400">4. Brand Authority</span>
-                <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-slate-300">7 Days</span>
-              </div>
-              <div class="mt-3 text-2xl font-extrabold text-white font-display">₹27,999</div>
-              <div class="text-[11px] text-slate-400">One-Time • Visual Flagship</div>
-              <ul class="mt-4 space-y-2.5 text-xs text-slate-300">
-                <li class="flex items-start gap-2"><svg class="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> 3D interactive elements</li>
-                <li class="flex items-start gap-2"><svg class="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Up to 3 walkthrough videos</li>
-                <li class="flex items-start gap-2"><svg class="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Bespoke visual animations</li>
-                <li class="flex items-start gap-2"><svg class="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Bilingual toggle (English &amp; Urdu/Hindi)</li>
-              </ul>
-            </div>
-            <a href="#claim-demo" data-plan="INR Brand Authority (₹27,999)" class="select-plan-btn mt-6 block rounded-xl border border-slate-700 bg-slate-900 py-2.5 text-center text-xs font-bold text-white hover:border-emerald-500 transition-colors min-h-[40px] flex items-center justify-center">
-              Select Authority
-            </a>
-          </div>
-
-          <!-- INR Tier 5: Enterprise Flagship -->
-          <div class="glass-card card-elev-sm flex flex-col justify-between rounded-2xl p-5 sm:p-6">
-            <div>
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-amber-400">5. Enterprise Flagship</span>
-                <span class="text-[10px] bg-amber-950 text-amber-300 px-2 py-0.5 rounded">Custom</span>
-              </div>
-              <div class="mt-3 text-xl font-extrabold text-white font-display">₹55,000</div>
-              <div class="text-[11px] text-amber-300">+ ₹5,500/mo Managed</div>
-              <ul class="mt-4 space-y-2.5 text-xs text-slate-300">
-                <li class="flex items-start gap-2"><svg class="h-3.5 w-3.5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Full 24/7 AI Concierge</li>
-                <li class="flex items-start gap-2"><svg class="h-3.5 w-3.5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Owner Admin Dashboard</li>
-                <li class="flex items-start gap-2"><svg class="h-3.5 w-3.5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> Automated Booking Engine</li>
-                <li class="flex items-start gap-2"><svg class="h-3.5 w-3.5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg> WAF/DDoS security &amp; daily backups</li>
-              </ul>
-            </div>
-            <a href="#claim-demo" data-plan="INR Enterprise Flagship (₹55,000 + ₹5,500/mo)" class="select-plan-btn mt-6 block rounded-xl border border-slate-700 bg-slate-900 py-2.5 text-center text-xs font-bold text-white hover:border-amber-400 transition-colors min-h-[40px] flex items-center justify-center">
-              Select Enterprise
-            </a>
-          </div>
-
-        </div>
-
-        <!-- Zero-Risk Payment & Domain Terms Strip -->
-        <!-- avoid-ai-design-ignore: K6 -- Intentional 50/50 milestone badge for payment terms -->
-        <div class="mt-12 rounded-2xl border border-slate-800 bg-[#0D1322] px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-300">
-          <div class="flex items-center gap-3">
-            <!-- avoid-ai-design-ignore: K6 -- Intentional 50/50 milestone badge -->
-              <span class="flex shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-extrabold px-3 py-1.5">50/50</span>
-            <span><strong>Transparent Milestone Split:</strong> 50% upfront to lock scope, 50% only upon final delivery before domain launch.</span>
-          </div>
-          <div class="flex items-center gap-2 text-slate-400 shrink-0">
-            <span class="text-cyan-400">✓</span>
-            <span>Custom <code>.com</code> / <code>.in</code> domains configured at registrar cost</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- 3-STEP "SHOW-DON'T-TELL" PROCESS SECTION -->
-    <section id="process" class="py-20 border-b border-slate-800/80">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        
-        <div class="text-center max-w-2xl mx-auto">
-          <span class="text-xs font-bold text-cyan-400">Frictionless Workflow</span>
-          <h2 class="font-display mt-2 text-2xl font-extrabold text-white sm:text-3xl">
-            From Free Preview to Live Bookings in 3 Steps
-          </h2>
-        </div>
-
-        <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-
-          <div class="glass-card card-elev-md rounded-2xl p-7">
-            <!-- avoid-ai-design-ignore: K6 -- Process step icon, distinct timeline step -->
-              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400" aria-hidden="true">
-              <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
-            </div>
-            <h3 class="mt-5 text-lg font-bold text-white">Free Custom Preview</h3>
-            <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
-              Share your business name, niche, and services. We engineer an interactive visual concept tailored to your brand before you spend a single dollar or rupee.
-            </p>
-          </div>
-
-          <div class="glass-card card-elev-md rounded-2xl p-7">
-            <!-- avoid-ai-design-ignore: K6 -- Process step icon, distinct timeline step -->
-              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400" aria-hidden="true">
-              <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            </div>
-            <h3 class="mt-5 text-lg font-bold text-white">3–5 Day Rapid Build</h3>
-            <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
-              Once you love the preview, lock project scope with a 50% milestone payment. We build your high-converting storefront, interactive triage flow, and AI assistant on cloud-edge hosting.
-            </p>
-          </div>
-
-          <div class="glass-card card-elev-md rounded-2xl p-7">
-            <!-- avoid-ai-design-ignore: K6 -- Process step icon, distinct timeline step -->
-              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400" aria-hidden="true">
-              <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-            </div>
-            <h3 class="mt-5 text-lg font-bold text-white">Launch &amp; Capture Jobs</h3>
-            <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
-              Review your live deployment, pay the remaining 50% on final delivery, connect your custom domain, and start capturing after-hours leads and appointments on autopilot.
-            </p>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- FREQUENTLY ASKED QUESTIONS (FAQ) -->
-    <section id="faq" class="py-20 border-b border-slate-800/80">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        
-        <div class="text-center max-w-2xl mx-auto mb-12">
-          <span class="text-xs font-bold text-emerald-400">Got Questions?</span>
-          <h2 class="font-display mt-2 text-2xl font-extrabold text-white sm:text-3xl">
-            Frequently Asked Questions
-          </h2>
-        </div>
-
-        <div class="space-y-4">
-          
-          <div class="card-elev-sm rounded-2xl border border-slate-800 bg-[#0D1322] p-5">
-            <h3 class="text-base font-bold text-white">Why is a custom-coded website faster and safer than WordPress?</h3>
-            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-              Custom-coded static websites eliminate bloated WordPress plugins, database queries, and vulnerable PHP servers. Deployed on global cloud-edge CDNs like Cloudflare, PeakLine Web sites load in under one second worldwide, score 95+ on Core Web Vitals, and carry zero forced monthly server maintenance fees or plugin security headaches.
-            </p>
-          </div>
-
-          <div class="card-elev-sm rounded-2xl border border-slate-800 bg-[#0D1322] p-5">
-            <h3 class="text-base font-bold text-white">What are your website pricing packages for Srinagar and global clients?</h3>
-            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-              PeakLine Web offers transparent flat-rate packages for both local and global clients. Local INR tiers start at ₹4,999 for Starter sites, ₹9,999 for Business Growth, and ₹16,999 for Conversion Pro in Srinagar and India. Global USD tiers range from $250–$400 for Starter to $1,200+ for AI Flagships.
-            </p>
-          </div>
-
-          <div class="card-elev-sm rounded-2xl border border-slate-800 bg-[#0D1322] p-5">
-            <h3 class="text-base font-bold text-white">How fast is your turnaround time from preview to launch?</h3>
-            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-              Standard high-converting websites and booking flows are engineered and ready in 3 to 5 business days once your business details and photos are shared. Custom AI Concierge, bilingual, or 3D Brand Authority builds take 5 to 8 days, starting with a free interactive preview within 24–48 hours.
-            </p>
-          </div>
-
-          <div class="card-elev-sm rounded-2xl border border-slate-800 bg-[#0D1322] p-5">
-            <h3 class="text-base font-bold text-white">How do your 24/7 AI chat and booking integrations work?</h3>
-            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-              We integrate custom 24/7 AI Concierges trained on your exact services, pricing, and FAQs alongside instant booking and emergency triage flows. Visitors can check availability, calculate rates, or reserve slots in seconds, while qualified leads route straight to your WhatsApp, SMS, or inbox without phone tag.
-            </p>
-          </div>
-
-          <div class="card-elev-sm rounded-2xl border border-slate-800 bg-[#0D1322] p-5">
-            <h3 class="text-base font-bold text-white">Do I get 100% ownership of my website code and how do payments work?</h3>
-            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-              Yes. Upon final delivery payment, you receive 100% ownership of your custom source code, assets, and domain setup with zero vendor lock-in. We work on a low-risk 50/50 milestone split: 50% upfront when locking scope, and 50% only after you approve the completed build before launch.
-            </p>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- HIGH-CONVERTING "CLAIM YOUR FREE CUSTOM PREVIEW" LEAD CAPTURE -->
-    <section id="claim-demo" class="py-20 sm:py-24">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        
-        <div class="glass-card card-elev-lg rounded-3xl p-6 sm:p-10 border border-slate-700/80">
-          
-          <div class="text-center max-w-2xl mx-auto">
-            <span class="inline-block rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3.5 py-1 text-xs font-bold text-emerald-300">
-              Zero Obligation • 100% Free Custom Preview
-            </span>
-            <h2 class="font-display mt-3 text-2xl font-extrabold text-white sm:text-4xl">
-              Claim Your Free Custom Preview
-            </h2>
-            <p class="mt-2.5 text-sm sm:text-base text-slate-300 leading-relaxed">
-              Tell us about your business below. We will build a customized homepage &amp; interactive booking flow mockup within 24–48 hours so you can experience the upgrade before paying.
-            </p>
-            <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs font-semibold text-slate-200">
-              <div class="card-elev-sm rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2.5">✓ Custom Homepage Concept</div>
-              <div class="rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2.5">✓ Working Booking / Triage Flow</div>
-              <div class="rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2.5">✓ Live Demo Link in 24–48 Hrs</div>
-            </div>
-          </div>
-
-          <!-- Lead Request Form -->
-          <form id="preview-request-form" class="mt-8 space-y-5" autocomplete="on">
-            
-            <!-- Honeypot anti-spam field (hidden from genuine users) -->
-            <div class="hidden" aria-hidden="true" style="display:none !important;">
-              <label for="form-honeypot">Leave this blank</label>
-              <input type="text" name="_peakline_hp" id="form-honeypot" tabindex="-1" autocomplete="off" />
-            </div>
-
-            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <div>
-                <label for="biz-name" class="block text-xs font-bold text-slate-300 mb-2">
-                  Business Name *
-                </label>
-                <input id="biz-name" type="text" required maxlength="80" placeholder="e.g. Apex Valley Roofing &amp; Plumbing" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none transition-colors" />
-              </div>
-
-              <div>
-                <label for="biz-industry" class="block text-xs font-bold text-slate-300 mb-2">
-                  Industry / Niche *
-                </label>
-                <select id="biz-industry" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white focus:border-cyan-500 focus:outline-none transition-colors">
-                  <option value="Plumbing / HVAC / Electrician">Plumbing / HVAC / Electrician</option>
-                  <option value="General Contractor / Roofing / Remodeling">General Contractor / Roofing / Remodeling</option>
-                  <option value="Dental / Medical / Wellness Clinic">Dental / Medical / Wellness Clinic</option>
-                  <option value="Hospitality / Resort / Boutique Stay">Hospitality / Resort / Boutique Stay</option>
-                  <option value="Pet Grooming / Veterinary Services">Pet Grooming / Veterinary Services</option>
-                  <option value="Auto Detailing / Repair / Towing">Auto Detailing / Repair / Towing</option>
-                  <option value="Other Service Business">Other Service Business</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <label for="biz-website" class="block text-xs font-bold text-slate-300">
-                    Current Website URL
-                  </label>
-                  <button type="button" id="no-website-toggle" class="text-[11px] font-semibold text-cyan-400 hover:underline min-h-[24px]">
-                    No Website Yet?
-                  </button>
-                </div>
-                <input id="biz-website" type="text" maxlength="120" placeholder="e.g. https://yoursite.com or No Website Yet" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none transition-colors" />
-              </div>
-
-              <div>
-                <label for="biz-contact" class="block text-xs font-bold text-slate-300 mb-2">
-                  Email or WhatsApp Number *
-                </label>
-                <input id="biz-contact" type="text" required maxlength="100" placeholder="you@business.com or +1 / +91..." class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none transition-colors" />
-              </div>
-            </div>
-
-            <!-- Optional Specific Goals / Notes -->
-            <div>
-              <label for="biz-notes" class="block text-xs font-bold text-slate-300 mb-2">
-                What is your biggest website or booking bottleneck? (Optional)
-              </label>
-              <input id="biz-notes" type="text" maxlength="300" placeholder="e.g. Missed calls after 6 PM, need direct booking instead of phone tag, want 24/7 AI chat..." class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none transition-colors" />
-            </div>
-
-            <!-- Active Plan Tag Banner -->
-            <div id="selected-plan-banner" class="hidden rounded-xl border border-cyan-500/40 bg-cyan-950/40 px-4 py-2.5 text-xs text-cyan-300 flex items-center justify-between">
-              <span>Selected Target Tier: <strong id="selected-plan-label" class="text-white"></strong></span>
-              <button type="button" id="clear-plan-btn" aria-label="Clear selected tier" class="text-slate-400 hover:text-white text-sm font-bold min-h-[28px] min-w-[28px] flex items-center justify-center">✕</button>
-            </div>
-
-            <!-- Explicit Required Email Consent & Terms Checkboxes (Confirmation Step 1) -->
-            <div class="space-y-3">
-              <div class="flex items-start gap-3 rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
-                <input id="biz-consent" type="checkbox" required class="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-600 bg-slate-900 text-cyan-500 focus:ring-cyan-500 cursor-pointer" />
-                <label for="biz-consent" class="text-xs sm:text-sm text-slate-300 leading-relaxed cursor-pointer">
-                  <strong>Email &amp; Contact Consent:</strong> I agree to the <a href="/privacy-policy" class="text-cyan-400 underline hover:text-cyan-300">Privacy Policy</a> and <a href="/consent" class="text-cyan-400 underline hover:text-cyan-300">consent</a> to PeakLine Web contacting me via email/phone regarding my inquiry.
-                </label>
-              </div>
-
-              <div class="flex items-start gap-3 rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
-                <input id="biz-terms" type="checkbox" required class="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-600 bg-slate-900 text-emerald-500 focus:ring-emerald-500 cursor-pointer" />
-                <label for="biz-terms" class="text-xs sm:text-sm text-slate-300 leading-relaxed cursor-pointer">
-                  <strong>Terms &amp; Conditions:</strong> I have read and agree to PeakLine Web's <a href="/terms" class="text-emerald-400 underline hover:text-emerald-300">Terms &amp; Conditions</a> (including the Free Preview policy and 50/50 milestone structure).
-                </label>
-              </div>
-            </div>
-
-            <button type="submit" id="preview-submit-btn" class="w-full min-h-[48px] rounded-2xl bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 py-4 text-base font-extrabold text-slate-950 shadow-xl shadow-cyan-500/25 hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
-              <span id="preview-btn-text">Review &amp; Request Free Preview</span>
-              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-              </svg>
-              <span id="preview-btn-spinner" class="hidden animate-spin h-5 w-5 border-2 border-slate-950 border-t-transparent rounded-full" aria-hidden="true"></span>
-            </button>
-          </form>
-
-          <!-- Step 2: Interactive Review & Confirm Modal (Prevents Accidental Submissions) -->
-          <div id="preview-confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
-            <div class="card-elev-lg w-full max-w-lg rounded-3xl border border-slate-700 bg-[#0D1322] p-6 sm:p-8 space-y-5">
-              <div>
-                <span class="inline-block rounded-full bg-cyan-500/15 border border-cyan-500/30 px-3 py-1 text-[11px] font-bold text-cyan-300 uppercase tracking-wider">
-                  Step 2 of 2 • Final Confirmation
+                <span id="sim-nav-cta" class="px-3 py-1 shrink-0 rounded-full text-[11px] font-medium text-white gradient-accent">
+                  Reserve Stay
                 </span>
-                <h3 id="modal-confirm-title" class="font-display mt-2.5 text-xl font-extrabold text-white">
-                  Confirm Your Free Preview Request
+              </div>
+
+              <!-- Simulated Hero Content -->
+              <div class="space-y-3 pt-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] text-slate-300">
+                  <span id="sim-sector-badge" class="text-sky-400 font-medium">Hospitality &amp; Stays</span>
+                  <span>·</span>
+                  <span id="sim-city-badge">Srinagar, Kashmir</span>
+                </div>
+
+                <h3 class="text-2xl sm:text-3xl font-semibold text-white leading-snug">
+                  Welcome to <span id="sim-hero-brand" class="gradient-text">Dal Lake Retreat</span> — Flagship Digital Presence
                 </h3>
-                <p class="mt-1 text-xs sm:text-sm text-slate-300">
-                  Please verify your details below before sending so we know this request is intentional:
+                <p id="sim-hero-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-xl">
+                  Designed by PeakLine Web with instant mobile booking, interactive 3D showcase rooms, and local SEO + AEO + GEO visibility across Srinagar, Kashmir.
                 </p>
               </div>
 
-              <div id="modal-review-summary" class="rounded-xl border border-slate-800 bg-slate-950/90 p-4 text-xs sm:text-sm text-slate-300 space-y-2"></div>
-
-              <div class="flex items-start gap-3 rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-3.5">
-                <input id="modal-final-confirm-check" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 rounded border-slate-600 bg-slate-900 text-emerald-500 focus:ring-emerald-500 cursor-pointer" />
-                <label for="modal-final-confirm-check" class="text-xs text-slate-200 leading-relaxed cursor-pointer">
-                  Yes, my contact details are accurate and I confirm sending this request to <strong>peaklinekmr@gmail.com</strong>.
-                </label>
-              </div>
-
-              <div class="flex flex-col sm:flex-row gap-3 pt-1">
-                <button type="button" id="modal-confirm-send-btn" class="flex-1 min-h-[48px] rounded-xl bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 px-5 py-3 text-sm font-extrabold text-slate-950 shadow-lg shadow-cyan-500/20 hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
-                  <span id="modal-send-text">Confirm &amp; Send Request</span>
-                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                  </svg>
-                  <span id="modal-send-spinner" class="hidden animate-spin h-4 w-4 border-2 border-slate-950 border-t-transparent rounded-full" aria-hidden="true"></span>
-                </button>
-                <button type="button" id="modal-cancel-btn" class="min-h-[48px] rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-xs font-bold text-slate-300 hover:text-white hover:border-slate-500 transition-colors">
-                  Go Back &amp; Edit
-                </button>
+              <!-- Simulated Spatial Metrics Row -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 pt-1">
+                <div class="rounded-xl bg-white/[0.04] border border-white/10 p-2.5 sm:p-3">
+                  <div class="text-[10px] text-slate-400 uppercase">Load Speed</div>
+                  <div class="text-sm sm:text-base font-bold text-white mt-0.5">0.4s Edge</div>
+                </div>
+                <div class="rounded-xl bg-white/[0.04] border border-white/10 p-2.5 sm:p-3">
+                  <div class="text-[10px] text-slate-400 uppercase">AI &amp; Search</div>
+                  <div class="text-sm sm:text-base font-bold text-sky-400 mt-0.5">SEO·AEO·GEO</div>
+                </div>
+                <div class="rounded-xl bg-white/[0.04] border border-white/10 p-2.5 sm:p-3">
+                  <div class="text-[10px] text-slate-400 uppercase">Lead Flow</div>
+                  <div class="text-sm sm:text-base font-bold text-emerald-400 mt-0.5">24/7 Direct</div>
+                </div>
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <!-- Instant High-Trust Confirmation Screen -->
-          <div id="preview-confirmation" class="card-elev-md hidden mt-8 rounded-2xl border border-emerald-500/40 bg-slate-950 p-6 sm:p-7 space-y-4">
-            <div class="flex items-start gap-4">
-              <div class="flex h-12 w-12 shrink-0 items-center justify-center text-emerald-400" aria-hidden="true">
-                <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-              </div>
-              <div>
-                <h3 id="preview-confirm-title" class="text-lg font-extrabold text-white">Free Preview Request Sent!</h3>
-                <p id="preview-confirm-subtitle" class="text-sm text-slate-300 leading-relaxed">
-                  We have received your project brief directly at <strong class="text-cyan-400">peaklinekmr@gmail.com</strong>. Our team will build your custom preview within 24–48 hours and reach out to you.
-                </p>
-              </div>
+    <!-- Core Industries Marquee (Local Self-Contained Badges) -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 spatial-reveal">
+      <div class="obsidian-card rounded-2xl py-8 px-4">
+        <p class="text-xs sm:text-sm text-center text-slate-400 pb-6 font-medium tracking-wide">
+          Engineered for service leaders, local businesses &amp; global digital brands —
+        </p>
+        <div class="overflow-hidden w-full relative max-w-5xl mx-auto select-none">
+          <div class="absolute left-0 top-0 h-full w-16 z-10 pointer-events-none bg-gradient-to-r from-[#0C0D14] to-transparent"></div>
+          <div class="flex w-max animate-marquee will-change-transform items-center">
+            <div class="flex items-center gap-6 shrink-0 px-3">
+              <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-slate-300">Hospitality &amp; Stays</span>
+              <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-slate-300">Clinics &amp; Healthcare</span>
+              <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-slate-300">Home Services &amp; Trades</span>
+              <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-slate-300">Architecture &amp; Interiors</span>
+              <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-slate-300">E-Commerce &amp; Retail</span>
+              <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-slate-300">SaaS &amp; FinTech</span>
             </div>
-
-            <div id="preview-brief-box" class="rounded-xl border border-slate-800 bg-[#0D1322] p-4 text-xs font-mono text-slate-300 space-y-1.5 overflow-x-auto"></div>
-
-            <div class="flex flex-col sm:flex-row gap-3 pt-2">
-              <a id="mailto-launch-btn" href="mailto:peaklinekmr@gmail.com" class="flex-1 min-h-[44px] rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-400 px-5 py-3.5 text-center text-sm font-extrabold text-slate-950 hover:brightness-110 transition-all flex items-center justify-center gap-2">
-                <span>Send via Email (peaklinekmr@gmail.com)</span>
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </a>
-              <button type="button" id="copy-brief-btn" class="min-h-[44px] rounded-xl border border-slate-700 bg-slate-900 px-5 py-3.5 text-xs font-bold text-slate-200 hover:border-cyan-500 transition-colors flex items-center justify-center gap-1.5">
-                <span>Copy Brief</span>
-                <svg id="copy-icon" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2M16 14v8a2 2 0 01-2 2h-4M10 8h4M10 12h4" />
-                </svg>
-              </button>
-              <button type="button" id="reset-preview-form-btn" class="min-h-[44px] rounded-xl border border-slate-800 px-4 py-3.5 text-xs font-semibold text-slate-400 hover:text-white transition-colors flex items-center justify-center">
-                Edit Details
-              </button>
+            <div class="flex items-center gap-6 shrink-0 px-3" aria-hidden="true">
+              <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-slate-300">Hospitality &amp; Stays</span>
+              <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-slate-300">Clinics &amp; Healthcare</span>
+              <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-slate-300">Home Services &amp; Trades</span>
+              <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-slate-300">Architecture &amp; Interiors</span>
+              <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-slate-300">E-Commerce &amp; Retail</span>
+              <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs font-medium text-slate-300">SaaS &amp; FinTech</span>
             </div>
-
-            <p id="copy-status" class="hidden text-xs font-semibold text-emerald-400">✓ Brief copied to clipboard! Paste it to us at peaklinekmr@gmail.com or @peaklinekmr.</p>
           </div>
+          <div class="absolute right-0 top-0 h-full w-16 md:w-32 z-10 pointer-events-none bg-gradient-to-l from-[#0C0D14] to-transparent"></div>
+        </div>
+      </div>
+    </section>
 
+    <!-- Tabs Switcher + Capabilities Panel -->
+    <section id="capabilities" class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8 spatial-reveal">
+      <div class="flex flex-col items-center text-center space-y-3">
+        <h2 class="text-2xl sm:text-4xl font-semibold text-white">Architecture &amp; Stack Switcher</h2>
+        <p class="text-sm text-slate-400 max-w-xl">Toggle between core engineering tracks to inspect deliverables, performance targets, and workflows.</p>
+
+        <!-- Radio Pill Tabs -->
+        <div class="flex flex-wrap justify-center gap-2 bg-[#0C0D14] p-1.5 border border-white/15 rounded-2xl sm:rounded-full text-xs sm:text-sm mt-2">
+          <div class="flex items-center">
+            <input type="radio" name="stack-tab" id="tab-threejs" value="threejs" class="hidden peer" checked />
+            <label for="tab-threejs" class="min-h-[44px] inline-flex items-center cursor-pointer rounded-full py-2 px-5 sm:px-8 text-slate-400 transition-colors duration-200 peer-checked:bg-gradient-to-r peer-checked:from-[#2563EB] peer-checked:to-[#7C3AED] peer-checked:text-white active:scale-95">
+              Three.js &amp; 3D
+            </label>
+          </div>
+          <div class="flex items-center">
+            <input type="radio" name="stack-tab" id="tab-motion" value="motion" class="hidden peer" />
+            <label for="tab-motion" class="min-h-[44px] inline-flex items-center cursor-pointer rounded-full py-2 px-5 sm:px-8 text-slate-400 transition-colors duration-200 peer-checked:bg-gradient-to-r peer-checked:from-[#2563EB] peer-checked:to-[#7C3AED] peer-checked:text-white active:scale-95">
+              GSAP &amp; Glass UI
+            </label>
+          </div>
+          <div class="flex items-center">
+            <input type="radio" name="stack-tab" id="tab-fullstack" value="fullstack" class="hidden peer" />
+            <label for="tab-fullstack" class="min-h-[44px] inline-flex items-center cursor-pointer rounded-full py-2 px-5 sm:px-8 text-slate-400 transition-colors duration-200 peer-checked:bg-gradient-to-r peer-checked:from-[#2563EB] peer-checked:to-[#7C3AED] peer-checked:text-white active:scale-95">
+              Full-Stack &amp; Cloud
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-panel" class="obsidian-card rounded-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-400" id="tab-badge">Spatial Core</span>
+          <h3 id="tab-title" class="text-xl font-semibold text-white mt-1">Interactive WebGL &amp; Three.js Scenes</h3>
+        </div>
+        <p id="tab-desc" class="text-sm text-slate-300 leading-relaxed md:col-span-2">
+          Custom camera rigs, real-time lighting, procedural meshes, and responsive fallback states tuned for smooth frame pacing across desktop and mobile viewports.
+        </p>
+      </div>
+    </section>
+
+    <!-- Search Bar + Paginated 3D Sandboxes + Context Menu -->
+    <section id="sandboxes" class="max-w-6xl mx-auto px-4 sm:px-6 space-y-6 spatial-reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-4xl font-semibold text-white">Interactive Industry Sandboxes</h2>
+          <p class="text-sm text-slate-400 mt-1">Search live demos, inspect details, or right-click any card for quick actions.</p>
         </div>
 
+        <form id="sandbox-search-form" class="flex items-center border-b gap-2 border-white/20 focus-within:border-[#7C3AED] min-h-[48px] overflow-hidden max-w-md w-full bg-[#0C0D14]/70 px-3 py-1 rounded-t-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 30 30" fill="#94A3B8" class="shrink-0" aria-hidden="true">
+            <path d="M13 3C7.489 3 3 7.489 3 13s4.489 10 10 10a9.95 9.95 0 0 0 6.322-2.264l5.971 5.971a1 1 0 1 0 1.414-1.414l-5.97-5.97A9.95 9.95 0 0 0 23 13c0-5.511-4.489-10-10-10m0 2c4.43 0 8 3.57 8 8s-3.57 8-8 8-8-3.57-8-8 3.57-8 8-8" />
+          </svg>
+          <label for="sandbox-search-input" class="sr-only">Filter 3D demos</label>
+          <input id="sandbox-search-input" type="text" placeholder="Filter 3D demos (e.g., SaaS, Real Estate, Retail)..." class="w-full min-h-[44px] outline-none placeholder-slate-500 text-white bg-transparent text-sm" />
+          <button type="submit" class="bg-gradient-to-r from-[#2563EB] to-[#7C3AED] px-4 min-h-[44px] rounded-full text-xs font-medium text-white active:scale-95 transition shrink-0">
+            Search
+          </button>
+        </form>
       </div>
+
+      <div id="sandbox-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+        <span id="pagination-info" class="text-xs text-slate-400">Showing page 1 of 2</span>
+        <div class="inline-flex items-center gap-1.5 bg-[#0C0D14] border border-white/10 rounded-full p-1.5">
+          <button id="prev-page-btn" type="button" class="min-h-[44px] px-4 py-2 rounded-full text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10 active:scale-95 transition disabled:opacity-40">
+            Previous
+          </button>
+          <button type="button" data-page="1" class="page-num-btn min-w-[44px] min-h-[44px] rounded-full text-xs font-semibold gradient-accent text-white active:scale-95 transition">1</button>
+          <button type="button" data-page="2" class="page-num-btn min-w-[44px] min-h-[44px] rounded-full text-xs font-semibold text-slate-300 hover:bg-white/10 active:scale-95 transition">2</button>
+          <button id="next-page-btn" type="button" class="min-h-[44px] px-4 py-2 rounded-full text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10 active:scale-95 transition disabled:opacity-40">
+            Next
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO, AEO & GEO Search Architecture Section -->
+    <section id="search-visibility" class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8 spatial-reveal">
+      <div class="space-y-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Search &amp; AI Discoverability</span>
+        <h2 class="text-2xl sm:text-4xl font-semibold text-white">SEO, AEO &amp; GEO Built Into Every Build</h2>
+        <p class="text-sm text-slate-400 max-w-2xl">
+          Rank in classic search results, win direct answer boxes, and get recommended by AI assistants across Srinagar, Kashmir, India, and international markets.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="obsidian-card rounded-2xl p-6 space-y-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">SEO · Search Engine Optimization</span>
+          <h3 class="text-lg font-semibold text-white">Technical Speed &amp; Indexability</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Clean semantic HTML, canonical URLs, Open Graph tags, mobile-first layouts, and fast asset delivery designed for high Core Web Vitals and organic search visibility.
+          </p>
+        </div>
+
+        <div class="obsidian-card rounded-2xl p-6 space-y-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-purple-400">AEO · Answer Engine Optimization</span>
+          <h3 class="text-lg font-semibold text-white">Direct Answers &amp; FAQ Schema</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Concise question-and-answer blocks backed by structured FAQPage JSON-LD so search engines, featured snippets, and voice assistants extract accurate answers immediately.
+          </p>
+        </div>
+
+        <div class="obsidian-card rounded-2xl p-6 space-y-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">GEO · Generative Engine Optimization</span>
+          <h3 class="text-lg font-semibold text-white">Srinagar, Kashmir &amp; Global Entity Clarity</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Clear geographic metadata, service-area definitions, and entity schema connecting Srinagar, Jammu &amp; Kashmir, India, and international clients so AI engines cite your brand reliably.
+          </p>
+        </div>
+      </div>
+
+      <!-- AEO Answer Block / Interactive FAQ Accordion (100% synced with FAQPage JSON-LD) -->
+      <div id="faq-accordion" class="obsidian-card rounded-2xl p-6 sm:p-8 space-y-3">
+        <div class="border-b border-white/10 pb-3">
+          <button type="button" class="faq-toggle w-full min-h-[44px] flex items-center justify-between gap-4 text-left text-sm font-semibold text-white hover:text-sky-300 transition" aria-expanded="true">
+            <span>How does the 50% lock / 50% delivery workflow work?</span>
+            <span class="faq-icon text-sky-400 text-lg leading-none shrink-0">−</span>
+          </button>
+          <div class="faq-panel pt-2 text-xs text-slate-300 leading-relaxed">
+            We build a free custom live preview first so you see the exact direction before committing. Once approved, 50% locks the build sprint and the remaining 50% is collected only upon final delivery.
+          </div>
+        </div>
+
+        <div class="border-b border-white/10 pb-3">
+          <button type="button" class="faq-toggle w-full min-h-[44px] flex items-center justify-between gap-4 text-left text-sm font-semibold text-white hover:text-sky-300 transition" aria-expanded="false">
+            <span>Why is a custom-coded website faster and safer than WordPress?</span>
+            <span class="faq-icon text-sky-400 text-lg leading-none shrink-0">+</span>
+          </button>
+          <div class="faq-panel hidden pt-2 text-xs text-slate-300 leading-relaxed">
+            Custom-coded static sites eliminate bloated plugins, database bottlenecks, and vulnerable PHP servers. Deployed on global edge CDNs, PeakLine Web builds load in under a second with zero forced monthly server fees.
+          </div>
+        </div>
+
+        <div class="border-b border-white/10 pb-3">
+          <button type="button" class="faq-toggle w-full min-h-[44px] flex items-center justify-between gap-4 text-left text-sm font-semibold text-white hover:text-sky-300 transition" aria-expanded="false">
+            <span>What are your website pricing tiers in INR and USD?</span>
+            <span class="faq-icon text-sky-400 text-lg leading-none shrink-0">+</span>
+          </button>
+          <div class="faq-panel hidden pt-2 text-xs text-slate-300 leading-relaxed">
+            Local INR packages start at ₹4,999 for Starter, ₹9,999 for Business Growth, and ₹16,999 to ₹55,000 for Conversion Pro and Flagship builds. Global USD packages start at $250–$400 setup for Tier 1 Starter up to $1,500+ for Flagship Authority.
+          </div>
+        </div>
+
+        <div>
+          <button type="button" class="faq-toggle w-full min-h-[44px] flex items-center justify-between gap-4 text-left text-sm font-semibold text-white hover:text-sky-300 transition" aria-expanded="false">
+            <span>What do SEO, AEO, and GEO do for a business website?</span>
+            <span class="faq-icon text-sky-400 text-lg leading-none shrink-0">+</span>
+          </button>
+          <div class="faq-panel hidden pt-2 text-xs text-slate-300 leading-relaxed">
+            SEO improves traditional search rankings, AEO (Answer Engine Optimization) structures clear answers and FAQPage schema for featured snippets and voice search, and GEO (Generative Engine Optimization) strengthens entity clarity so AI assistants cite your business.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section with INR / USD Currency Toggle + Static Crawler Fallback -->
+    <section id="pricing" class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10 spatial-reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-4xl font-semibold text-white">Transparent Build Tiers</h2>
+          <p class="text-sm text-slate-400 mt-1">Aligned with PeakLine Web's INR and USD packages · Free preview first · 50% lock / 50% on delivery.</p>
+        </div>
+
+        <div class="inline-flex items-center bg-[#0C0D14] border border-white/15 rounded-full p-1 self-start">
+          <button id="curr-inr" type="button" class="min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold gradient-accent text-white active:scale-95 transition">
+            INR (₹)
+          </button>
+          <button id="curr-usd" type="button" class="min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold text-slate-300 hover:text-white active:scale-95 transition">
+            USD ($)
+          </button>
+        </div>
+      </div>
+
+      <div id="pricing-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="obsidian-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Starter</span>
+            <h3 class="text-xl font-semibold text-white">₹4,999</h3>
+            <p class="text-xs text-slate-400">Fast mobile-first launch page with SEO/AEO/GEO basics and 50% lock / 50% delivery.</p>
+          </div>
+          <a href="mailto:hello@peaklinekmr.com?subject=Starter%20INR%204999%20Inquiry" class="min-h-[44px] flex items-center justify-center text-center py-2.5 rounded-full text-xs font-semibold border border-white/15 text-white hover:border-[#7C3AED] transition">Start Starter Build</a>
+        </div>
+        <div class="obsidian-card rounded-2xl p-6 flex flex-col justify-between space-y-5 border-[#7C3AED]/60">
+          <div class="space-y-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-purple-400">Business Growth</span>
+            <h3 class="text-xl font-semibold text-white">₹9,999</h3>
+            <p class="text-xs text-slate-400">Multi-section business site, motion UI, local SEO/GEO setup, and direct lead capture.</p>
+          </div>
+          <a href="mailto:hello@peaklinekmr.com?subject=Business%20Growth%20INR%209999%20Inquiry" class="min-h-[44px] flex items-center justify-center text-center py-2.5 rounded-full text-xs font-semibold gradient-accent text-white transition">Start Growth Build</a>
+        </div>
+        <div class="obsidian-card rounded-2xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Conversion Pro</span>
+            <h3 class="text-xl font-semibold text-white">₹16,999</h3>
+            <p class="text-xs text-slate-400">Interactive elements, custom conversion flows, and full schema/search readiness.</p>
+          </div>
+          <a href="mailto:hello@peaklinekmr.com?subject=Conversion%20Pro%20INR%2016999%20Inquiry" class="min-h-[44px] flex items-center justify-center text-center py-2.5 rounded-full text-xs font-semibold border border-white/15 text-white hover:border-[#7C3AED] transition">Request Custom Scope</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promotional CTA Banner -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 spatial-reveal">
+      <div class="flex flex-col items-center justify-center w-full text-center rounded-2xl py-16 md:py-20 px-6 bg-gradient-to-br from-[#0C0D14] via-[#13172A] to-[#1D1236] border border-white/15 relative overflow-hidden">
+        <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(37,99,235,0.28),transparent_60%)]"></div>
+        <h2 class="relative z-10 text-2xl sm:text-4xl font-semibold text-white max-w-2xl">
+          Turn More Visitors Into Booked Clients
+        </h2>
+        <div class="relative z-10 h-[3px] w-32 my-3 bg-gradient-to-r from-transparent via-[#7C3AED] to-transparent"></div>
+        <p class="relative z-10 text-sm sm:text-base text-slate-300 max-w-xl">
+          Fast mobile-first pages, interactive 3D showcases, and SEO + AEO + GEO structure built to drive qualified WhatsApp and email inquiries.
+        </p>
+        <a href="#contact" class="relative z-10 min-h-[44px] inline-flex items-center px-9 py-3 mt-5 text-sm font-medium bg-white text-[#050507] hover:scale-105 active:scale-95 transition duration-300 rounded-full">
+          Get Started
+        </a>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="max-w-5xl mx-auto px-4 sm:px-6 space-y-12 spatial-reveal">
+      <div class="text-center space-y-2">
+        <h2 class="text-2xl sm:text-4xl font-semibold text-white">Meet Our Team</h2>
+        <p class="text-sm text-slate-400 max-w-xl mx-auto">
+          The leadership behind PeakLine Web's spatial interfaces, resilient infrastructure, and client security.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <!-- Co-Lead 1: Sarwar Bhat -->
+        <div class="obsidian-card rounded-2xl p-7 flex flex-col items-center text-center">
+          <img
+            src="assets/sarwar.jpg"
+            alt="Sarwar Bhat"
+            width="96"
+            height="96"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Sarwar+Bhat&background=1e1b4b&color=ffffff&size=160';"
+            class="size-24 aspect-square rounded-full object-cover object-top bg-[#0C0D14] border-2 border-[#7C3AED]/70 shadow-lg"
+          />
+          <h3 class="text-base font-semibold text-white mt-3">Sarwar Bhat</h3>
+          <p class="text-xs font-medium text-sky-400">Founder &amp; CEO · Spatial &amp; Web Lead</p>
+          <p class="text-xs text-slate-400 mt-2">
+            Founder &amp; CEO leading PeakLine Web—driving 3D web architecture, Three.js scenes, full-stack client builds, and product direction.
+          </p>
+        </div>
+
+        <!-- Co-Lead 2: Kamran Manzoor -->
+        <div class="obsidian-card rounded-2xl p-7 flex flex-col items-center text-center">
+          <img
+            src="assets/kamran.jpg"
+            alt="Kamran Manzoor"
+            width="96"
+            height="96"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Kamran+Manzoor&background=172554&color=ffffff&size=160';"
+            class="size-24 aspect-square rounded-full object-cover object-top bg-white border-2 border-[#2563EB]/70 shadow-lg"
+          />
+          <h3 class="text-base font-semibold text-white mt-3">Kamran Manzoor</h3>
+          <p class="text-xs font-medium text-sky-400">Website Cybersecurity Lead</p>
+          <p class="text-xs text-slate-400 mt-2">
+            Website Cybersecurity Lead dedicated to protecting client sites against attacks, hardening defenses, and keeping server uptime uninterrupted.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct Contact & Newsletter Section -->
+    <section id="contact" class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6 spatial-reveal">
+      <div class="obsidian-card rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-1">
+          <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Direct Channels</span>
+          <h2 class="text-xl sm:text-2xl font-semibold text-white">Connect With PeakLine Web</h2>
+          <p class="text-xs sm:text-sm text-slate-400">
+            Email <a href="mailto:hello@peaklinekmr.com" class="text-sky-400 hover:underline">hello@peaklinekmr.com</a> · Instagram <a href="https://www.instagram.com/peaklinekmr/" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">@peaklinekmr</a> · WhatsApp <a href="https://wa.me/919541038061" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">+91 95410 38061</a>
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="https://wa.me/919541038061?text=Hi%20PeakLine%20Web%2C%20I%27d%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center px-5 py-2.5 rounded-full text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 active:scale-95 transition">
+            WhatsApp Us
+          </a>
+          <a href="mailto:hello@peaklinekmr.com?subject=PeakLine%20Web%20Project%20Inquiry" class="min-h-[44px] inline-flex items-center px-5 py-2.5 rounded-full text-xs font-semibold text-white gradient-accent hover:opacity-95 active:scale-95 transition">
+            Email Us
+          </a>
+          <a href="https://www.instagram.com/peaklinekmr/" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center px-5 py-2.5 rounded-full text-xs font-semibold text-slate-200 border border-white/15 hover:border-[#7C3AED] hover:bg-white/5 active:scale-95 transition">
+            Message @peaklinekmr
+          </a>
+        </div>
+      </div>
+
+      <div class="obsidian-card rounded-2xl p-6 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div class="space-y-1.5 text-center lg:text-left">
+          <h2 class="text-xl sm:text-2xl font-semibold text-white">Get Spatial UI, SEO/AEO/GEO &amp; Build Notes</h2>
+          <p class="text-xs sm:text-sm text-slate-400 max-w-md">
+            Occasional notes on Three.js experiments, search/AI visibility strategies, and PeakLine Web releases.
+          </p>
+        </div>
+        <form id="newsletter-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto" novalidate>
+          <input type="text" name="_peakline_hp" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+          <label for="newsletter-email" class="sr-only">Email address for build notes</label>
+          <input id="newsletter-email" type="email" required placeholder="you@domain.com" class="min-h-[44px] px-4 py-2.5 rounded-full bg-[#050507] border border-white/15 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#2563EB] w-full sm:w-auto sm:min-w-[240px]" />
+          <button type="submit" class="min-h-[44px] px-6 py-2.5 rounded-full text-sm font-medium text-white gradient-accent hover:opacity-95 active:scale-95 transition">
+            Subscribe
+          </button>
+        </form>
+      </div>
+      <p id="newsletter-msg" class="text-xs text-emerald-400 mt-2 text-right hidden" aria-live="polite">Subscribed to PeakLine Web build notes.</p>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
-  <footer class="border-t border-slate-800/80 bg-slate-950/95 py-12">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      
-      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-        
-        <!-- Brand Info -->
-        <div class="flex items-center gap-3">
-          <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-cyan-400 to-emerald-400 text-slate-950 font-black text-sm">
-            P
-          </div>
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="font-display text-base font-extrabold text-white">PeakLine</span>
-              <span class="font-display text-base font-extrabold text-cyan-400">Web</span>
-            </div>
-            <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">A PeakLine Company</span>
-          </div>
-        </div>
-
-        <!-- Contact & Handles -->
-        <div class="flex flex-wrap items-center justify-center gap-5 text-xs sm:text-sm text-slate-400">
-          <a href="mailto:peaklinekmr@gmail.com" class="hover:text-cyan-400 transition-colors flex items-center gap-1.5 min-h-[32px]">
-            <svg class="h-4 w-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
-            </svg>
-            <span>peaklinekmr@gmail.com</span>
-          </a>
-          <span>•</span>
-          <span class="text-slate-300 font-semibold flex items-center gap-1 min-h-[32px]">
-            <span>Social:</span>
-            <span class="text-cyan-400">@peaklinekmr</span>
-          </span>
-          <span>•</span>
-          <a href="/privacy-policy" class="hover:text-cyan-400 transition-colors min-h-[32px] flex items-center">Privacy Policy</a>
-          <span>•</span>
-          <a href="/terms" class="hover:text-cyan-400 transition-colors min-h-[32px] flex items-center">Terms &amp; Conditions</a>
-          <span>•</span>
-          <a href="/consent" class="hover:text-cyan-400 transition-colors min-h-[32px] flex items-center">Data Consent</a>
-        </div>
-
-        <!-- Copyright -->
-        <div class="text-xs text-slate-400 text-center md:text-right">
-          &copy; 2026 PeakLine Web. All rights reserved. Zero server bloat.
-        </div>
-
+  <!-- Footer with Email, WhatsApp & Instagram Links -->
+  <footer class="border-t border-white/10 bg-[#050507] py-12 pb-24 md:pb-12 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="flex flex-col items-center md:items-start gap-1.5 text-center md:text-left">
+        <span class="text-sm font-bold tracking-[0.2em] text-white">PEAKLINE WEB</span>
+        <p class="text-xs text-slate-400">
+          Email: <a href="mailto:hello@peaklinekmr.com" class="text-sky-400 hover:underline">hello@peaklinekmr.com</a> · WhatsApp: <a href="https://wa.me/919541038061" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">+91 95410 38061</a> · Instagram: <a href="https://www.instagram.com/peaklinekmr/" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">@peaklinekmr</a>
+        </p>
+        <p class="text-xs text-slate-500">
+          © 2026 PeakLine Web · Srinagar, Kashmir &amp; Global ·
+          <a href="/privacy-policy" class="hover:text-slate-300 underline-offset-2 hover:underline">Privacy Policy</a> ·
+          <a href="/terms" class="hover:text-slate-300 underline-offset-2 hover:underline">Terms</a> ·
+          <a href="/consent" class="hover:text-slate-300 underline-offset-2 hover:underline">Consent</a>
+        </p>
       </div>
 
+      <div class="flex items-center gap-3.5 font-geist">
+        <!-- Email -->
+        <div class="group relative flex flex-col items-center">
+          <div class="opacity-0 group-hover:opacity-100 translate-y-1.5 group-hover:translate-y-0 transition-all duration-300 ease-[cubic-bezier(0.47,2,0.41,1.5)] absolute bottom-full mb-3 pointer-events-none z-20">
+            <div class="bg-[#0C0D14] border border-white/15 text-white text-xs px-3.5 py-1.5 rounded-md whitespace-nowrap shadow-xl">hello@peaklinekmr.com</div>
+          </div>
+          <a href="mailto:hello@peaklinekmr.com" aria-label="Email PeakLine Web at hello@peaklinekmr.com" class="size-11 rounded-full bg-[#0C0D14] border border-white/15 flex items-center justify-center relative overflow-hidden text-slate-200 hover:border-[#7C3AED] hover:text-white active:scale-95 transition">
+            <svg width="15" height="14" viewBox="0 0 16 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="1.5" y="2" width="13" height="10" rx="2" stroke="currentColor" stroke-width="1.3" /><path d="M2 2.8L8 7.5L14 2.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </a>
+        </div>
+
+        <!-- WhatsApp -->
+        <div class="group relative flex flex-col items-center">
+          <div class="opacity-0 group-hover:opacity-100 translate-y-1.5 group-hover:translate-y-0 transition-all duration-300 ease-[cubic-bezier(0.47,2,0.41,1.5)] absolute bottom-full mb-3 pointer-events-none z-20">
+            <div class="bg-[#0C0D14] border border-white/15 text-white text-xs px-3.5 py-1.5 rounded-md whitespace-nowrap shadow-xl">WhatsApp (+91 95410 38061)</div>
+          </div>
+          <a href="https://wa.me/919541038061" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +91 95410 38061" class="size-11 rounded-full bg-[#0C0D14] border border-white/15 flex items-center justify-center relative overflow-hidden text-slate-200 hover:border-emerald-500 hover:text-emerald-400 active:scale-95 transition">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+        </div>
+
+        <!-- Instagram -->
+        <div class="group relative flex flex-col items-center">
+          <div class="opacity-0 group-hover:opacity-100 translate-y-1.5 group-hover:translate-y-0 transition-all duration-300 ease-[cubic-bezier(0.47,2,0.41,1.5)] absolute bottom-full mb-3 pointer-events-none z-20">
+            <div class="bg-[#0C0D14] border border-white/15 text-white text-xs px-3.5 py-1.5 rounded-md whitespace-nowrap shadow-xl">Instagram (@peaklinekmr)</div>
+          </div>
+          <a href="https://www.instagram.com/peaklinekmr/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @peaklinekmr" class="size-11 rounded-full bg-[#0C0D14] border border-white/15 flex items-center justify-center relative overflow-hidden text-slate-200 hover:border-[#7C3AED] hover:text-white active:scale-95 transition">
+            <svg width="14" height="14" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9.209 1.086H3.792a2.71 2.71 0 0 0-2.708 2.708v5.417a2.71 2.71 0 0 0 2.708 2.708h5.417a2.71 2.71 0 0 0 2.708-2.708V3.794a2.71 2.71 0 0 0-2.708-2.708" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" /><path d="M8.667 6.161a2.167 2.167 0 1 1-4.287.636 2.167 2.167 0 0 1 4.287-.636" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" /><path d="M9.479 3.523h.007" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          </a>
+        </div>
+      </div>
     </div>
   </footer>
 
-  <!-- FLOATING 24/7 AI CONCIERGE WIDGET -->
-  <div class="fixed chat-widget-pos z-50 flex flex-col items-end">
-    
-    <!-- Chat Window Container -->
-    <div id="ai-chat-window" class="hidden mb-3 w-[335px] sm:w-[390px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-3xl border border-slate-700/90 bg-[#0D1322] shadow-2xl shadow-black/80 transition-all duration-300" role="dialog" aria-label="PeakLine AI Concierge Chat">
-      
-      <!-- Chat Header -->
-      <div class="flex items-center justify-between bg-gradient-to-r from-slate-950 via-slate-900 to-cyan-950/70 border-b border-slate-800 px-4 py-3.5">
-        <div class="flex items-center gap-3">
-          <div class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-cyan-400 to-emerald-400 text-slate-950 font-black">
-            AI
-            <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-slate-950 bg-emerald-400"></span>
-          </div>
-          <div>
-            <div class="text-sm font-extrabold text-white">PeakLine AI Concierge</div>
-            <div class="text-[11px] text-emerald-400 font-semibold flex items-center gap-1.5">
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
-              Online 24/7 • Instant Agency Answers
-            </div>
-          </div>
-        </div>
+  <!-- Mobile Sticky Click-to-WhatsApp CTA (<768px) -->
+  <a href="https://wa.me/919541038061?text=Hi%20PeakLine%20Web%2C%20I%20would%20like%20a%20free%20website%20preview."
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Chat with PeakLine Web on WhatsApp"
+     class="md:hidden fixed bottom-4 right-4 z-40 min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-2xl shadow-black/70 active:scale-95 transition">
+    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>WhatsApp</span>
+  </a>
 
-        <button id="close-chat-btn" type="button" aria-label="Close Chat Window" class="rounded-lg p-2 text-slate-400 hover:bg-slate-800 hover:text-white transition-colors min-h-[36px] min-w-[36px] flex items-center justify-center">
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+  <!-- Sandbox Inspector Modal (Replaces blocking alert() & fake auth stub) -->
+  <div id="sandbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm px-4" role="dialog" aria-modal="true" aria-labelledby="sandbox-modal-title">
+    <div class="obsidian-card rounded-2xl max-w-md w-full p-6 sm:p-7 space-y-4 relative">
+      <button id="close-sandbox-modal-btn" type="button" aria-label="Close sandbox preview" class="absolute top-3 right-3 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full text-slate-400 hover:text-white hover:bg-white/10 text-lg transition">✕</button>
+      <div class="pr-10">
+        <span id="sandbox-modal-tag" class="text-xs uppercase tracking-wider text-sky-400">3D Sandbox</span>
+        <h3 id="sandbox-modal-title" class="text-xl font-semibold text-white mt-1">Sandbox Preview</h3>
+        <p id="sandbox-modal-summary" class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed"></p>
       </div>
-
-      <!-- Messages Feed -->
-      <div id="ai-chat-messages" class="h-72 overflow-y-auto p-4 space-y-3.5 text-xs sm:text-sm bg-[#060911]/85" aria-live="polite">
-        <div class="rounded-2xl rounded-tl-sm border border-slate-800 bg-[#0D1322] p-3.5 text-slate-200 leading-relaxed shadow-sm">
-          <span class="inline-flex items-center gap-1.5">
-            <svg class="h-4 w-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 15v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 21v-2a4 4 0 014-4h3.5M3 21l3-3m9 9l3-3m0 0v-3m3 3h-3" /></svg>
-            <span>Welcome to <strong>PeakLine Web</strong>! I am your 24/7 AI Concierge.</span>
-          </span>
-          <br><br>
-          We engineer high-speed websites, booking flows, and custom AI chat in <strong>3–5 days</strong> with <strong>zero server bills</strong>. Ask me anything or select a topic below!
-        </div>
+      <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+        <a id="sandbox-modal-wa" href="https://wa.me/919541038061" target="_blank" rel="noopener noreferrer" class="flex-1 min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 rounded-full text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 transition">
+          Request via WhatsApp
+        </a>
+        <a id="sandbox-modal-email" href="mailto:hello@peaklinekmr.com" class="flex-1 min-h-[44px] inline-flex items-center justify-center px-4 py-2.5 rounded-full text-xs font-semibold text-white gradient-accent hover:opacity-95 transition">
+          Request Demo Email
+        </a>
       </div>
-
-      <!-- Quick-Reply Suggestion Chips -->
-      <div class="border-t border-slate-800/80 bg-slate-950/90 px-3 py-2 flex gap-1.5 overflow-x-auto no-scrollbar" aria-label="Suggested chat questions">
-        <button type="button" data-q="What are your prices?" class="ai-chip shrink-0 min-h-[34px] rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-[11px] font-semibold text-cyan-300 hover:border-cyan-500 hover:text-white transition-colors flex items-center gap-1">
-          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-          <span>See Pricing</span>
-        </button>
-        <button type="button" data-q="How does 50/50 payment work?" class="ai-chip shrink-0 min-h-[34px] rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-[11px] font-semibold text-emerald-300 hover:border-emerald-500 hover:text-white transition-colors flex items-center gap-1">
-          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18.04 4.19a4 4 0 000 5.62l-6.82 6.82a4 4 0 010 5.62 4 4 0 005.62 0l6.82-6.82a4 4 0 010-5.62 4 4 0 00-5.62 0z" /></svg>
-          <span>How 50/50 Works</span>
-        </button>
-        <button type="button" data-q="How fast is delivery?" class="ai-chip shrink-0 min-h-[34px] rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-[11px] font-semibold text-cyan-300 hover:border-cyan-500 hover:text-white transition-colors flex items-center gap-1">
-          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-          <span>Turnaround Time</span>
-        </button>
-        <button type="button" data-q="Why zero server bills?" class="ai-chip shrink-0 min-h-[34px] rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-[11px] font-semibold text-amber-300 hover:border-amber-500 hover:text-white transition-colors flex items-center gap-1">
-          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" /></svg>
-          <span>Zero Server Bills?</span>
-        </button>
-        <button type="button" data-q="Request a free demo" class="ai-chip shrink-0 min-h-[34px] rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-[11px] font-semibold text-emerald-300 hover:border-emerald-500 hover:text-white transition-colors flex items-center gap-1">
-          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-          <span>Request Free Demo</span>
-        </button>
-      </div>
-
-      <!-- Input Form -->
-      <form id="ai-chat-form" class="flex items-center gap-2 border-t border-slate-800 bg-[#0D1322] p-3">
-        <input id="ai-chat-input" type="text" maxlength="200" placeholder="Ask about pricing, AI chat, turnaround..." class="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none transition-colors" />
-        <button type="submit" aria-label="Send Message" class="rounded-xl bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 p-2.5 text-slate-950 font-bold hover:brightness-110 active:scale-95 transition-all min-h-[40px] min-w-[40px] flex items-center justify-center">
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
-          </svg>
-        </button>
-      </form>
     </div>
-
-    <!-- Floating Trigger Bubble -->
-    <button id="open-chat-btn" type="button" aria-haspopup="dialog" aria-expanded="false" class="group flex items-center gap-2.5 rounded-full bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 px-4 py-3 sm:px-5 sm:py-3.5 text-xs sm:text-sm font-black text-slate-950 shadow-2xl shadow-cyan-500/35 hover:brightness-110 hover:shadow-cyan-500/50 active:scale-95 transition-all min-h-[48px]">
-      <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
-        <svg class="h-2.5 w-2.5 text-slate-950" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-      </span>
-      <span>PeakLine AI Concierge</span>
-      <span id="chat-unread-badge" class="hidden rounded-full bg-slate-950 text-cyan-300 px-2 py-0.5 text-[10px] font-bold">1</span>
-    </button>
   </div>
 
-  <script src="app.js" defer></script>
+  <!-- Non-blocking Toast Feedback -->
+  <div id="pl-toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-full bg-[#0C0D14] border border-white/15 text-xs font-medium text-white shadow-2xl" role="status" aria-live="polite"></div>
+
+  <!-- Custom Right-Click Context Menu for Sandbox Cards -->
+  <div id="context-menu" class="fixed z-50 hidden w-56 rounded-xl bg-[#0C0D14] border border-white/15 shadow-2xl py-1.5 text-xs text-slate-200">
+    <button id="ctx-inspect" type="button" class="w-full min-h-[44px] text-left px-4 py-2 hover:bg-white/10 transition">Inspect 3D Sandbox</button>
+    <button id="ctx-copy-link" type="button" class="w-full min-h-[44px] text-left px-4 py-2 hover:bg-white/10 transition">Copy Demo Link</button>
+    <a href="#pricing" class="min-h-[44px] flex items-center px-4 py-2 hover:bg-white/10 transition">View Build Pricing</a>
+    <a href="https://wa.me/919541038061" target="_blank" rel="noopener noreferrer" class="min-h-[44px] flex items-center px-4 py-2 text-emerald-400 hover:bg-white/10 transition">WhatsApp +91 95410 38061</a>
+    <a href="mailto:hello@peaklinekmr.com" class="min-h-[44px] flex items-center px-4 py-2 text-sky-400 hover:bg-white/10 transition">Email hello@peaklinekmr.com</a>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

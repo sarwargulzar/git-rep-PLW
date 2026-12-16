@@ -1,38 +1,34 @@
 # PeakLine Web
 
-> PeakLine Web (a PeakLine company) builds high-converting websites, frictionless booking and triage flows, and 24/7 AI chat assistants for service businesses—delivered in 3–5 days with zero monthly server bloat.
+> PeakLine Web (a PeakLine company) builds high-converting websites, interactive 3D showcases, frictionless booking and triage flows, and SEO/AEO/GEO search architecture—delivered in 3–5 days with zero monthly server bloat.
 
 - Website: https://peaklinekmr.com/
-- Email: peaklinekmr@gmail.com
-- Social: @peaklinekmr
+- Email: hello@peaklinekmr.com
+- WhatsApp: https://wa.me/919541038061 (+91 95410 38061)
+- Social: @peaklinekmr (https://www.instagram.com/peaklinekmr/)
+- Location: Srinagar, Jammu & Kashmir, India (serving local & global clients)
 
 ## Core Offer
-- **Custom Websites:** Mobile-first, sub-second static cloud-edge sites (GitHub Pages / Cloudflare) with $0 heavy monthly server bills.
+- **Custom Websites:** Mobile-first, sub-second static cloud-edge sites with $0 heavy monthly server bills.
 - **Interactive Booking & Triage Flows:** Industry-specific instant dispatch, appointment reservation, and rate/tariff estimators that replace clunky contact forms.
-- **24/7 AI Concierge:** Custom AI chat assistants trained on a business's exact services, pricing, insurance/FAQs, and lead routing rules.
+- **SEO, AEO & GEO Architecture:** Technical speed, FAQPage schema for answer engines, and geographic entity clarity for AI search recommendations.
 - **Show-Don't-Tell Process:** We build a free live interactive preview for prospective clients first before any payment.
 
 ## Payment & Delivery Terms
 - **Turnaround:** 3–5 business days for standard tiers (5–8 days for custom AI/3D flagships).
 - **Payment Split:** 50% upfront to lock scope, 50% upon final delivery before custom domain launch.
-- **Domains:** Custom `.com` / `.in` domains configured at registrar cost.
-
-## Target Industries
-- Home Services (Plumbing, HVAC, Electricians, Contractors, Roofing)
-- Dental & Medical Clinics
-- Hospitality & Boutique Stays
-- Pet Grooming, Auto Detailing & Local Service Businesses
+- **Ownership:** 100% source code and asset ownership upon final delivery.
 
 ## Pricing Tiers
 
 ### Global USD
-- **Starter ($250–$400 one-time):** Mobile-first landing page, 1-tap call/SMS/WhatsApp inquiry flow, Google Maps & reviews, static cloud-edge hosting.
-- **Growth & Booking ($600–$900 one-time):** Up to 5 custom sections, interactive booking or estimate triage flow, local SEO optimization, direct lead notifications.
-- **AI & Authority ($1,200+ custom scope):** Everything in Growth plus a custom 24/7 AI Concierge, multi-channel routing, calendar sync, and bespoke micro-interactions.
+- **Tier 1 Starter Launch ($250–$400 setup):** Mobile-first landing page, 1-tap call/SMS/WhatsApp inquiry flow, Google Maps & reviews, static cloud-edge hosting (+$59/mo optional care).
+- **Tier 2 Business Growth ($600–$900 setup):** Multi-section interactive UI, online booking or estimate triage flow, local SEO/AEO/GEO optimization (+$89/mo optional care).
+- **Tier 3 Pro+AI & Tier 4 Flagship ($1,000–$1,500+ setup):** 24/7 AI Concierge, automated lead capture, 3D/spatial experiences, and priority management (+$129/mo or $199/mo optional care).
 
 ### Local INR
-- **1. Starter (₹4,999):** Single-page mobile site, services menu, 10-photo gallery, Google Maps/Reviews, WhatsApp CTA.
-- **2. Business Growth (₹9,999):** Up to 4 structured pages, 1 walkthrough video, 1 smart tool (Estimator OR Live Slot).
-- **3. Conversion Pro (₹16,999):** Both smart tools unlocked, multi-step booking/inquiry flow, custom UI, local SEO schema.
-- **4. Brand Authority (₹27,999):** 3D interactive elements, up to 3 walkthrough videos, bespoke animations, bilingual toggle (English & Urdu/Hindi).
-- **5. Enterprise Flagship (₹55,000 setup + ₹5,500/mo):** Full 24/7 AI Concierge, Owner Admin Dashboard, Automated Booking Engine, WAF/DDoS security, daily cloud backups.
+- **Starter (₹4,999):** Single-page mobile site, services showcase, Google Maps & WhatsApp CTA, local SEO/AEO/GEO basics.
+- **Business Growth (₹9,999):** Up to 4 structured pages, walkthrough media, instant estimator or live slot tool, SEO + AEO FAQ + GEO local schema.
+- **Conversion Pro (₹16,999):** Multi-step booking/inquiry flow, custom UI, full schema/search readiness.
+- **Brand Authority (₹27,999):** 3D interactive elements, bespoke animations, bilingual toggle option.
+- **Enterprise Flagship (₹55,000 setup + ₹5,500/mo optional):** Full 24/7 AI Concierge, owner admin dashboard, automated booking engine, and WAF/DDoS security.

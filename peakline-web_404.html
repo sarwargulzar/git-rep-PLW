@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found | PEAKLINE WEB</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/logo.png" />
+  <link rel="apple-touch-icon" href="/assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/tailwind-config.js"></script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="bg-[#050507] text-slate-100 min-h-screen flex flex-col justify-between px-4 py-8 relative overflow-x-clip">
+  <div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[520px] max-w-full h-[320px] rounded-full bg-[#7C3AED]/20 blur-3xl"></div>
+  <div class="pointer-events-none absolute bottom-0 right-0 w-96 max-w-full h-96 rounded-full bg-[#2563EB]/15 blur-3xl"></div>
+
+  <!-- Top Brand Mark -->
+  <header class="max-w-5xl w-full mx-auto relative z-10 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-3 group min-h-[44px]">
+      <svg class="h-8 w-8 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="PeakLine Web Logo">
+        <defs>
+          <linearGradient id="pl404Back" x1="24" y1="8" x2="42" y2="38" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38BDF8" />
+            <stop offset="100%" stop-color="#2563EB" />
+          </linearGradient>
+          <linearGradient id="pl404Front" x1="8" y1="42" x2="56" y2="6" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#2563EB" />
+            <stop offset="55%" stop-color="#38BDF8" />
+            <stop offset="100%" stop-color="#7C3AED" />
+          </linearGradient>
+        </defs>
+        <path d="M25 22L35 11L43 20" stroke="url(#pl404Back)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M9 41L23 23L33 35L53 11" stroke="url(#pl404Front)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M41 11H54V24" stroke="#38BDF8" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M36 41L46 29L53 38" stroke="#2563EB" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <div class="flex flex-col leading-none">
+        <span class="text-sm font-bold tracking-[0.18em] text-white">PEAKLINE</span>
+        <span class="text-[10px] font-semibold tracking-[0.34em] text-sky-400 mt-0.5">WEB</span>
+      </div>
+    </a>
+    <span class="text-xs px-3 py-1 rounded-full obsidian-card text-slate-300">Error 404</span>
+  </header>
+
+  <!-- Main 404 Card -->
+  <main class="max-w-xl w-full mx-auto relative z-10 my-auto py-10">
+    <div class="obsidian-card rounded-3xl p-8 sm:p-12 text-center space-y-5 shadow-2xl shadow-black/70">
+      <p class="text-6xl sm:text-7xl font-bold tracking-tight bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#7C3AED] bg-clip-text text-transparent">
+        404
+      </p>
+      <h1 class="text-xl sm:text-2xl font-semibold text-white">Page Not Found</h1>
+      <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto leading-relaxed">
+        The requested page or preview link isn't available at this address. Return to the PeakLine Web home page or jump straight to our interactive demos.
+      </p>
+      <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a href="/" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-7 py-3 rounded-full text-sm font-medium text-white gradient-accent hover:opacity-95 active:scale-95 transition">
+          Back to Home
+        </a>
+        <a href="/#sandboxes" class="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center px-7 py-3 rounded-full text-sm font-medium text-slate-200 border border-white/15 hover:bg-white/5 active:scale-95 transition">
+          Explore 3D Sandboxes
+        </a>
+      </div>
+      <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
+        <a href="https://wa.me/919541038061" target="_blank" rel="noopener noreferrer" class="min-h-[44px] inline-flex items-center text-emerald-400 hover:underline">
+          WhatsApp +91 95410 38061
+        </a>
+        <span aria-hidden="true">·</span>
+        <a href="mailto:hello@peaklinekmr.com" class="min-h-[44px] inline-flex items-center text-sky-400 hover:underline">
+          hello@peaklinekmr.com
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="max-w-5xl w-full mx-auto relative z-10 text-center text-xs text-slate-500">
+    © 2026 PeakLine Web · Srinagar, Kashmir
+  </footer>
+</body>
+</html>

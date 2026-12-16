@@ -1,0 +1,179 @@
+html,
+body {
+  background-color: #050507;
+  color: #F4F6FB;
+  font-family: 'Poppins', 'Geist', sans-serif;
+  overflow-x: clip;
+}
+
+body.pl-loading {
+  overflow: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid #38BDF8;
+  outline-offset: 2px;
+}
+
+/* Entrance Curtain Overlay */
+#pl-entrance {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #050507;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.45s;
+}
+
+#pl-entrance.is-hidden {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.pl-entrance-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 58, 237, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at center, black 28%, transparent 74%);
+  -webkit-mask-image: radial-gradient(circle at center, black 28%, transparent 74%);
+  animation: plGridZoom 1.4s ease-out forwards;
+}
+
+.pl-entrance-glow {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.24), rgba(124, 58, 237, 0.14) 55%, transparent 75%);
+  filter: blur(36px);
+  pointer-events: none;
+}
+
+.pl-logo-box {
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  background: rgba(12, 13, 20, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 50px rgba(124, 58, 237, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.88) translateY(12px);
+  animation: plLogoIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+}
+
+.pl-svg-stroke {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  animation: plDrawStroke 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+.pl-word-rise {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(100%);
+  animation: plTextRise 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+}
+
+.pl-sub-fade {
+  opacity: 0;
+  animation: plFadeIn 0.45s ease 0.25s forwards;
+}
+
+.pl-bar-fill {
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: plBarScale 0.85s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards;
+}
+
+@keyframes plLogoIn {
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes plDrawStroke {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes plTextRise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes plFadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes plBarScale {
+  to { transform: scaleX(1); }
+}
+
+@keyframes plGridZoom {
+  0% { opacity: 0; transform: scale(0.97); }
+  50% { opacity: 1; }
+  100% { opacity: 0.7; transform: scale(1.02); }
+}
+
+/* Spatial Scroll Transition Reveal */
+.spatial-reveal {
+  opacity: 0;
+  transform: translateY(34px) scale(0.985);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.spatial-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  will-change: auto;
+}
+
+.obsidian-card {
+  background: rgba(12, 13, 20, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.obsidian-card:hover {
+  border-color: rgba(124, 58, 237, 0.45);
+}
+
+.gradient-accent {
+  background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #60A5FA 0%, #A78BFA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pl-entrance,
+  .spatial-reveal,
+  .pl-logo-box,
+  .pl-svg-stroke,
+  .pl-word-rise,
+  .pl-sub-fade,
+  .pl-bar-fill,
+  .pl-entrance-grid,
+  .animate-marquee,
+  .animate-pulse {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

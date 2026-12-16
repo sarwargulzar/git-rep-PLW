@@ -1,752 +1,771 @@
 'use strict';
 
-// Application & Security Configuration
-const CONFIG = {
-  AGENCY_EMAIL: 'peaklinekmr@gmail.com',
-  AGENCY_HANDLE: '@peaklinekmr',
-  // Direct AJAX email delivery endpoint (no backend server required)
-  BACKEND_WEBHOOK_URL: 'https://formsubmit.co/ajax/peaklinekmr@gmail.com',
-  CHAT_RATE_LIMIT_MS: 1200,
-  SUBMISSION_COOLDOWN_MS: 3000
-};
+const CONTACT_EMAIL = 'hello@peaklinekmr.com';
+const WHATSAPP_URL = 'https://wa.me/919541038061';
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/hello@peaklinekmr.com';
+const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Strict HTML Entity Escaping (Prevents DOM-based XSS attacks)
-function escapeHtml(str) {
-  if (str === null || str === undefined) return '';
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+function showToast(message) {
+  const toast = document.getElementById('pl-toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.remove('hidden');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => {
+    toast.classList.add('hidden');
+  }, 2800);
 }
 
-// Header Injection Sanitizer (Removes CR & LF characters from single-line headers)
-function sanitizeHeader(str) {
-  if (!str) return '';
-  return String(str).replace(/[\r\n\t]/g, ' ').trim();
-}
-
-// 1. Mobile Menu Toggle & Keyboard Accessibility
-const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-const mobileMenu = document.getElementById('mobile-menu');
-const hamburgerIcon = document.getElementById('hamburger-icon');
-const closeIcon = document.getElementById('close-icon');
-
-function toggleMobileMenu(forceClose = false) {
-  if (!mobileMenuBtn || !mobileMenu || !hamburgerIcon || !closeIcon) return;
-  const shouldClose = forceClose ? true : !mobileMenu.classList.contains('hidden');
-  if (shouldClose) {
-    mobileMenu.classList.add('hidden');
-    hamburgerIcon.classList.remove('hidden');
-    closeIcon.classList.add('hidden');
-    mobileMenuBtn.setAttribute('aria-expanded', 'false');
-  } else {
-    mobileMenu.classList.remove('hidden');
-    hamburgerIcon.classList.add('hidden');
-    closeIcon.classList.remove('hidden');
-    mobileMenuBtn.setAttribute('aria-expanded', 'true');
-  }
-}
-
-if (mobileMenuBtn) {
-  mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
-}
-
-document.querySelectorAll('.mobile-nav-link').forEach(link => {
-  link.addEventListener('click', () => toggleMobileMenu(true));
-});
-
-// Pre-declare elements used in Escape handler (defined later in script)
-let confirmModal = null;
-let chatWindow = null;
-let openChatBtn = null;
-
-// Close menu, modal, or chat on Escape key press
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    toggleMobileMenu(true);
-    if (confirmModal && !confirmModal.classList.contains('hidden')) {
-      confirmModal.classList.add('hidden');
-    }
-    if (chatWindow && !chatWindow.classList.contains('hidden')) {
-      chatWindow.classList.add('hidden');
-      if (openChatBtn) openChatBtn.setAttribute('aria-expanded', 'false');
-    }
-  }
-});
-
-// 2. Interactive Industry Demo Switcher
-const demoTabs = document.querySelectorAll('.demo-tab');
-const demoPanels = document.querySelectorAll('.demo-panel');
-const demoUrlBar = document.getElementById('demo-url-bar');
-const demoUrls = {
-  plumbing: 'https://preview.peaklineweb.com/apex-rapid-plumbing',
-  dental: 'https://preview.peaklineweb.com/lumiere-dental-studio',
-  hospitality: 'https://preview.peaklineweb.com/zabarwan-ridge-retreat'
-};
-
-demoTabs.forEach(tab => {
-  tab.addEventListener('click', () => {
-    const target = tab.getAttribute('data-demo');
-
-    // Reset all tabs to inactive state
-    demoTabs.forEach(t => {
-      t.classList.remove('border-2', 'border-cyan-500', 'bg-cyan-500/10', 'border-emerald-500/50', 'bg-emerald-500/5', 'border-cyan-500/50', 'bg-cyan-500/5', 'text-cyan-300', 'text-emerald-300', 'font-extrabold', 'shadow-[0_0_0_1px_rgba(6,182,212,0.3)]');
-      t.classList.add('border', 'border-slate-700', 'bg-[#0D1322]', 'text-slate-300', 'font-semibold');
-    });
-
-    // Activate clicked tab based on its demo type
-    if (target === 'plumbing') {
-      tab.classList.remove('border', 'border-slate-700', 'bg-[#0D1322]', 'text-slate-300', 'font-semibold');
-      tab.classList.add('border-2', 'border-cyan-500', 'bg-cyan-500/10', 'text-cyan-300', 'font-extrabold', 'shadow-[0_0_0_1px_rgba(6,182,212,0.3)]');
-    } else if (target === 'dental') {
-      tab.classList.remove('border', 'border-slate-700', 'bg-[#0D1322]', 'text-slate-300', 'font-semibold');
-      tab.classList.add('border', 'border-emerald-500/50', 'bg-emerald-500/5', 'text-emerald-300', 'font-extrabold');
-    } else if (target === 'hospitality') {
-      tab.classList.remove('border', 'border-slate-700', 'bg-[#0D1322]', 'text-slate-300', 'font-semibold');
-      tab.classList.add('border', 'border-cyan-500/50', 'bg-cyan-500/5', 'text-cyan-300', 'font-extrabold');
-    }
-
-    demoPanels.forEach(panel => panel.classList.add('hidden'));
-    const activePanel = document.getElementById(`panel-${target}`);
-    if (activePanel) activePanel.classList.remove('hidden');
-
-    if (demoUrlBar) {
-      demoUrlBar.textContent = demoUrls[target] || 'https://preview.peaklineweb.com';
-    }
-  });
-});
-
-const demoReloadBtn = document.getElementById('demo-reload-btn');
-if (demoReloadBtn) {
-  demoReloadBtn.addEventListener('click', () => {
-    const activeTab = document.querySelector('.demo-tab.font-bold') || document.querySelector('.demo-tab.font-extrabold');
-    if (activeTab) activeTab.click();
-  });
-}
-
-// DEMO 1: Plumbing & Home Services Triage (XSS Sanitized)
-let selectedPlumbingIssue = 'Burst Pipe / Active Leak';
-document.querySelectorAll('.plumb-issue-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    selectedPlumbingIssue = btn.getAttribute('data-val');
-    document.querySelectorAll('.plumb-issue-btn').forEach(b => {
-      b.classList.remove('border-cyan-500', 'bg-cyan-500/15', 'text-cyan-300', 'font-bold');
-      b.classList.add('border-slate-800', 'bg-slate-900', 'text-slate-300', 'font-medium');
-    });
-    btn.classList.remove('border-slate-800', 'bg-slate-900', 'text-slate-300', 'font-medium');
-    btn.classList.add('border-cyan-500', 'bg-cyan-500/15', 'text-cyan-300', 'font-bold');
-  });
-});
-
-const plumbingSubmitBtn = document.getElementById('plumbing-submit-btn');
-if (plumbingSubmitBtn) {
-  plumbingSubmitBtn.addEventListener('click', () => {
-    const rawZip = document.getElementById('plumbing-zip').value.trim() || '78704';
-    const rawUrgency = document.getElementById('plumbing-urgency').value;
-    const rawPhone = document.getElementById('plumbing-phone').value.trim() || '(512) 843-9102';
-
-    const safeZip = escapeHtml(rawZip);
-    const safeUrgency = escapeHtml(rawUrgency);
-    const safePhone = escapeHtml(rawPhone);
-    const safeIssue = escapeHtml(selectedPlumbingIssue);
-
-    document.getElementById('plumbing-summary').innerHTML = `
-      <div class="flex justify-between"><strong>Issue Selected:</strong> <span class="text-cyan-300">${safeIssue}</span></div>
-      <div class="flex justify-between"><strong>Service Zip:</strong> <span>${safeZip}</span></div>
-      <div class="flex justify-between"><strong>Priority Window:</strong> <span class="text-amber-400">${safeUrgency}</span></div>
-      <div class="flex justify-between"><strong>Dispatch Callback:</strong> <span>${safePhone}</span></div>
-      <div class="flex justify-between text-emerald-400 font-semibold pt-1 border-t border-slate-800"><strong>Diagnostic Fee:</strong> <span>$0 (Waived with repair)</span></div>
-    `;
-    document.getElementById('plumbing-form-view').classList.add('hidden');
-    document.getElementById('plumbing-confirm-view').classList.remove('hidden');
-  });
-}
-
-const plumbingResetBtn = document.getElementById('plumbing-reset-btn');
-if (plumbingResetBtn) {
-  plumbingResetBtn.addEventListener('click', () => {
-    document.getElementById('plumbing-confirm-view').classList.add('hidden');
-    document.getElementById('plumbing-form-view').classList.remove('hidden');
-  });
-}
-
-// DEMO 2: Dental Slot & Patient FAQ (XSS Sanitized)
-let selectedDentalSlot = 'Tomorrow • 9:30 AM';
-document.querySelectorAll('.dental-slot-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    selectedDentalSlot = btn.getAttribute('data-slot');
-    document.querySelectorAll('.dental-slot-btn').forEach(b => {
-      b.classList.remove('border-cyan-500', 'bg-cyan-500/15', 'text-cyan-300', 'font-bold');
-      b.classList.add('border-slate-800', 'bg-slate-900', 'text-slate-300', 'font-medium');
-    });
-    btn.classList.remove('border-slate-800', 'bg-slate-900', 'text-slate-300', 'font-medium');
-    btn.classList.add('border-cyan-500', 'bg-cyan-500/15', 'text-cyan-300', 'font-bold');
-  });
-});
-
-document.querySelectorAll('.dental-faq-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const ans = document.getElementById('dental-faq-answer');
-    ans.innerHTML = '<strong>PeakLine AI Helper:</strong> ' + escapeHtml(btn.getAttribute('data-faq'));
-    ans.classList.remove('hidden');
-  });
-});
-
-const dentalSubmitBtn = document.getElementById('dental-submit-btn');
-if (dentalSubmitBtn) {
-  dentalSubmitBtn.addEventListener('click', () => {
-    const safeService = escapeHtml(document.getElementById('dental-service').value);
-    const safePatient = escapeHtml(document.getElementById('dental-name').value.trim() || 'Sarah Jenkins');
-    const safeInsurance = escapeHtml(document.getElementById('dental-insurance').value);
-    const safeSlot = escapeHtml(selectedDentalSlot);
-
-    document.getElementById('dental-summary').innerHTML = `
-      <div class="flex justify-between"><strong>Patient Name:</strong> <span class="text-white">${safePatient}</span></div>
-      <div class="flex justify-between"><strong>Treatment:</strong> <span class="text-cyan-300">${safeService}</span></div>
-      <div class="flex justify-between"><strong>Reserved Time:</strong> <span class="text-emerald-400 font-bold">${safeSlot}</span></div>
-      <div class="flex justify-between"><strong>Insurance/Payment:</strong> <span>${safeInsurance}</span></div>
-    `;
-    document.getElementById('dental-form-view').classList.add('hidden');
-    document.getElementById('dental-confirm-view').classList.remove('hidden');
-  });
-}
-
-const dentalResetBtn = document.getElementById('dental-reset-btn');
-if (dentalResetBtn) {
-  dentalResetBtn.addEventListener('click', () => {
-    document.getElementById('dental-confirm-view').classList.add('hidden');
-    document.getElementById('dental-form-view').classList.remove('hidden');
-  });
-}
-
-// DEMO 3: Hospitality & Stay Estimator
-const hospRoom = document.getElementById('hosp-room');
-const hospNights = document.getElementById('hosp-nights');
-const hospTotal = document.getElementById('hosp-total');
-const hospSaved = document.getElementById('hosp-saved');
-
-function updateHospTotal() {
-  if (!hospRoom || !hospNights || !hospTotal || !hospSaved) return;
-  const rate = parseInt(hospRoom.value, 10) || 210;
-  const nights = Math.min(30, Math.max(1, parseInt(hospNights.value, 10) || 1));
-  const total = rate * nights;
-  const saved = Math.round(total * 0.18);
-  hospTotal.textContent = `$${total} Total`;
-  hospSaved.textContent = `~$${saved} saved vs OTA`;
-}
-if (hospRoom && hospNights) {
-  hospRoom.addEventListener('change', updateHospTotal);
-  hospNights.addEventListener('input', updateHospTotal);
-}
-
-const hospSubmitBtn = document.getElementById('hosp-submit-btn');
-if (hospSubmitBtn) {
-  hospSubmitBtn.addEventListener('click', () => {
-    const roomName = escapeHtml(hospRoom.options[hospRoom.selectedIndex].getAttribute('data-name'));
-    const nights = Math.min(30, Math.max(1, parseInt(hospNights.value, 10) || 1));
-    const guests = escapeHtml(document.getElementById('hosp-guests').value);
-
-    document.getElementById('hosp-summary').innerHTML = `
-      <div class="flex justify-between"><strong>Suite Selected:</strong> <span class="text-cyan-300">${roomName}</span></div>
-      <div class="flex justify-between"><strong>Duration & Guests:</strong> <span>${nights} Night(s) • ${guests}</span></div>
-      <div class="flex justify-between"><strong>Direct Locked Tariff:</strong> <span class="text-emerald-400 font-bold">${escapeHtml(hospTotal.textContent)}</span></div>
-      <div class="flex justify-between text-xs text-slate-400 pt-1 border-t border-slate-800"><span>Zero Booking Portal Fees:</span> <span class="text-emerald-400">0% Commission</span></div>
-    `;
-    document.getElementById('hosp-form-view').classList.add('hidden');
-    document.getElementById('hosp-confirm-view').classList.remove('hidden');
-  });
-}
-
-const hospResetBtn = document.getElementById('hosp-reset-btn');
-if (hospResetBtn) {
-  hospResetBtn.addEventListener('click', () => {
-    document.getElementById('hosp-confirm-view').classList.add('hidden');
-    document.getElementById('hosp-form-view').classList.remove('hidden');
-  });
-}
-
-// 3. Currency Switcher (USD vs INR)
-const btnUsd = document.getElementById('btn-usd');
-const btnInr = document.getElementById('btn-inr');
-const gridUsd = document.getElementById('grid-usd');
-const gridInr = document.getElementById('grid-inr');
-
-function showUsd() {
-  if (!btnUsd || !btnInr || !gridUsd || !gridInr) return;
-  btnUsd.className = 'rounded-xl bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 px-5 py-2.5 text-xs sm:text-sm font-extrabold text-slate-950 transition-all shadow-sm min-h-[40px]';
-  btnInr.className = 'rounded-xl px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition-all min-h-[40px]';
-  gridUsd.classList.remove('hidden');
-  gridUsd.style.display = 'grid';
-  gridInr.classList.add('hidden');
-  gridInr.style.display = 'none';
-}
-
-function showInr() {
-  if (!btnUsd || !btnInr || !gridUsd || !gridInr) return;
-  btnInr.className = 'rounded-xl bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 px-5 py-2.5 text-xs sm:text-sm font-extrabold text-slate-950 transition-all shadow-sm min-h-[40px]';
-  btnUsd.className = 'rounded-xl px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition-all min-h-[40px]';
-  gridInr.classList.remove('hidden');
-  gridInr.style.display = 'grid';
-  gridUsd.classList.add('hidden');
-  gridUsd.style.display = 'none';
-}
-
-if (btnUsd && btnInr) {
-  btnUsd.addEventListener('click', () => {
-    console.log('[PeakLine] Currency: USD');
-    showUsd();
-  });
-  btnInr.addEventListener('click', () => {
-    console.log('[PeakLine] Currency: INR');
-    showInr();
-  });
-  showUsd();
-}
-
-// 4. Pre-fill Tier into Lead Form
-let chosenPlan = '';
-const selectedPlanBanner = document.getElementById('selected-plan-banner');
-const selectedPlanLabel = document.getElementById('selected-plan-label');
-
-document.querySelectorAll('.select-plan-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    chosenPlan = sanitizeHeader(btn.getAttribute('data-plan'));
-    if (selectedPlanLabel && selectedPlanBanner) {
-      selectedPlanLabel.textContent = chosenPlan;
-      selectedPlanBanner.classList.remove('hidden');
-    }
-  });
-});
-
-const clearPlanBtn = document.getElementById('clear-plan-btn');
-if (clearPlanBtn) {
-  clearPlanBtn.addEventListener('click', () => {
-    chosenPlan = '';
-    if (selectedPlanBanner) selectedPlanBanner.classList.add('hidden');
-  });
-}
-
-const noWebsiteToggle = document.getElementById('no-website-toggle');
-if (noWebsiteToggle) {
-  noWebsiteToggle.addEventListener('click', () => {
-    const siteInput = document.getElementById('biz-website');
-    if (siteInput) {
-      siteInput.value = 'No Website Yet (Starting Fresh)';
-      siteInput.focus();
-    }
-  });
-}
-
-// 5. Secure Lead Form Submission (Multi-Step Confirmation + Retry-Safe Gmail Delivery)
-const previewForm = document.getElementById('preview-request-form');
-const previewConfirmation = document.getElementById('preview-confirmation');
-confirmModal = document.getElementById('preview-confirm-modal');
-const modalReviewSummary = document.getElementById('modal-review-summary');
-const modalFinalCheck = document.getElementById('modal-final-confirm-check');
-const modalConfirmSendBtn = document.getElementById('modal-confirm-send-btn');
-const modalCancelBtn = document.getElementById('modal-cancel-btn');
-const modalSendText = document.getElementById('modal-send-text');
-const modalSendSpinner = document.getElementById('modal-send-spinner');
-let generatedBriefText = '';
-let pendingLeadData = null;
-let lastSubmitTime = 0;
-
-if (previewForm) {
-  previewForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-
-    const honeypot = document.getElementById('form-honeypot').value;
-    if (honeypot && honeypot.trim().length > 0) {
-      return;
-    }
-
-    const consentCheckbox = document.getElementById('biz-consent');
-    const termsCheckbox = document.getElementById('biz-terms');
-    if (!consentCheckbox || !consentCheckbox.checked) {
-      alert('Please check the Email & Contact Consent box to continue.');
-      if (consentCheckbox) consentCheckbox.focus();
-      return;
-    }
-    if (!termsCheckbox || !termsCheckbox.checked) {
-      alert('Please check the Terms & Conditions agreement box to continue.');
-      if (termsCheckbox) termsCheckbox.focus();
-      return;
-    }
-
-    const bizName = sanitizeHeader(document.getElementById('biz-name').value);
-    const bizIndustry = sanitizeHeader(document.getElementById('biz-industry').value);
-    const bizWebsite = sanitizeHeader(document.getElementById('biz-website').value) || 'No Website Yet';
-    const bizContact = sanitizeHeader(document.getElementById('biz-contact').value);
-    const bizNotes = sanitizeHeader(document.getElementById('biz-notes').value) || 'Standard conversion upgrade';
-
-    if (!bizName || !bizContact) {
-      alert('Please provide your business name and contact information.');
-      return;
-    }
-
-    pendingLeadData = {
-      bizName,
-      bizIndustry,
-      bizWebsite,
-      bizContact,
-      bizNotes,
-      targetTier: chosenPlan || 'Free Preview Mockup'
-    };
-
-    modalReviewSummary.innerHTML = `
-      <div class="flex justify-between gap-4"><strong class="text-slate-400">Business:</strong> <span class="text-white font-semibold text-right">${escapeHtml(bizName)}</span></div>
-      <div class="flex justify-between gap-4"><strong class="text-slate-400">Industry:</strong> <span class="text-cyan-300 text-right">${escapeHtml(bizIndustry)}</span></div>
-      <div class="flex justify-between gap-4"><strong class="text-slate-400">Website:</strong> <span class="text-slate-200 text-right">${escapeHtml(bizWebsite)}</span></div>
-      <div class="flex justify-between gap-4"><strong class="text-slate-400">Contact:</strong> <span class="text-emerald-300 font-semibold text-right">${escapeHtml(bizContact)}</span></div>
-      <div class="flex justify-between gap-4"><strong class="text-slate-400">Target Tier:</strong> <span class="text-white text-right">${escapeHtml(pendingLeadData.targetTier)}</span></div>
-    `;
-
-    modalFinalCheck.checked = false;
-    confirmModal.classList.remove('hidden');
-    modalFinalCheck.focus();
-  });
-}
-
-if (modalCancelBtn) {
-  modalCancelBtn.addEventListener('click', () => {
-    confirmModal.classList.add('hidden');
-  });
-}
-
-async function dispatchToGmail(payload) {
-  if (!CONFIG.BACKEND_WEBHOOK_URL) return false;
-  for (let attempt = 0; attempt < 2; attempt++) {
-    try {
-      const res = await fetch(CONFIG.BACKEND_WEBHOOK_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(payload)
-      });
-      if (res.ok) return true;
-    } catch {
-      // Retry once on transient network blip
-    }
-  }
-  return false;
-}
-
-if (modalConfirmSendBtn) {
-  modalConfirmSendBtn.addEventListener('click', async () => {
-    if (!pendingLeadData) return;
-
-    if (!modalFinalCheck.checked) {
-      alert('Please check the final confirmation box to verify your request is intentional.');
-      modalFinalCheck.focus();
-      return;
-    }
-
-    const now = Date.now();
-    if (now - lastSubmitTime < CONFIG.SUBMISSION_COOLDOWN_MS) {
-      return;
-    }
-    lastSubmitTime = now;
-
-    modalConfirmSendBtn.disabled = true;
-    modalSendText.classList.add('hidden');
-    modalSendSpinner.classList.remove('hidden');
-
-    const refId = 'PL-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-    const { bizName, bizIndustry, bizWebsite, bizContact, bizNotes, targetTier } = pendingLeadData;
-
-    const payload = {
-      _subject: `[${refId}] Confirmed Free Custom Preview Request — ${bizName}`,
-      _template: 'table',
-      _captcha: 'false',
-      'Reference ID': refId,
-      'Business Name': bizName,
-      'Industry': bizIndustry,
-      'Current Website': bizWebsite,
-      'Contact Info': bizContact,
-      'Target Package': targetTier,
-      'Goals / Notes': bizNotes,
-      'Email Consent': 'Yes (Explicitly Confirmed)',
-      'Terms & Conditions': 'Agreed (Explicitly Confirmed)',
-      'Intentional Double-Confirmed': 'Yes (2-Step Modal Verified)',
-      'Submitted At': new Date().toISOString()
-    };
-
-    const deliverySuccess = await dispatchToGmail(payload);
-
-    const confirmTitle = document.getElementById('preview-confirm-title');
-    const confirmSubtitle = document.getElementById('preview-confirm-subtitle');
-    if (deliverySuccess) {
-      confirmTitle.textContent = `Request #${refId} Confirmed & Sent!`;
-      confirmSubtitle.innerHTML = `We have received your confirmed brief directly at <strong class="text-cyan-400">${CONFIG.AGENCY_EMAIL}</strong>. Our team will build your custom preview within 24–48 hours and reach out to you.`;
-    } else {
-      confirmTitle.textContent = `Request #${refId} Ready — Click Email Below!`;
-      confirmSubtitle.innerHTML = `Direct auto-send could not reach the network (you may be offline). Click <strong>Send via Email</strong> below to dispatch your brief directly to <strong class="text-cyan-400">${CONFIG.AGENCY_EMAIL}</strong>:`;
-    }
-
-    generatedBriefText = [
-      `=== PEAKLINE WEB - CONFIRMED PREVIEW REQUEST (${refId}) ===`,
-      `Business Name: ${bizName}`,
-      `Industry: ${bizIndustry}`,
-      `Current Website: ${bizWebsite}`,
-      `Contact Info: ${bizContact}`,
-      `Target Package: ${targetTier}`,
-      `Goals / Notes: ${bizNotes}`,
-      `Consent & Terms: Confirmed (Email Consent + Terms & Conditions)`,
-      `Dispatched: ${new Date().toLocaleDateString()}`
-    ].join('\n');
-
-    document.getElementById('preview-brief-box').innerHTML = generatedBriefText
-      .split('\n')
-      .map(line => `<div>${escapeHtml(line)}</div>`)
-      .join('');
-
-    const emailSubject = encodeURIComponent(`[${refId}] Free Custom Preview Request — ${bizName}`);
-    const emailBody = encodeURIComponent(
-      `Hi PeakLine Web Team,\n\nI have confirmed my request for a free custom visual preview:\n\n${generatedBriefText}\n\nBest regards,\n${bizName}`
-    );
-    document.getElementById('mailto-launch-btn').href = `mailto:${CONFIG.AGENCY_EMAIL}?subject=${emailSubject}&body=${emailBody}`;
-
-    modalConfirmSendBtn.disabled = false;
-    modalSendText.classList.remove('hidden');
-    modalSendSpinner.classList.add('hidden');
-
-    confirmModal.classList.add('hidden');
-    previewForm.classList.add('hidden');
-    previewConfirmation.classList.remove('hidden');
-  });
-}
-
-const resetPreviewFormBtn = document.getElementById('reset-preview-form-btn');
-if (resetPreviewFormBtn) {
-  resetPreviewFormBtn.addEventListener('click', () => {
-    previewConfirmation.classList.add('hidden');
-    previewForm.classList.remove('hidden');
-  });
-}
-
-const copyBriefBtn = document.getElementById('copy-brief-btn');
-if (copyBriefBtn) {
-  copyBriefBtn.addEventListener('click', () => {
-    const copyPayload = generatedBriefText + `\n\nSend to: ${CONFIG.AGENCY_EMAIL} | ${CONFIG.AGENCY_HANDLE}`;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(copyPayload).then(() => {
-        showCopySuccess();
-      }).catch(() => fallbackCopy(copyPayload));
-    } else {
-      fallbackCopy(copyPayload);
-    }
-  });
-}
-
-function showCopySuccess() {
-  const status = document.getElementById('copy-status');
-  const icon = document.getElementById('copy-icon');
-  if (icon) icon.textContent = '✓';
-  if (status) {
-    status.classList.remove('hidden');
-    setTimeout(() => {
-      status.classList.add('hidden');
-      if (icon) icon.textContent = '📋';
-    }, 3500);
-  }
-}
-
-function fallbackCopy(text) {
-  const temp = document.createElement('textarea');
-  temp.value = text;
-  document.body.appendChild(temp);
-  temp.select();
-  document.execCommand('copy');
-  document.body.removeChild(temp);
-  showCopySuccess();
-}
-
-// 6. Smarter 24/7 AI Concierge Widget (With Rate-Limiting & XSS Defense)
-chatWindow = document.getElementById('ai-chat-window');
-openChatBtn = document.getElementById('open-chat-btn');
-const closeChatBtn = document.getElementById('close-chat-btn');
-const chatMessages = document.getElementById('ai-chat-messages');
-const chatForm = document.getElementById('ai-chat-form');
-const chatInput = document.getElementById('ai-chat-input');
-const chatBadge = document.getElementById('chat-unread-badge');
-let lastChatTime = 0;
-
-if (openChatBtn && chatWindow) {
-  openChatBtn.addEventListener('click', () => {
-    const isClosed = chatWindow.classList.toggle('hidden');
-    if (chatBadge) chatBadge.classList.add('hidden');
-    openChatBtn.setAttribute('aria-expanded', isClosed ? 'false' : 'true');
-    if (!isClosed && chatInput) {
-      chatInput.focus();
-    }
-  });
-}
-
-if (closeChatBtn && chatWindow && openChatBtn) {
-  closeChatBtn.addEventListener('click', () => {
-    chatWindow.classList.add('hidden');
-    openChatBtn.setAttribute('aria-expanded', 'false');
-  });
-}
-
-function appendChatMessage(htmlOrText, isUser = false) {
-  if (!chatMessages) return;
-  const bubble = document.createElement('div');
-  if (isUser) {
-    bubble.className = 'ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 px-3.5 py-2.5 text-slate-950 font-bold shadow-md break-words';
-    bubble.textContent = htmlOrText;
-  } else {
-    bubble.className = 'mr-auto max-w-[90%] rounded-2xl rounded-tl-sm border border-slate-800 bg-[#0D1322] p-3.5 text-slate-200 leading-relaxed shadow-sm break-words';
-    bubble.innerHTML = htmlOrText;
-  }
-  chatMessages.appendChild(bubble);
-  chatMessages.scrollTop = chatMessages.scrollHeight;
-}
-
-function showTypingIndicator() {
-  if (!chatMessages) return;
-  const typingElem = document.createElement('div');
-  typingElem.id = 'ai-typing-indicator';
-  typingElem.className = 'mr-auto flex items-center gap-1.5 rounded-2xl rounded-tl-sm border border-slate-800 bg-[#0D1322] px-4 py-3 text-cyan-400';
-  typingElem.innerHTML = `
-    <span class="typing-dot h-2 w-2 rounded-full bg-cyan-400"></span>
-    <span class="typing-dot h-2 w-2 rounded-full bg-teal-400"></span>
-    <span class="typing-dot h-2 w-2 rounded-full bg-emerald-400"></span>
-  `;
-  chatMessages.appendChild(typingElem);
-  chatMessages.scrollTop = chatMessages.scrollHeight;
-}
-
-function removeTypingIndicator() {
-  const elem = document.getElementById('ai-typing-indicator');
-  if (elem) elem.remove();
-}
-
-function queryKnowledgeBase(query) {
-  const q = String(query).toLowerCase();
-
-  if (q.includes('price') || q.includes('cost') || q.includes('package') || q.includes('pricing') || q.includes('tier') || q.includes('how much') || q.includes('rate')) {
-    return `We believe in transparent pricing with <strong>zero heavy monthly server fees</strong>:
-    <br><br>
-    <strong>Global USD:</strong><br>
-    • <em>Starter:</em> $250–$400 (High-converting mobile storefront)<br>
-    • <em>Growth &amp; Booking:</em> $600–$900 (Multi-section + triage engine)<br>
-    • <em>AI &amp; Authority:</em> $1,200+ (Custom UI + 24/7 AI Concierge)<br><br>
-    <strong>Local INR:</strong><br>
-    • <em>Starter:</em> ₹4,999 | <em>Growth:</em> ₹9,999<br>
-    • <em>Conversion Pro:</em> ₹16,999 | <em>Brand Authority:</em> ₹27,999<br>
-    • <em>Enterprise:</em> ₹55,000 + ₹5,500/mo<br><br>
-    <a href="#claim-demo" class="text-cyan-400 underline font-semibold">👉 Claim your free custom preview first!</a>`;
-  }
-
-  if (q.includes('50/50') || q.includes('split') || q.includes('payment') || q.includes('terms') || q.includes('pay') || q.includes('milestone')) {
-    return `Our payment model is 100% low-risk:
-    <br><br>
-    1. <strong>Free Custom Preview:</strong> We build an interactive preview mockup first.<br>
-    2. <strong>50% Upfront:</strong> To lock scope &amp; initiate rapid build.<br>
-    3. <strong>50% Upon Final Delivery:</strong> Paid only when you review and approve the site before live domain launch.`;
-  }
-
-  if (q.includes('fast') || q.includes('turnaround') || q.includes('time') || q.includes('days') || q.includes('delivery') || q.includes('how long')) {
-    return `Standard builds are delivered in <strong>3 to 5 business days</strong> once your business details and photos are confirmed. Flagship AI/3D builds take 5 to 8 days.`;
-  }
-
-  if (q.includes('server') || q.includes('hosting') || q.includes('cloud') || q.includes('bloat') || q.includes('monthly') || q.includes('wordpress')) {
-    return `We build high-performance static cloud-edge web systems (hosted on Cloudflare / GitHub Pages). 
-    <br><br>
-    Unlike WordPress or bloated CMS plugins, there is <strong>$0 server maintenance cost</strong>, zero plugin security vulnerabilities, and lightning-fast sub-second loading worldwide.`;
-  }
-
-  if (q.includes('demo') || q.includes('free') || q.includes('preview') || q.includes('start') || q.includes('claim')) {
-    return `We operate on a strict <strong>Show-Don’t-Tell</strong> principle! We’ll build an interactive visual preview for your business first before you pay a penny.
-    <br><br>
-    <a href="#claim-demo" class="inline-block rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-400 px-3 py-1.5 text-xs font-bold text-slate-950 mt-1 flex items-center gap-1">Jump to Free Preview Form
-      <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-      </svg>
-    </a>`;
-  }
-
-  if (q.includes('ai') || q.includes('chat') || q.includes('concierge') || q.includes('bot') || q.includes('assistant')) {
-    return `Just like me! We train custom <strong>24/7 AI Assistants</strong> on your business services, pricing guidelines, FAQs, and booking intake rules so you never lose leads after business hours.`;
-  }
-
-  if (q.includes('contact') || q.includes('email') || q.includes('phone') || q.includes('reach') || q.includes('instagram') || q.includes('handle')) {
-    return `You can reach us directly at:
-    <br><br>
-    <svg class="inline h-4 w-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg> <strong>Email:</strong> ${CONFIG.AGENCY_EMAIL}<br>
-    <svg class="inline h-4 w-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg> <strong>Social Handle:</strong> ${CONFIG.AGENCY_HANDLE}<br>
-    <svg class="inline h-4 w-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg> <strong>Company:</strong> PeakLine Web`;
-  }
-
-  return `Thanks for reaching out! At <strong>PeakLine Web</strong>, we engineer high-converting websites, booking flows, and 24/7 AI chat in <strong>3–5 days</strong> on a <strong>50/50 milestone split</strong>.
-  <br><br>
-  Feel free to email <strong>${CONFIG.AGENCY_EMAIL}</strong> (or DM <strong>${CONFIG.AGENCY_HANDLE}</strong>), or click <a href="#claim-demo" class="text-cyan-400 underline font-semibold">Claim Free Preview</a>!`;
-}
-
-function processUserMessage(rawText) {
-  const text = sanitizeHeader(rawText);
-  if (!text) return;
-
-  const now = Date.now();
-  if (now - lastChatTime < CONFIG.CHAT_RATE_LIMIT_MS) {
+// 0. PeakLine Web Architectural Entrance Curtain
+(function initPeakLineEntrance() {
+  const entrance = document.getElementById('pl-entrance');
+  if (!entrance) return;
+
+  let dismissed = false;
+  const dismiss = () => {
+    if (dismissed) return;
+    dismissed = true;
+    entrance.classList.add('is-hidden');
+    document.body.classList.remove('pl-loading');
+    setTimeout(() => entrance.remove(), prefersReducedMotion ? 0 : 750);
+  };
+
+  if (prefersReducedMotion) {
+    dismiss();
     return;
   }
-  lastChatTime = now;
 
-  appendChatMessage(text, true);
-  showTypingIndicator();
-
-  setTimeout(() => {
-    removeTypingIndicator();
-    const reply = queryKnowledgeBase(text);
-    appendChatMessage(reply, false);
-  }, 450);
-}
-
-if (chatForm && chatInput) {
-  chatForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const val = chatInput.value;
-    chatInput.value = '';
-    processUserMessage(val);
-  });
-}
-
-document.querySelectorAll('.ai-chip').forEach(chip => {
-  chip.addEventListener('click', () => {
-    const q = chip.getAttribute('data-q');
-    processUserMessage(q);
-  });
-});
-
-setTimeout(() => {
-  if (chatWindow && chatBadge && chatWindow.classList.contains('hidden')) {
-    chatBadge.classList.remove('hidden');
+  if (document.readyState === 'complete') {
+    setTimeout(dismiss, 350);
+  } else {
+    window.addEventListener('load', () => setTimeout(dismiss, 350), { once: true });
   }
-}, 4000);
 
-// Page-to-page 3D transitions (matches legal pages)
-(function () {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const mainShell = document.getElementById('page-3d-main');
-  window.addEventListener('pageshow', () => {
-    if (mainShell) mainShell.classList.remove('page-3d-leaving');
+  setTimeout(dismiss, 1200);
+})();
+
+// 0b. Spatial Scroll Transitions & Parallax Depth
+(function initSpatialScroll() {
+  const progressLine = document.getElementById('scroll-progress-line');
+  const heroCard = document.getElementById('hero-spatial-card');
+  const orbViolet = document.getElementById('hero-orb-violet');
+  const orbBlue = document.getElementById('hero-orb-blue');
+
+  const revealEls = document.querySelectorAll('.spatial-reveal');
+  if (revealEls.length > 0 && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    if (progressLine && maxScroll > 0) {
+      progressLine.style.width = `${Math.min(100, (scrollTop / maxScroll) * 100)}%`;
+    }
+
+    if (prefersReducedMotion || !heroCard) return;
+
+    if (scrollTop < 700) {
+      const factor = scrollTop / 700;
+      heroCard.style.transform = `translateY(${factor * 18}px) scale(${1 - factor * 0.025})`;
+      if (orbViolet) orbViolet.style.transform = `translate(${-factor * 30}px, ${factor * 40}px)`;
+      if (orbBlue) orbBlue.style.transform = `translate(${factor * 30}px, ${-factor * 35}px)`;
+    } else {
+      heroCard.style.transform = '';
+      if (orbViolet) orbViolet.style.transform = '';
+      if (orbBlue) orbBlue.style.transform = '';
+    }
+  }, { passive: true });
+})();
+
+// 0c. Mobile Navigation Drawer (<768px)
+(function initMobileNav() {
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const openIcon = document.getElementById('mobile-menu-open-icon');
+  const closeIcon = document.getElementById('mobile-menu-close-icon');
+  if (!menuBtn || !drawer) return;
+
+  function setDrawerOpen(isOpen) {
+    drawer.classList.toggle('hidden', !isOpen);
+    menuBtn.setAttribute('aria-expanded', String(isOpen));
+    if (openIcon) openIcon.classList.toggle('hidden', isOpen);
+    if (closeIcon) closeIcon.classList.toggle('hidden', !isOpen);
+  }
+
+  menuBtn.addEventListener('click', () => {
+    const currentlyOpen = !drawer.classList.contains('hidden');
+    setDrawerOpen(!currentlyOpen);
   });
-  if (!prefersReducedMotion && mainShell) {
-    document.querySelectorAll('a[href^="/"]').forEach((link) => {
-      link.addEventListener('click', (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        const href = link.getAttribute('href');
-        if (!href || href === window.location.pathname) return;
-        e.preventDefault();
-        mainShell.classList.add('page-3d-leaving');
-        setTimeout(() => { window.location.href = href; }, 210);
+
+  drawer.querySelectorAll('.mobile-nav-link').forEach(link => {
+    link.addEventListener('click', () => setDrawerOpen(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !drawer.classList.contains('hidden')) {
+      setDrawerOpen(false);
+    }
+  });
+})();
+
+// 0d. Live Brand & Spatial Identity Simulator
+(function initBrandSimulator() {
+  const brandInput = document.getElementById('sim-brand-input');
+  const industrySelect = document.getElementById('sim-industry-select');
+  const cityInput = document.getElementById('sim-city-input');
+  const domainText = document.getElementById('sim-domain-text');
+  const monogram = document.getElementById('sim-monogram');
+  const navName = document.getElementById('sim-nav-name');
+  const navCta = document.getElementById('sim-nav-cta');
+  const sectorBadge = document.getElementById('sim-sector-badge');
+  const cityBadge = document.getElementById('sim-city-badge');
+  const heroBrand = document.getElementById('sim-hero-brand');
+  const heroDesc = document.getElementById('sim-hero-desc');
+  const claimBtn = document.getElementById('sim-claim-btn');
+  const viewportBody = document.getElementById('sim-viewport-body');
+  const themeBtns = document.querySelectorAll('.sim-theme-btn');
+
+  if (!brandInput || !industrySelect || !cityInput || !domainText || !monogram || !navName || !navCta || !sectorBadge || !cityBadge || !heroBrand || !heroDesc || !claimBtn) {
+    return;
+  }
+
+  const themes = {
+    electric: {
+      btnBg: 'linear-gradient(135deg, #2563EB 0%, #7C3AED 100%)',
+      textGrad: 'linear-gradient(90deg, #60A5FA 0%, #A78BFA 100%)',
+      viewportBg: 'linear-gradient(135deg, #070912 0%, #0B0D18 50%, #131026 100%)',
+      accentClass: 'text-sky-400 font-medium'
+    },
+    emerald: {
+      btnBg: 'linear-gradient(135deg, #059669 0%, #0D9488 100%)',
+      textGrad: 'linear-gradient(90deg, #34D399 0%, #2DD4BF 100%)',
+      viewportBg: 'linear-gradient(135deg, #06100E 0%, #091715 50%, #0D211E 100%)',
+      accentClass: 'text-emerald-400 font-medium'
+    },
+    amber: {
+      btnBg: 'linear-gradient(135deg, #D97706 0%, #EA580C 100%)',
+      textGrad: 'linear-gradient(90deg, #FBBF24 0%, #FB923C 100%)',
+      viewportBg: 'linear-gradient(135deg, #120D06 0%, #1A130A 50%, #24180B 100%)',
+      accentClass: 'text-amber-400 font-medium'
+    }
+  };
+
+  const sectorActionMap = {
+    'Hospitality & Stays': 'Reserve Stay',
+    'Clinic & Healthcare': 'Book Visit',
+    'Architecture & Interiors': 'View Spaces',
+    'E-Commerce & Retail': 'Shop Now',
+    'SaaS & Tech Startup': 'Launch App'
+  };
+
+  function updateSimulator() {
+    const rawBrand = (brandInput.value || '').trim() || 'Your Brand';
+    const sector = industrySelect.value;
+    const city = (cityInput.value || '').trim() || 'Srinagar, Kashmir';
+
+    const slug = rawBrand.toLowerCase().replace(/[^a-z0-9]/g, '') || 'yourbrand';
+    const words = rawBrand.split(/\s+/).filter(Boolean);
+    const initials = words.length >= 2
+      ? (words[0][0] + words[1][0]).toUpperCase()
+      : rawBrand.slice(0, 2).toUpperCase();
+
+    domainText.textContent = slug;
+    monogram.textContent = initials;
+    navName.textContent = rawBrand.toUpperCase();
+    navCta.textContent = sectorActionMap[sector] || 'Explore';
+    sectorBadge.textContent = sector;
+    cityBadge.textContent = city;
+    heroBrand.textContent = rawBrand;
+    heroDesc.textContent = `Engineered by PeakLine Web for ${rawBrand} — combining fast mobile UX, interactive spatial showcases, and SEO + AEO + GEO search visibility in ${city}.`;
+
+    claimBtn.textContent = `Build Free Live Preview for "${rawBrand}" →`;
+    claimBtn.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Free Live Preview Request: ${rawBrand} (${sector} - ${city})`)}`;
+  }
+
+  brandInput.addEventListener('input', updateSimulator);
+  industrySelect.addEventListener('change', updateSimulator);
+  cityInput.addEventListener('input', updateSimulator);
+
+  themeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const t = themes[btn.dataset.theme] || themes.electric;
+      monogram.style.background = t.btnBg;
+      navCta.style.background = t.btnBg;
+      if (viewportBody) viewportBody.style.background = t.viewportBg;
+      sectorBadge.className = t.accentClass;
+      heroBrand.style.background = t.textGrad;
+      heroBrand.style.webkitBackgroundClip = 'text';
+      heroBrand.style.webkitTextFillColor = 'transparent';
+
+      themeBtns.forEach(b => {
+        if (b === btn) {
+          b.className = 'sim-theme-btn min-h-[44px] px-4 py-2 rounded-full text-xs font-medium text-white active:scale-95 transition';
+          b.style.background = t.btnBg;
+        } else {
+          b.className = 'sim-theme-btn min-h-[44px] px-4 py-2 rounded-full text-xs font-medium bg-white/5 border border-white/15 text-slate-300 hover:text-white active:scale-95 transition';
+          b.style.background = '';
+        }
       });
     });
+  });
+
+  updateSimulator();
+})();
+
+// 1. Pricing Renderer (Safe DOM construction)
+(function initPricing() {
+  const pricingGrid = document.getElementById('pricing-grid');
+  const currInrBtn = document.getElementById('curr-inr');
+  const currUsdBtn = document.getElementById('curr-usd');
+  if (!pricingGrid || !currInrBtn || !currUsdBtn || typeof pricingTiers === 'undefined') return;
+
+  function renderPricing(mode) {
+    const list = pricingTiers[mode] || pricingTiers.inr || [];
+    pricingGrid.textContent = '';
+
+    list.forEach(tier => {
+      const card = document.createElement('div');
+      card.className = `obsidian-card rounded-2xl p-7 flex flex-col justify-between space-y-6 ${tier.featured ? 'border-[#7C3AED]/60 ring-1 ring-[#7C3AED]/40 relative' : ''}`;
+
+      const top = document.createElement('div');
+      top.className = 'space-y-4';
+
+      const header = document.createElement('div');
+      header.className = 'flex items-center justify-between gap-2';
+
+      const title = document.createElement('h3');
+      title.className = 'text-lg font-semibold text-white';
+      title.textContent = tier.name;
+
+      const badge = document.createElement('span');
+      badge.className = `text-xs px-2.5 py-1 rounded-full ${tier.featured ? 'gradient-accent text-white font-medium' : 'bg-white/5 text-slate-300 border border-white/10'}`;
+      badge.textContent = tier.badge;
+
+      header.append(title, badge);
+
+      const priceRow = document.createElement('div');
+      priceRow.className = 'text-3xl font-bold text-white';
+      priceRow.textContent = `${tier.price} `;
+
+      const suffix = document.createElement('span');
+      suffix.className = 'text-xs font-normal text-slate-400';
+      suffix.textContent = tier.suffix;
+      priceRow.appendChild(suffix);
+
+      const desc = document.createElement('p');
+      desc.className = 'text-xs text-slate-300 leading-relaxed';
+      desc.textContent = tier.desc;
+
+      const ul = document.createElement('ul');
+      ul.className = 'space-y-2.5 text-xs text-slate-200 pt-2';
+      (tier.features || []).forEach(feat => {
+        const li = document.createElement('li');
+        li.textContent = feat;
+        ul.appendChild(li);
+      });
+
+      top.append(header, priceRow, desc, ul);
+
+      const cta = document.createElement('a');
+      cta.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('PeakLine Web - ' + tier.name)}`;
+      cta.className = `min-h-[44px] flex items-center justify-center w-full text-center py-2.5 rounded-full text-xs font-semibold ${tier.featured ? 'gradient-accent text-white hover:opacity-95' : 'border border-white/15 text-white hover:bg-white/10'} active:scale-95 transition`;
+      cta.textContent = tier.cta;
+
+      card.append(top, cta);
+      pricingGrid.appendChild(card);
+    });
+
+    if (mode === 'inr') {
+      currInrBtn.className = 'min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold gradient-accent text-white active:scale-95 transition';
+      currUsdBtn.className = 'min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold text-slate-300 hover:text-white active:scale-95 transition';
+    } else {
+      currUsdBtn.className = 'min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold gradient-accent text-white active:scale-95 transition';
+      currInrBtn.className = 'min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold text-slate-300 hover:text-white active:scale-95 transition';
+    }
   }
+
+  currInrBtn.addEventListener('click', () => renderPricing('inr'));
+  currUsdBtn.addEventListener('click', () => renderPricing('usd'));
+  renderPricing('inr');
+})();
+
+// 2. Sandboxes, Pagination, Inspector Modal & Context Menu
+(function initSandboxes() {
+  const sandboxGrid = document.getElementById('sandbox-grid');
+  const paginationInfo = document.getElementById('pagination-info');
+  const prevPageBtn = document.getElementById('prev-page-btn');
+  const nextPageBtn = document.getElementById('next-page-btn');
+  const pageNumBtns = document.querySelectorAll('.page-num-btn');
+  const searchForm = document.getElementById('sandbox-search-form');
+  const searchInput = document.getElementById('sandbox-search-input');
+
+  const sandboxModal = document.getElementById('sandbox-modal');
+  const closeModalBtn = document.getElementById('close-sandbox-modal-btn');
+  const modalTag = document.getElementById('sandbox-modal-tag');
+  const modalTitle = document.getElementById('sandbox-modal-title');
+  const modalSummary = document.getElementById('sandbox-modal-summary');
+  const modalWa = document.getElementById('sandbox-modal-wa');
+  const modalEmail = document.getElementById('sandbox-modal-email');
+
+  const contextMenu = document.getElementById('context-menu');
+  const ctxInspect = document.getElementById('ctx-inspect');
+  const ctxCopyLink = document.getElementById('ctx-copy-link');
+
+  if (!sandboxGrid || typeof sandboxes === 'undefined') return;
+
+  let currentPage = 1;
+  let searchQuery = '';
+  let activeDemo = sandboxes[0] || null;
+  const totalPages = Math.max(1, ...sandboxes.map(s => Number(s.page) || 1));
+
+  function openSandboxModal(demo) {
+    if (!sandboxModal || !demo) return;
+    if (modalTag) modalTag.textContent = demo.tag;
+    if (modalTitle) modalTitle.textContent = demo.title;
+    if (modalSummary) modalSummary.textContent = demo.summary;
+    if (modalWa) {
+      modalWa.href = `${WHATSAPP_URL}?text=${encodeURIComponent(`Hi PeakLine Web, I'd like a demo of "${demo.title}".`)}`;
+    }
+    if (modalEmail) {
+      modalEmail.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Demo Request: ' + demo.title)}`;
+    }
+    sandboxModal.classList.remove('hidden');
+    sandboxModal.classList.add('flex');
+  }
+
+  function closeSandboxModal() {
+    if (!sandboxModal) return;
+    sandboxModal.classList.add('hidden');
+    sandboxModal.classList.remove('flex');
+  }
+
+  if (closeModalBtn) closeModalBtn.addEventListener('click', closeSandboxModal);
+  if (sandboxModal) {
+    sandboxModal.addEventListener('click', e => {
+      if (e.target === sandboxModal) closeSandboxModal();
+    });
+  }
+
+  function renderSandboxes() {
+    const filtered = sandboxes.filter(item => {
+      const matchesQuery = !searchQuery ||
+        item.title.toLowerCase().includes(searchQuery) ||
+        item.tag.toLowerCase().includes(searchQuery) ||
+        item.summary.toLowerCase().includes(searchQuery);
+      const matchesPage = searchQuery ? true : item.page === currentPage;
+      return matchesQuery && matchesPage;
+    });
+
+    sandboxGrid.textContent = '';
+
+    if (filtered.length === 0) {
+      const emptyBox = document.createElement('div');
+      emptyBox.className = 'md:col-span-3 obsidian-card rounded-2xl p-8 text-center text-sm text-slate-400';
+      emptyBox.textContent = 'No matching 3D sandboxes found. Try clearing your search filter.';
+      sandboxGrid.appendChild(emptyBox);
+    } else {
+      filtered.forEach(demo => {
+        const card = document.createElement('article');
+        card.className = 'sandbox-card obsidian-card rounded-2xl p-6 flex flex-col justify-between space-y-4 cursor-context-menu transition';
+        card.dataset.demoTitle = demo.title;
+
+        const top = document.createElement('div');
+        top.className = 'space-y-2.5';
+
+        const metaRow = document.createElement('div');
+        metaRow.className = 'flex items-center justify-between gap-2';
+
+        const tagBadge = document.createElement('span');
+        tagBadge.className = 'text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#2563EB]/20 text-blue-300 border border-[#2563EB]/40';
+        tagBadge.textContent = demo.tag;
+
+        const inspectBtn = document.createElement('button');
+        inspectBtn.type = 'button';
+        inspectBtn.className = 'min-h-[44px] px-2 text-[11px] font-medium text-slate-400 hover:text-white transition';
+        inspectBtn.textContent = 'Inspect ↗';
+        inspectBtn.addEventListener('click', () => openSandboxModal(demo));
+
+        metaRow.append(tagBadge, inspectBtn);
+
+        const h3 = document.createElement('h3');
+        h3.className = 'text-lg font-semibold text-white';
+        h3.textContent = demo.title;
+
+        const p = document.createElement('p');
+        p.className = 'text-xs text-slate-400 leading-relaxed';
+        p.textContent = demo.summary;
+
+        top.append(metaRow, h3, p);
+
+        const footerRow = document.createElement('div');
+        footerRow.className = 'pt-2 flex items-center justify-between border-t border-white/10 text-xs';
+
+        const status = document.createElement('span');
+        status.className = 'text-sky-400 font-medium';
+        status.textContent = 'Interactive Preview';
+
+        const reqLink = document.createElement('a');
+        reqLink.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Demo Request: ' + demo.title)}`;
+        reqLink.className = 'min-h-[44px] inline-flex items-center text-slate-200 hover:text-white underline underline-offset-4';
+        reqLink.textContent = 'Request Demo →';
+
+        footerRow.append(status, reqLink);
+        card.append(top, footerRow);
+        sandboxGrid.appendChild(card);
+      });
+    }
+
+    if (paginationInfo) {
+      paginationInfo.textContent = searchQuery
+        ? `Showing ${filtered.length} search result(s) for "${searchQuery}"`
+        : `Showing page ${currentPage} of ${totalPages}`;
+    }
+
+    if (prevPageBtn) prevPageBtn.disabled = currentPage === 1 || Boolean(searchQuery);
+    if (nextPageBtn) nextPageBtn.disabled = currentPage === totalPages || Boolean(searchQuery);
+
+    pageNumBtns.forEach(btn => {
+      const p = Number(btn.dataset.page);
+      btn.className = (p === currentPage && !searchQuery)
+        ? 'page-num-btn min-w-[44px] min-h-[44px] rounded-full text-xs font-semibold gradient-accent text-white active:scale-95 transition'
+        : 'page-num-btn min-w-[44px] min-h-[44px] rounded-full text-xs font-semibold text-slate-300 hover:bg-white/10 active:scale-95 transition';
+    });
+  }
+
+  if (prevPageBtn) {
+    prevPageBtn.addEventListener('click', () => {
+      if (currentPage > 1) { currentPage--; renderSandboxes(); }
+    });
+  }
+  if (nextPageBtn) {
+    nextPageBtn.addEventListener('click', () => {
+      if (currentPage < totalPages) { currentPage++; renderSandboxes(); }
+    });
+  }
+  pageNumBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      searchQuery = '';
+      if (searchInput) searchInput.value = '';
+      currentPage = Number(btn.dataset.page) || 1;
+      renderSandboxes();
+    });
+  });
+
+  if (searchForm && searchInput) {
+    searchForm.addEventListener('submit', e => {
+      e.preventDefault();
+      searchQuery = searchInput.value.trim().toLowerCase();
+      renderSandboxes();
+    });
+    searchInput.addEventListener('input', e => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderSandboxes();
+    });
+  }
+
+  if (contextMenu) {
+    document.addEventListener('contextmenu', e => {
+      const card = e.target.closest('.sandbox-card');
+      if (card) {
+        e.preventDefault();
+        const title = card.dataset.demoTitle;
+        activeDemo = sandboxes.find(s => s.title === title) || { title: title || 'Sandbox', tag: '3D Demo', summary: '' };
+        const x = Math.max(8, Math.min(e.clientX, window.innerWidth - 232));
+        const y = Math.max(8, Math.min(e.clientY, window.innerHeight - 230));
+        contextMenu.style.left = `${x}px`;
+        contextMenu.style.top = `${y}px`;
+        contextMenu.classList.remove('hidden');
+      } else {
+        contextMenu.classList.add('hidden');
+      }
+    });
+
+    document.addEventListener('click', e => {
+      if (!contextMenu.contains(e.target)) contextMenu.classList.add('hidden');
+    });
+
+    if (ctxInspect) {
+      ctxInspect.addEventListener('click', () => {
+        contextMenu.classList.add('hidden');
+        openSandboxModal(activeDemo);
+      });
+    }
+
+    if (ctxCopyLink) {
+      ctxCopyLink.addEventListener('click', () => {
+        contextMenu.classList.add('hidden');
+        const shareUrl = new URL('#sandboxes', window.location.href).href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(
+            () => showToast(`Demo link copied for ${activeDemo ? activeDemo.title : 'Sandbox'}`),
+            () => showToast('Copy unavailable in this browser context.')
+          );
+        } else {
+          showToast('Copy unavailable in this browser context.');
+        }
+      });
+    }
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeSandboxModal();
+      if (contextMenu) contextMenu.classList.add('hidden');
+    }
+  });
+
+  renderSandboxes();
+})();
+
+// 3. Architecture & Stack Switcher
+(function initStackTabs() {
+  if (typeof tabContent === 'undefined') return;
+  const tabBadge = document.getElementById('tab-badge');
+  const tabTitle = document.getElementById('tab-title');
+  const tabDesc = document.getElementById('tab-desc');
+  if (!tabBadge || !tabTitle || !tabDesc) return;
+
+  document.querySelectorAll('input[name="stack-tab"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      const data = tabContent[radio.value];
+      if (!data) return;
+      tabBadge.textContent = data.badge;
+      tabTitle.textContent = data.title;
+      tabDesc.textContent = data.desc;
+    });
+  });
+})();
+
+// 4. Interactive AEO FAQ Accordion
+(function initFaqAccordion() {
+  const toggles = document.querySelectorAll('#faq-accordion .faq-toggle');
+  if (!toggles.length) return;
+
+  toggles.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+      const panel = btn.nextElementSibling;
+      const icon = btn.querySelector('.faq-icon');
+
+      btn.setAttribute('aria-expanded', String(!isExpanded));
+      if (panel) panel.classList.toggle('hidden', isExpanded);
+      if (icon) icon.textContent = isExpanded ? '+' : '−';
+    });
+  });
+})();
+
+// 5. Forms (Validation, Honeypot, Error-Preserving Submission)
+(function initForms() {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  async function submitFormPayload(formEl, payload, statusEl, successText) {
+    if (!statusEl) return false;
+    const honeypot = formEl.querySelector('input[name="_peakline_hp"]');
+    if (honeypot && honeypot.value.trim() !== '') {
+      return false;
+    }
+
+    statusEl.classList.remove('hidden');
+
+    if (!emailRegex.test(payload.email || '')) {
+      statusEl.className = 'text-xs text-rose-400 mt-2';
+      statusEl.textContent = 'Please enter a valid email address.';
+      return false;
+    }
+
+    const submitBtn = formEl.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    statusEl.className = 'text-xs text-slate-300 mt-2';
+    statusEl.textContent = 'Sending...';
+
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          email: payload.email,
+          _subject: `PeakLine Web (${payload.form})`,
+          source: payload.form
+        })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      statusEl.className = 'text-xs text-emerald-400 mt-2';
+      statusEl.textContent = successText;
+      return true;
+    } catch {
+      statusEl.className = 'text-xs text-rose-400 mt-2';
+      statusEl.textContent = `Could not send right now. Please email ${CONTACT_EMAIL} or WhatsApp +91 95410 38061.`;
+      return false;
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  }
+
+  const quickBriefForm = document.getElementById('quick-brief-form');
+  if (quickBriefForm) {
+    quickBriefForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const emailInput = document.getElementById('brief-email');
+      const statusEl = document.getElementById('brief-status');
+      const email = emailInput ? emailInput.value.trim() : '';
+      const ok = await submitFormPayload(
+        quickBriefForm,
+        { form: 'quick-brief', email },
+        statusEl,
+        `Scope request received. We will reply from ${CONTACT_EMAIL} or on WhatsApp +91 95410 38061.`
+      );
+      if (ok) quickBriefForm.reset();
+    });
+  }
+
+  const newsletterForm = document.getElementById('newsletter-form');
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const emailInput = document.getElementById('newsletter-email');
+      const statusEl = document.getElementById('newsletter-msg');
+      const email = emailInput ? emailInput.value.trim() : '';
+      const ok = await submitFormPayload(
+        newsletterForm,
+        { form: 'newsletter', email },
+        statusEl,
+        'Subscribed to PeakLine Web build notes.'
+      );
+      if (ok) newsletterForm.reset();
+    });
+  }
+})();
+
+// 6. Lightweight 2D Motion Preview Canvas (DPR-scaled, visibility-aware)
+(function initSpatialCanvas() {
+  const canvas = document.getElementById('spatial-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const shaderToggle = document.getElementById('shader-toggle');
+  const gridToggle = document.getElementById('grid-toggle');
+  const progressBar = document.getElementById('pipeline-progress-bar');
+  const progressLabel = document.getElementById('progress-label');
+
+  let t = 0;
+  let isVisible = true;
+  let rafId = null;
+
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cssW = Math.max(240, Math.round(rect.width || 420));
+    const cssH = Math.max(140, Math.round(rect.height || 176));
+    if (canvas.width !== cssW * dpr || canvas.height !== cssH * dpr) {
+      canvas.width = cssW * dpr;
+      canvas.height = cssH * dpr;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w: cssW, h: cssH };
+  }
+
+  function updateReadiness() {
+    let val = 70;
+    if (shaderToggle && shaderToggle.checked) val += 8;
+    if (gridToggle && gridToggle.checked) val += 10;
+    if (progressBar) progressBar.style.width = `${val}%`;
+    if (progressLabel) progressLabel.textContent = `${val}%`;
+    if (prefersReducedMotion) renderFrame();
+  }
+
+  if (shaderToggle) shaderToggle.addEventListener('change', updateReadiness);
+  if (gridToggle) gridToggle.addEventListener('change', updateReadiness);
+
+  function renderFrame() {
+    const { w, h } = resizeCanvas();
+    ctx.clearRect(0, 0, w, h);
+
+    if (gridToggle && gridToggle.checked) {
+      ctx.strokeStyle = 'rgba(124, 58, 237, 0.22)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= w; x += 28) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let y = 0; y <= h; y += 28) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+    }
+
+    if (shaderToggle && shaderToggle.checked) {
+      ctx.shadowColor = '#7C3AED';
+      ctx.shadowBlur = 14;
+    } else {
+      ctx.shadowBlur = 0;
+    }
+
+    const grad = ctx.createLinearGradient(0, h, w, 0);
+    grad.addColorStop(0, '#2563EB');
+    grad.addColorStop(0.5, '#38BDF8');
+    grad.addColorStop(1, '#7C3AED');
+
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let x = 20; x <= w - 20; x += 10) {
+      const norm = (x - 20) / (w - 40);
+      const peakShape = Math.sin(norm * Math.PI * 2 + t) * 26 + (1 - norm) * 70 + 35;
+      const y = Math.max(24, Math.min(h - 24, peakShape));
+      if (x === 20) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+
+  function tick() {
+    if (!isVisible || document.hidden || prefersReducedMotion) {
+      rafId = null;
+      return;
+    }
+    t += 0.02;
+    renderFrame();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function startLoop() {
+    if (prefersReducedMotion) {
+      renderFrame();
+      return;
+    }
+    if (!rafId && isVisible && !document.hidden) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  if ('IntersectionObserver' in window) {
+    const canvasObserver = new IntersectionObserver(entries => {
+      isVisible = entries[0] ? entries[0].isIntersecting : true;
+      if (isVisible) startLoop();
+    }, { threshold: 0.05 });
+    canvasObserver.observe(canvas);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) startLoop();
+  });
+
+  window.addEventListener('resize', () => {
+    if (prefersReducedMotion) renderFrame();
+  });
+
+  updateReadiness();
+  startLoop();
 })();
